@@ -19,6 +19,9 @@ Hommage non commercial d'un fan : les noms de Fox Mulder et Dana Scully appartie
 - `js/kit.js`, `js/world.js` : matières, objets, construction des lieux
 - `js/decor.js` : objets détaillés, bâtiments, silhouettes
 - `js/enq.js` : indices, reconstitutions, rapports, pensées et dialogues
+- `js/recit.js` : prologue, témoins, trajets, énigmes remplacées
+- `js/temoin.js` : visages, vêtements, arme de service
+- `js/cine.js` : décors des trajets
 - `js/voix.js`, `audio/` : voix enregistrées et leur index
 - `js/puz.js` : mécanismes des énigmes
 - `js/c1.js`, `js/c2.js` : cartes, textes, solutions et indices des dossiers
@@ -26,6 +29,6 @@ Hommage non commercial d'un fan : les noms de Fox Mulder et Dana Scully appartie
 
 ## Voix
 
-Voix de synthèse, aucune voix d'acteur n'est imitée. Modèles Piper : Tom ; SIWIS (corpus CC BY 4.0, Université d'Édimbourg) ; UPMC Jessica et Pierre (CC BY-SA 4.0) ; Gilles (CC0). Enregistrements modifiés (murmure, hauteur, vitesse, effets de bande, de radio et de téléphone).
+Voix de synthèse, aucune voix d'acteur n'est imitée. Modèle Supertonic 3 (Supertone Inc., licence BigScience Open RAIL-M), dix timbres. Enregistrements modifiés (souffle, hauteur, effets de bande, de radio et de téléphone).
 
 La partie est sauvegardée sur le téléphone. Aucune installation.

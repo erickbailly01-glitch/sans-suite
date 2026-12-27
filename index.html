@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
-<title>Sans suite</title>
+<title>X-File Héritage : À la recherche de la vérité</title>
 <meta name="description" content="Une enquête d’épouvante à la première personne. Treize affaires classées, deux agents disparus, et quelqu’un qui compte.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Sans suite"><meta name="theme-color" content="#050505">
-<meta property="og:title" content="Sans suite"><meta property="og:description" content="Ne nous cherchez pas.">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="X-File Héritage"><meta name="theme-color" content="#050505">
+<meta property="og:title" content="X-File Héritage : À la recherche de la vérité"><meta property="og:description" content="Ne nous cherchez pas.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <style>
 @font-face{font-family:Mach;src:url(lib/special-elite-latin-400-normal.woff2) format("woff2")}
@@ -38,7 +38,7 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;padding:
 .btn{min-height:50px;padding:6px 20px;border:1px solid #ffffff38;background:rgb(18 18 18/.7);font-size:21px;flex:none}.btn:active{background:#ffffff22}.go{background:var(--ink);color:#0b0b0b;border-color:var(--ink)}
 .doc{background:#c4bb9f;color:#191510;box-shadow:0 20px 60px #000,inset 0 0 70px rgb(60 40 10/.45);width:min(100%,480px);max-height:100%;padding:24px 22px 14px;display:flex;flex-direction:column;gap:10px}#dB{white-space:pre-line;font:400 18px/1.45 Mach;margin:0}#dF{font:34px/1 Main;text-align:right;margin:4px}#dF:empty{display:none}.doc .btn{border-color:#0006;background:none;align-self:center}
 #ttl,#chp,#txt,#sgn,#cpt{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(var(--t) + 20px) 24px calc(var(--b) + 24px)}
-#ttl{justify-content:space-between;background:linear-gradient(#000a,#0000 35%,#0000 50%,#000c)}#ttl h1{font:400 clamp(50px,15vmin,92px)/.95 Mach;margin:4vh 0 8px;letter-spacing:-.02em}#ttl p{margin:0;color:var(--dim);max-width:22em;text-wrap:balance}#tR{color:var(--rg)!important;font:500 17px Mono;margin-top:10px!important}
+#ttl{justify-content:space-between;background:linear-gradient(#000a,#0000 35%,#0000 50%,#000c)}#ttl h1{font:400 clamp(50px,15vmin,92px)/.95 Mach;margin:4vh 0 8px;letter-spacing:-.02em}#ttl p{margin:0;color:var(--dim);max-width:22em;text-wrap:balance}#ttl .st{font:400 clamp(20px,5.4vmin,28px)/1.2 Mach;color:var(--ink)}#ttl .fan{font-size:16px;margin-top:8px}#tR{color:var(--rg)!important;font:500 17px Mono;margin-top:10px!important}
 #tB,#lst{display:flex;flex-direction:column;gap:9px;width:min(100%,330px)}#lB{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:46vh;overflow-y:auto}#lB .btn{font-size:17px;padding:4px 8px;line-height:1.15}#lst{width:min(100%,480px)}
 .wide #ttl{align-items:flex-start;text-align:left;padding-left:calc(var(--l) + 44px);background:linear-gradient(90deg,#000d,#0000 62%)}.wide #ttl h1{margin-top:0}.wide #tB{display:grid;grid-template-columns:1fr 1fr;width:min(100%,480px)}.wide .btn{min-height:46px;font-size:19px}
 #chp{opacity:0;transition:opacity .7s;pointer-events:none}#chp.on{opacity:1}#chN{color:var(--rg);font:400 22px Mach}#chT{font:400 clamp(34px,10vmin,60px)/1.05 Mach;margin:8px 0;text-wrap:balance}#chS{color:var(--dim)}
@@ -57,7 +57,7 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;padding:
 <button id="bA" class="ro hud" aria-label="Agir"><svg viewBox="0 0 24 24"><path d="M8 12V5.5a1.5 1.5 0 0 1 3 0V11m0-1V4.5a1.5 1.5 0 0 1 3 0V11m0-4.5a1.5 1.5 0 0 1 3 0V15c0 3.5-2 6-5.5 6S7 19 5.5 16l-1.7-3c-.8-1.5 1-2.6 2.1-1.3L8 14"/></svg></button>
 <button id="bB" class="ro hud" aria-label="Reculer"><svg viewBox="0 0 24 24"><path d="M14 5l-7 7 7 7"/></svg></button>
 <nav id="top" class="hud"><button class="ro" id="bN" aria-label="Dossier"><svg viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3z"/></svg></button><button class="ro" id="bH" aria-label="Indice"><svg viewBox="0 0 24 24"><path d="M8.5 9a3.5 3.5 0 1 1 5.2 3c-1.2.7-1.7 1.3-1.7 2.6M12 18.2v.1"/></svg></button><button class="ro" id="bP" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button></nav>
-<section id="ttl" hidden><div><h1>Sans suite</h1><p>Treize affaires classées. Deux agents disparus. Quelqu’un qui compte.</p><p id="tR" hidden></p></div>
+<section id="ttl" hidden><div><h1>X-File Héritage</h1><p class="st">À la recherche de la vérité</p><p class="fan">Jeu de fan, non officiel</p><p id="tR" hidden></p></div>
 <div id="tB"><button class="btn go" id="tC">Reprendre</button><button class="btn go" id="tN">Nouvelle enquête</button><button class="btn" id="tL">Dossiers</button><button class="btn" id="tS">Dossier sans numéro</button></div><div id="lst" hidden><div id="lB"></div><button class="btn" id="lX">Retour</button></div></section>
 <section id="chp" hidden><div id="chN"></div><div id="chT"></div><div id="chS"></div></section><section id="txt" hidden></section><section id="cpt" hidden><span>Reste</span><div id="cpN"></div></section>
 <section id="sgn" hidden><form id="sF"><label for="nm">Nom porté sur votre badge</label><input id="nm" maxlength="16" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Votre nom"><button class="btn go" id="sO">Descendre aux archives</button><small>Jeu d’épouvante : obscurité, sursauts, lumières qui clignotent. Déconseillé aux enfants et aux personnes photosensibles. Mettez un casque.</small></form></section>

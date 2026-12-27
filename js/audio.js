@@ -1,3 +1,4 @@
+import {V} from './voix.js';
 // Bande sonore entièrement générée : nappes, tension, bruitages, voix soufflées
 let ac,mas,mus,mf,amb,sfx,rev,ten,muted=false,scn=null,am=[],tmr=0,nz,hb=0;export const A={q:false};
 const now=()=>ac.currentTime,mk=(t,o={})=>{const n=ac['create'+t]();for(const k in o)n[k]&&n[k].value!==undefined?n[k].value=o[k]:n[k]=o[k];return n};
@@ -33,7 +34,7 @@ const S={pas:t=>{hn(t,rn(180,260),.34,.09,sfx,1.4);hn(t+.03,rn(900,1500),.05,.05
   choc:t=>{for(const f of[233,247,262,277,294,311,622,659,698,740,1480,1568])tone(f*rn(.98,1.02),t,.07,.004,1.9,'sawtooth',sfx,5200);boom(t,40,1.1,2);hn(t,1800,1.3,.5,sfx,.6)},
   cri:t=>{for(let i=0;i<5;i++){const o=mk('Oscillator',{type:'sawtooth'}),g=mk('Gain'),b=F('bandpass',1500+i*420,3);o.frequency.setValueAtTime(rn(420,620),t);o.frequency.exponentialRampToValueAtTime(rn(900,1500),t+.25);o.frequency.exponentialRampToValueAtTime(rn(180,300),t+1.5);env(g,t,.02,.32,1.5);ch(o,b,g,sfx);o.start(t);o.stop(t+1.8)}hn(t,2400,1.6,1.1,sfx,.5);boom(t,36,1.2,2)},
   sirene:t=>{for(let i=0;i<3;i++){const o=mk('Oscillator',{type:'sawtooth'}),g=mk('Gain');o.frequency.setValueAtTime(180,t+i*4);o.frequency.linearRampToValueAtTime(420,t+i*4+2);o.frequency.linearRampToValueAtTime(180,t+i*4+4);env(g,t+i*4,1.5,.1,2.6);ch(o,F('lowpass',900),g,rev);o.start(t+i*4);o.stop(t+i*4+4.5)}}};
-const VB={choc:120,cri:[200,60,200],verrou:[12,40,20],oui:[15,60,30],non:[10,40,10],boum:60,claque:90,coupe:50,tic:4};
+Object.assign(S,{mag:t=>{hn(t,300,1.4,.1);hn(t+.06,1500,.6,.04);hn(t+.3,220,1,.09)},glisse:t=>{const s=noise(t),f=F('bandpass',420,1),g=mk('Gain');env(g,t,.12,.3,.5);ch(s,f,g,sfx);s.stop(t+.8)},ping:t=>tone(1650,t,.07,.002,.07,'sine',sfx),reve:t=>{for(const f of[196,233,293,440])tone(f,t,.05,.8,3,'triangle',sfx,900)}});const VB={choc:120,cri:[200,60,200],verrou:[12,40,20],oui:[15,60,30],non:[10,40,10],boum:60,claque:90,coupe:50,tic:4};
 A.s=(n,d=0)=>{if(A.q)return;try{if(VB[n]&&!muted)navigator.vibrate?.(VB[n])}catch(e){}if(ac&&S[n])S[n](now()+.005+d)};
 A.note=i=>{if(!ac||A.q)return;const f=[261.63,293.66,329.63,349.23,392,440,493.88,523.25][i];tone(f,now(),.22,.004,1.5,'triangle',sfx,1600);tone(f*2.01,now(),.06,.003,.7,'sine',sfx)};
 A.fear=(k,dt)=>{if(!ac)return;ten.gain.setTargetAtTime(k*k*1.1,now(),.15);if(k>.12){hb-=dt;if(hb<=0){hb=lerp(1.05,.42,k);const t=now();boom(t,42,.3+.6*k,.16);boom(t+.17,38,.2+.45*k,.18)}}};const lerp=(a,b,k)=>a+(b-a)*k;
@@ -41,4 +42,12 @@ let rad=null;A.radio=(k,sig)=>{if(!ac)return;const t=now();if(k===null){if(rad){
 const FM={a:[780,1250],e:[430,1900],i:[290,2300],o:[430,850],u:[300,900],é:[400,2100],è:[550,1800],ê:[550,1800],à:[780,1250],y:[290,2100]};
 A.voice=(txt,{v=.55,rv=false,slow=1,f=96}={})=>{if(!ac||A.q)return;let t=now()+.05;const s=noise(),b1=F('bandpass',800,7),b2=F('bandpass',1500,9),g=mk('Gain',{gain:0}),o=mk('Oscillator',{type:'sawtooth',frequency:f}),og=mk('Gain',{gain:.17}),p=mk('StereoPanner',{pan:rn(-.5,.5)});s.connect(b1);s.connect(b2);ch(o,og,b1);og.connect(b2);b1.connect(g);b2.connect(g);g.connect(p);p.connect(sfx);p.connect(rev);o.start(t);let L=[...txt.toLowerCase()].slice(0,130);if(rv)L.reverse();
   for(const c of L){const m=FM[c],sp=/[ ,.…?!]/.test(c),d=(m?.1:sp?.12:.052)*slow*rn(.8,1.2);if(m){b1.frequency.setTargetAtTime(m[0],t,.02);b2.frequency.setTargetAtTime(m[1],t,.02);g.gain.setTargetAtTime(v,t,.02);o.frequency.setTargetAtTime(f*rn(.93,1.09),t,.05)}else if(sp)g.gain.setTargetAtTime(0,t,.03);else{b2.frequency.setTargetAtTime(/[szcfj]/.test(c)?5200:1500,t,.01);g.gain.setTargetAtTime(v*.35,t,.01)}t+=d}g.gain.setTargetAtTime(0,t,.08);s.stop(t+.5);o.stop(t+.5)};
-A.morse=(m,cb)=>0;
+// vraies voix enregistrées
+const BUF={};let voc=null,fnd=null;
+A.connait=t=>!!V[t];
+A.charge=async n=>{for(const k in BUF)if(+k&&+k!==n)delete BUF[k];for(const k of[0,n]){if(BUF[k])continue;try{const r=await fetch(`audio/v${k}.mp3`);if(!r.ok)continue;const b=await r.arrayBuffer();BUF[k]={b}}catch(e){}}};
+const buf=async n=>{const q=BUF[n];if(!q||!ac)return null;if(q.a)return q.a;if(!q.p)q.p=new Promise(r=>{ac.decodeAudioData(q.b.slice(0),a=>{q.a=a;q.b=null;r(a)},()=>r(null))});return q.p};
+A.pret=()=>{for(const k in BUF)buf(k)};
+A.tais=()=>{if(voc){try{voc.g.gain.setTargetAtTime(0,now(),.03);voc.s.stop(now()+.2)}catch(e){}voc=null}if(mus)mus.gain.setTargetAtTime(.8,now(),.6)};
+A.dit=(t,o={})=>{const v=V[t];if(!v)return 0;const rate=o.rate||1,d=v[2]/rate;A.tais();if(A.q||!ac)return d;const me=voc={g:mk('Gain',{gain:o.v||1.15})};buf(v[0]).then(a=>{if(!a||voc!==me)return;let b=a,off=v[1];if(o.rev){const i0=v[1]*a.sampleRate|0,n=v[2]*a.sampleRate|0;b=ac.createBuffer(1,n,a.sampleRate);const s=a.getChannelData(0),q=b.getChannelData(0);for(let i=0;i<n;i++)q[i]=s[i0+n-1-i];off=0}me.s=mk('BufferSource',{buffer:b});me.s.playbackRate.value=rate;me.s.connect(me.g);me.g.connect(mas);me.s.start(0,off,v[2]);mus.gain.setTargetAtTime(.34,now(),.2)});return d};
+A.souffleB=on=>{if(!ac)return;if(fnd){fnd.g.gain.setTargetAtTime(0,now(),.1);fnd.s.stop(now()+.6);fnd=null}if(on){const s=noise(),g=mk('Gain',{gain:0}),o=mk('Oscillator',{type:'triangle',frequency:23}),og=mk('Gain',{gain:.05});ch(s,F('bandpass',2600,.5),g,sfx);ch(o,og,g);o.start();o.stop(now()+400);g.gain.setTargetAtTime(.035,now(),.2);fnd={s,g}}};

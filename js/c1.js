@@ -84,7 +84,7 @@ Lisez tout. Ne parlez à personne.`,'(signature illisible)'],
  out:['Sur le parking, une seule voiture. La vôtre. Le siège passager est reculé.','Le client de la 12 a rendu sa clé ce matin, après dix-neuf ans. Il souriait.']},
 /* ------------------------------------------------ 11 */
 {n:'Dossier 11',t:'Ce qui pousse',s:'Ferme Harlan, Nebraska. Pas de vent',son:{r:36.7,v:1},v:1.05,
- th:{deco:'ferme',mur:'grange',mur2:'mais',sol:'terre',h:2.8,fog:0x07090a,dens:.075,hemi:.16,z:[[1,1,6,6,{pla:'grange',sol:'bois'}],[24,1,29,5,{pla:'grange'}]]},
+ th:{deco:'ferme',lune:1,mur:'grange',mur2:'mais',sol:'terre',h:2.8,fog:0x0b1118,dens:.058,hemi:.24,z:[[1,1,6,6,{pla:'grange',sol:'bois'}],[24,1,29,5,{pla:'grange',h:5}]]},
  map:`########%%%%%%%%%%%%%%%########
 #a..b..#%...%.......%.%#c...d.#
 #......D......%%%.%...%#......#
@@ -96,8 +96,8 @@ Lisez tout. Ne parlez à personne.`,'(signature illisible)'],
         %...%.....%..p.%       
         %S%...%w%...%%.X       
         %%%%%%%%%%%%%%%%       `,
- p:{r:'caisse',w:'epouvantail'},
- l:[[3,2,0xffb060,6,9,1],[26,3,0xffb060,7,10,0,'gene'],[3,5,0xff7040,4,8,1,'cave'],[22,8,0x9fc0ff,4,9]],
+ p:{r:'foin',w:'epouvantail'},
+ l:[[3,2,0xffb060,6,9,1],[26,3,0xffb060,7,10,0,'gene'],[3,5,0xff7040,4,8,1,'cave'],[22,8,0x9fc0ff,4,9],[22,3,0xffb060,6,10]],
  e:{D:{t:'door'},a:{t:'note',doc:'journal',on:'table'},b:{t:'note',doc:'releves',on:'bureau'},k:{t:'note',doc:'graines',on:'etagere'},F:{t:'door',id:'cave',key:'clecave',msg:'La porte de la cave. Fermée à clé. De l’autre côté, ça gratte.'},
   q:{t:'pan',id:'grange',d:'n',pz:['clavier',{code:'953',t:'GRANGE'}],l:'Cadenas à code'},E:{t:'door',lock:'grange',msg:'La grange est cadenassée.'},
   c:{t:'pan',id:'dose',pz:['bidons',{c:[8,5,3],d:[8,0,0],but:[null,4,null],t:'JERRICANS',s:'4 litres dans le bidon de 5'}],give:'essence',l:'Jerricans'},d:{t:'note',doc:'moteur',on:'caisse'},
@@ -132,7 +132,7 @@ Lisez tout. Ne parlez à personne.`,'(signature illisible)'],
   E:{t:'door',st:'metal',lock:'gel',msg:'Verrou magnétique, commandé depuis le laboratoire.'},
   e:{t:'pan',id:'radio',pw:1.1,pz:['photo',{draw:thorax('D','SUJET 7. CŒUR À DROITE'),n:3,m:4,g:5}],l:'Négatoscope'},f:{t:'note',doc:'coeurs',on:'bureau'},
   H:{t:'door',st:'metal',lock:'froid',msg:'La chambre froide.'},k:{t:'note',doc:'entrees',on:'chariot0'},j:{t:'pan',id:'tiroir',pz:['choix',{i:['1','2','3','4','5','6','7','8','9'],k:3,W:170,ok:6,t:'OUVRIR LE TIROIR',non:'Le tiroir est vide. Il est encore chaud.'}],give:'badge',doc:'badge',l:'Commande des tiroirs'},
-  b:{t:'pan',id:'symbole',if:'login',l:'Terminal',on:'bureau',pz:['grille',{g:['0011100','0011100','0001000','0111110','0101010','0001000','0010100','0010100'],t:'IMAGE'}],alt:{id:'login',need:'badge',say:'Le terminal accepte le badge. Il vous souhaite un bon retour.'},msgif:'« Insérez votre badge. »',give:'bande'},
+  b:{t:'pan',id:'symbole',if:'login',l:'Terminal',on:'bureau',pz:['grille',{g:['0011100','0011100','0001000','0111110','0101010','0001000','0010100','0010100'],t:'IMAGE'}],alt:{id:'login',need:'badge',say:'Le terminal accepte le badge. Il me souhaite un bon retour.'},msgif:'« Insérez votre badge. »',give:'bande'},
   X:{t:'exit',if:'ecoute',msg:'Les portes ne s’ouvrent que de l’extérieur. Pour l’instant.'}},
  plus:{'20,3':{t:'pan',id:'froid',d:'s',pz:['clavier',{code:'636',t:'CHAMBRE FROIDE'}],l:'Clavier'},'4,1':{t:'slot',id:'ecoute',need:'bande',on:'table',p:'lecteur',doc:'b10',l:'Magnétophone',msg:'Le magnétophone de Scully. Vide.'}},
  docs:{autopsies:['Rapport d’autopsie, D. Scully','Vingt-deux corps en trois mois. Identités vérifiées. Familles formelles.\n\nAucun n’a de cicatrice. Aucun plombage. Aucun nombril de travers.\n\nLeurs cellules ont toutes le même âge, à l’heure près : celui d’un nourrisson de vingt et un jours.\n\nJe ne crois pas que ces gens soient morts. Je crois qu’ils n’ont jamais commencé.'],
@@ -146,7 +146,7 @@ Lisez tout. Ne parlez à personne.`,'(signature illisible)'],
  out:['Dans l’ascenseur, vous posez deux doigts à gauche de votre poitrine.','Vous attendez longtemps. L’ascenseur est lent, dites-vous.','Le médecin de garde a cessé de répondre à son nom.']},
 /* ------------------------------------------------ 9 */
 {n:'Dossier 9',t:'La classe',s:'École élémentaire de Dunmore, fermée depuis 2012',son:{r:41.2,v:.4},
- th:{mur:'platre',sol:'lino',pla:'dalle',h:3,fog:0x060706,z:[[1,10,20,11,{mur:'carrel',sol:'carrel'}]]},
+ th:{deco:'ecole',mur:'platre',sol:'lino',pla:'dalle',h:3,fog:0x060706,z:[[1,10,20,11,{mur:'carrel',sol:'carrel'}]]},
  map:`######################
 #a..b..#c...nd#e...f.#
 #......#......#......#
@@ -178,7 +178,7 @@ Lisez tout. Ne parlez à personne.`,'(signature illisible)'],
  out:['En passant devant la classe, vous voyez neuf chaises tirées. Neuf petites mains ont laissé leur trace sur la vitre.','De l’intérieur.']},
 /* ------------------------------------------------ 8 */
 {n:'Dossier 8',t:'Station Borée',s:'Arctique, 81° nord. Moins quarante et un',son:{r:34.6,v:1.5},
- th:{deco:'indus',mur:'metal',mur2:'neige',sol:'metal',pla:'metal',h:2.7,fog:0x0a0f15,dens:.06,z:[[1,5,22,8,{sol:'neige',pla:0,mur:'metal'}]]},
+ th:{deco:'polaire',lune:1,mur:'metal',mur2:'neige',sol:'metal',pla:'metal',h:2.7,fog:0x0a0f15,dens:.06,z:[[1,5,22,8,{sol:'neige',pla:0,mur:'metal'}]]},
  map:`########################
 #a...b#......#c...d#####
 #.....D......E.....#####

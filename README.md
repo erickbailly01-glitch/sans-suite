@@ -17,8 +17,15 @@ Hommage non commercial d'un fan : les noms de Fox Mulder et Dana Scully appartie
 - `js/engine.js` : rendu, marche, regard, lampe, poursuivant
 - `js/audio.js` : bande sonore, entièrement générée
 - `js/kit.js`, `js/world.js` : matières, objets, construction des lieux
+- `js/decor.js` : objets détaillés, bâtiments, silhouettes
+- `js/enq.js` : indices, reconstitutions, rapports, pensées et dialogues
+- `js/voix.js`, `audio/` : voix enregistrées et leur index
 - `js/puz.js` : mécanismes des énigmes
 - `js/c1.js`, `js/c2.js` : cartes, textes, solutions et indices des dossiers
 - `lib/` : three.js (MIT) et polices Special Elite (Apache 2.0), IBM Plex Mono, Reenie Beanie, Barlow Condensed (OFL)
+
+## Voix
+
+Voix de synthèse, aucune voix d'acteur n'est imitée. Modèles Piper : Tom ; SIWIS (corpus CC BY 4.0, Université d'Édimbourg) ; UPMC Jessica et Pierre (CC BY-SA 4.0) ; Gilles (CC0). Enregistrements modifiés (hauteur, vitesse, effets de bande, de radio et de téléphone).
 
 La partie est sauvegardée sur le téléphone. Aucune installation.

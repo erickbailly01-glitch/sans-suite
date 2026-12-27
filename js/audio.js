@@ -45,7 +45,7 @@ A.voice=(txt,{v=.55,rv=false,slow=1,f=96}={})=>{if(!ac||A.q)return;let t=now()+.
 // vraies voix enregistrées
 const BUF={};let voc=null,fnd=null;
 A.connait=t=>!!V[t];
-A.charge=async n=>{for(const k in BUF)if(+k&&+k!==n)delete BUF[k];for(const k of[0,n]){if(BUF[k])continue;try{const r=await fetch(`audio/v${k}.mp3`);if(!r.ok)continue;const b=await r.arrayBuffer();BUF[k]={b}}catch(e){}}};
+A.charge=async n=>{for(const k in BUF)if(+k&&+k!==n)delete BUF[k];for(const k of[0,n]){if(BUF[k])continue;try{const r=await fetch(`audio/v${k}.mp3?2`);if(!r.ok)continue;const b=await r.arrayBuffer();BUF[k]={b}}catch(e){}}};
 const buf=async n=>{const q=BUF[n];if(!q||!ac)return null;if(q.a)return q.a;if(!q.p)q.p=new Promise(r=>{ac.decodeAudioData(q.b.slice(0),a=>{q.a=a;q.b=null;r(a)},()=>r(null))});return q.p};
 A.pret=()=>{for(const k in BUF)buf(k)};
 A.tais=()=>{if(voc){try{voc.g.gain.setTargetAtTime(0,now(),.03);voc.s.stop(now()+.2)}catch(e){}voc=null}if(mus)mus.gain.setTargetAtTime(.8,now(),.6)};

@@ -26,6 +26,6 @@ Hommage non commercial d'un fan : les noms de Fox Mulder et Dana Scully appartie
 
 ## Voix
 
-Voix de synthèse, aucune voix d'acteur n'est imitée. Modèles Piper : Tom ; SIWIS (corpus CC BY 4.0, Université d'Édimbourg) ; UPMC Jessica et Pierre (CC BY-SA 4.0) ; Gilles (CC0). Enregistrements modifiés (hauteur, vitesse, effets de bande, de radio et de téléphone).
+Voix de synthèse, aucune voix d'acteur n'est imitée. Modèles Piper : Tom ; SIWIS (corpus CC BY 4.0, Université d'Édimbourg) ; UPMC Jessica et Pierre (CC BY-SA 4.0) ; Gilles (CC0). Enregistrements modifiés (murmure, hauteur, vitesse, effets de bande, de radio et de téléphone).
 
 La partie est sauvegardée sur le téléphone. Aucune installation.

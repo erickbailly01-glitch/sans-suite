@@ -112,5 +112,5 @@ export function step(dt){const p=E.P;E.t+=dt;runTw(dt);
   if((nk+=dt)>.12){nk=0;E.near=E.focus||E.busy?null:near();E.hooks.near?.(E.near)}E.hooks.tick?.(dt)}
 export function frame(ms){const raw=ms-last,dt=Math.min(.05,raw/1000||.016);last=ms;if(!scene||!E.L)return;if(!E.pause)step(dt);if(E.nd)scene.updateMatrixWorld();else draw();
   if(raw<200&&!E.fixQ){ac+=raw;if(++an>=70){const m=ac/an;ac=an=0;if(m>27&&E.q>.45){E.q*=.82;if(E.q<.6){torch.castShadow=false}resize()}}}}
-export const loop=()=>{const f=t=>{requestAnimationFrame(f);if(!E.stop&&!document.hidden)frame(t)};requestAnimationFrame(f)};
+export const loop=()=>{const f=t=>{requestAnimationFrame(f);if(!E.stop&&!E.nr&&!document.hidden)frame(t)};requestAnimationFrame(f)};
 export const act=()=>{},only=o=>o;

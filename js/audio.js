@@ -1,4 +1,4 @@
-import {V} from './voix.js?v=12';
+import {V} from './voix.js?v=13';
 // Bande sonore entièrement générée : nappes, tension, bruitages, voix soufflées
 let ac,mas,mus,mf,amb,sfx,rev,ten,muted=false,scn=null,am=[],tmr=0,nz,hb=0;export const A={q:false};
 const now=()=>ac.currentTime,mk=(t,o={})=>{const n=ac['create'+t]();for(const k in o)n[k]&&n[k].value!==undefined?n[k].value=o[k]:n[k]=o[k];return n};
@@ -51,6 +51,11 @@ let bo=null;A.boucle=k=>{if(!ac)return;const t=now();if(bo){const b=bo;bo=null;b
   else if(k==='nuit'){N(130,.6,.24);TIC(900,t=>{if(Math.random()<.5)for(let j=0;j<4;j++)tone(4100,t+j*.055,.008,.004,.03,'sine',g)});TIC(2600,t=>metal(t,[rn(900,1300)],.012,.09,g))}
   else N(200,.5,.2)
   g.gain.setTargetAtTime(v,t,.7);bo={g,s,i}};
+// musique du générique : valse lente de boîte à musique, basse qui descend, horloge
+let gn=null;A.gen=on=>{if(!ac)return;const t=now();if(!on){if(gn){const g=gn;gn=null;g.gain.cancelScheduledValues(t);g.gain.setTargetAtTime(0,t,.25);setTimeout(()=>g.disconnect(),2500)}amb.gain.setTargetAtTime(1,t,.8);mus.gain.setTargetAtTime(.8,t,.8);return}if(A.q)return;amb.gain.setTargetAtTime(.1,t,.3);mus.gain.setTargetAtTime(.0001,t,.3);const g=gn=mk('Gain',{gain:.95});g.connect(mas);ch(g,mk('Gain',{gain:.55}),rev);const b=.74,t0=t+.5,B=[73.42,69.3,65.41,61.74,58.27,55,51.91,55],Ac=[[440,349.23,293.66],[415.3,349.23,277.18],[392,311.13,261.63],[369.99,293.66,246.94],[349.23,293.66,233.08],[329.63,277.18,220],[311.13,261.63,207.65],[329.63,277.18,220]];
+  const nap=(f,T,v,d)=>{const o=mk('Oscillator',{type:'triangle',frequency:f}),G=mk('Gain',{gain:0});G.gain.setValueAtTime(.0001,T);G.gain.linearRampToValueAtTime(v,T+d*.45);G.gain.linearRampToValueAtTime(.0001,T+d);ch(o,F('lowpass',420),G,g);o.start(T);o.stop(T+d+.1)},boi=(f,T,v)=>{tone(f*2,T,v,.004,1.7,'sine',g);tone(f*5.4,T,v*.12,.002,.25,'sine',g)};
+  for(let m=0;m<16;m++){const T=t0+m*b*3,k=m%8,a=Ac[k];nap(B[k],T,.24,b*3.5);nap(B[k]*1.498,T,.07,b*3.4);if(m>1)a.forEach((f,i)=>{if((m*3+i)%7!==5)boi(f*(m>8?2:1),T+i*b+(m>12?i*.05*(m-12):0),.085)});if(m>4)for(const f of a)nap(f,T,.018+.003*(m-4),b*3.6);for(let i=0;i<3;i++)hn(T+i*b,i?2500:1900,i?.035:.06,.03,g,3)}
+  const Z=t0+16*b*3;nap(36.7,Z-1.2,.5,7);nap(73.42,Z-1.2,.2,7);boi(293.66,Z+.2,.12);boi(277.18,Z+1.7,.08)};
 const VB={tir:70,choc:120,cri:[200,60,200],verrou:[12,40,20],oui:[15,60,30],non:[10,40,10],boum:60,claque:90,coupe:50,tic:4};
 A.s=(n,d=0)=>{if(A.q)return;try{if(VB[n]&&!muted)navigator.vibrate?.(VB[n])}catch(e){}if(ac&&S[n])S[n](now()+.005+d)};
 A.note=i=>{if(!ac||A.q)return;const f=[261.63,293.66,329.63,349.23,392,440,493.88,523.25][i];tone(f,now(),.22,.004,1.5,'triangle',sfx,1600);tone(f*2.01,now(),.06,.003,.7,'sine',sfx)};
@@ -62,7 +67,7 @@ A.voice=(txt,{v=.55,rv=false,slow=1,f=96}={})=>{if(!ac||A.q)return;let t=now()+.
 // vraies voix enregistrées
 const BUF={};let voc=null,fnd=null;
 A.connait=t=>!!V[t];
-A.charge=async n=>{for(const k in BUF)if(+k&&+k!==n)delete BUF[k];for(const k of[0,n]){if(BUF[k])continue;try{const r=await fetch(`audio/v${k}.mp3?6`);if(!r.ok)continue;const b=await r.arrayBuffer();BUF[k]={b}}catch(e){}}};
+A.charge=async n=>{for(const k in BUF)if(+k&&+k!==n)delete BUF[k];for(const k of[0,n]){if(BUF[k])continue;try{const r=await fetch(`audio/v${k}.mp3?7`);if(!r.ok)continue;const b=await r.arrayBuffer();BUF[k]={b}}catch(e){}}};
 const buf=async n=>{const q=BUF[n];if(!q||!ac)return null;if(q.a)return q.a;if(!q.p)q.p=new Promise(r=>{ac.decodeAudioData(q.b.slice(0),a=>{q.a=a;q.b=null;r(a)},()=>r(null))});return q.p};
 A.pret=()=>{for(const k in BUF)buf(k)};
 A.tais=()=>{if(voc){try{voc.g.gain.setTargetAtTime(0,now(),.03);voc.s.stop(now()+.2)}catch(e){}voc=null}if(mus)mus.gain.setTargetAtTime(bo?.45:.8,now(),.6)};

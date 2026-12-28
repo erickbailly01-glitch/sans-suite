@@ -24,6 +24,8 @@ Hommage non commercial d'un fan : les noms de Fox Mulder et Dana Scully appartie
 - `js/temoin.js` : visages, vêtements, arme de service
 - `js/cine.js` : décors des trajets
 - `js/voix.js`, `audio/` : voix enregistrées et leur index
+- `js/aff.js` : six affaires secondaires originales (pièces, déductions, choix) et le bureau d'Ada Lorne
+- `js/gen.js` : générique original, dessiné et mis en musique par le code
 - `js/puz.js` : mécanismes des énigmes
 - `js/c1.js`, `js/c2.js` : cartes, textes, solutions et indices des dossiers
 - `lib/` : three.js (MIT) et polices Special Elite (Apache 2.0), IBM Plex Mono, Reenie Beanie, Barlow Condensed (OFL)

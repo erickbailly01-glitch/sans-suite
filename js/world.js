@@ -1,7 +1,7 @@
 // Construit un dossier à partir de sa carte et fait vivre ses objets
-import {T,E,C,TAU,chr,light,newScene,tween,wait,focus,unfocus,cell,clamp,lerp} from './engine.js?v=14';
-import {DECO,tiges,M,PR,box,cyl,ball,pln,at,paper,mural,calme,murs,fusion,can,tex,seed,rnd,cookie} from './kit.js?v=14';
-import {Z,txt} from './puz.js?v=14';import {NET,magneto,coque,IND,fantome,batiment,eolienne} from './decor.js?v=14';import {A} from './audio.js?v=14';import {humain} from './temoin.js?v=14';import {objetPiece} from './aff.js?v=14';import {plan,mur,baies,cle,exterieur,vivre,sortie,brume,vantail,CADRE} from './lieux.js?v=14';
+import {T,E,C,TAU,chr,light,newScene,tween,wait,focus,unfocus,cell,clamp,lerp} from './engine.js?v=15';
+import {DECO,tiges,M,PR,box,cyl,ball,pln,at,paper,mural,calme,murs,fusion,can,tex,seed,rnd,cookie} from './kit.js?v=15';
+import {Z,txt} from './puz.js?v=15';import {NET,magneto,coque,IND,fantome,batiment,eolienne} from './decor.js?v=15';import {A} from './audio.js?v=15';import {humain} from './temoin.js?v=15';import {objetPiece} from './aff.js?v=15';import {plan,mur,baies,cle,exterieur,vivre,sortie,brume,vantail,CADRE} from './lieux.js?v=15';
 const TOP={bureau:.78,table:.77,etagere:1.1,caisse:.92,chariot:.9,piano:1.22,carton:.6},DIR={n:0,e:-Math.PI/2,s:Math.PI,w:Math.PI/2};let ck=null;
 const BAS=new Set(['bureau','table','lit','litM','canape','baril','caisse','chaise','fauteuil','fauteuilR','evier','plante','tableb','poubelle','cuisine','pupE','pupitres','chariot','corps','tracteur','motoneige','globe','cartons','radiateur','foin','foinP','bidonsP','antenne','conteneur','poubelleX','epouvantail','mannequin']);const wl=c=>c==='#'||c==='%';
 const facing=(i,j,d)=>{if(d)return DIR[d];for(const[k,a,b]of[['n',0,-1],['e',1,0],['w',-1,0],['s',0,1]])if(mur(i+a,j+b))return DIR[k];return 0};

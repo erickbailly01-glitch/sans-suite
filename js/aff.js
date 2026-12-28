@@ -1,5 +1,5 @@
 // Affaires secondaires : pièces cachées dans chaque dossier, déductions, et un choix à la fin
-import {T} from './engine.js?v=14';import {M,box,cyl,pln,at,can,tex} from './kit.js?v=14';
+import {T} from './engine.js?v=15';import {M,box,cyl,pln,at,can,tex} from './kit.js?v=15';
 const MA='Mach',MN='Mono',ML='Main';
 const fond=(x,w,h,c)=>{x.fillStyle=c;x.fillRect(0,0,w,h);let s=w*7+h;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<26;i++){x.fillStyle=`rgba(70,45,15,${r()*.07})`;x.beginPath();x.arc(r()*w,r()*h,20+r()*w*.2,0,7);x.fill()}x.strokeStyle='#0003';x.lineWidth=3;x.strokeRect(2,2,w-4,h-4);return r};
 const t=(x,s,X,Y,z,f=MA,c='#1c1712',a='left')=>{x.font=z+'px '+f;x.fillStyle=c;x.textAlign=a;x.textBaseline='middle';x.fillText(s,X,Y)};
@@ -87,7 +87,7 @@ export const AFF=[
  q:'La carte postale a été écrite par {0}, car l’encre {1}. Le corps rendu à la morgue est celui {2}. La vraie Ada Lorne est {3}.',
  o:[['son double','Ada Lorne','le gardien','un ami'],['n’a pas bavé','est encore fraîche','est rouge','a bavé'],['de son double','d’Ada Lorne','de Mabel Quill','d’une inconnue'],['vivante, et cachée','morte en 2007','dans le Nebraska','à la morgue']],
  e:'Ada Lorne vit toujours au niveau −3. Elle n’est jamais ressortie. Une bande était pliée dans la liste.',
- bande:['Vous avez trouvé. Je m’en doutais. Vous trouvez toujours.','J’ai enterré celle qui portait mon visage, et j’ai signé à sa place. Depuis, personne ne me cherche.','Ces gens comptaient sur mon silence. Maintenant, ils comptent sur le vôtre.','On va vous demander où je suis. On vous le demandera gentiment.','Brûlez tout.'],
+ bande:['Vous avez trouvé. Je m’en doutais. Vous n’abandonnez jamais.','J’ai enterré celle qui portait mon visage, et j’ai signé à sa place. Depuis, personne ne me cherche.','Ces gens comptaient sur mon silence. Maintenant, ils comptent sur le vôtre.','On va vous demander où je suis. On vous le demandera gentiment.','Brûlez tout.'],
  b:'Je brûle le dossier. Au niveau moins trois, quelqu’un vient d’éteindre la lumière.',x:'Dossier transmis. On m’a répondu tout de suite. Merci, elle est bien arrivée.'}];
 export const PIE={};for(const a of AFF)a.p.forEach((q,i)=>{q.id=a.id+i;q.a=a;PIE[q.id]=q});
 const FM=q=>q.d===D.disque?[.26,.16]:[.27,.165];

@@ -44,7 +44,7 @@ Lisez tout. Ne parlez à personne.`,'(signature illisible)'],
   b13:['Bande n° 13, voix de Mulder','« Pendant des années, j’ai regardé le ciel. C’était la mauvaise direction.\n\nIl y a treize lieux. Dans chacun, il restait quelqu’un. Un vrai. Scully tient le compte.\n\nNous n’avons pas disparu. Nous nous cachons.\n\nSi vous écoutez ça, ne nous cherchez pas. »\n\nDerrière sa voix, quelqu’un d’autre respire.'],
   tel13:['Au téléphone','« Ici le gardien, en haut. Vous êtes bien seul, au niveau −3 ?\n\nParce que sur mon écran, il y a quelqu’un juste derrière v… »\n\nLa ligne reste ouverte. On entend des pas. Puis quelqu’un raccroche, doucement.']},
  steps:[['g_lampe','Il fait noir. Il y a une lampe sur le bureau.'],['courant','Le tableau électrique est dans le couloir. La note de service donne la règle.','Quatre disjoncteurs, 75 ampères, sans le 40.','10, 15, 20 et 30.'],['bureau','Quatre dossiers traînent dans la salle d’archives.','L’un d’eux dit comment former le code du bureau.','Les disparus, par année : 3, 7, 1, 4.'],['dia','Une diapositive découpée est posée dans le bureau du fond.','Touchez deux morceaux pour les échanger. Le cadre marron de la carte aide à trouver les bords.'],['coffre','La carte reconstituée porte trois nombres, numérotés.','28, puis 7, puis 33. « Fixer ce nombre » après chacun.'],['ecoute','La bande du coffre s’écoute sur le magnétophone.'],['tel','Un téléphone sonne dans le couloir.'],['fin','Sortez par la porte au fond du couloir.']],
- on:{courant(G){setTimeout(()=>{G.shade([8,7],{d:.7})},1500)},coffre(G){G.black(4);G.s('claque')},ecoute(G){G.ring('u')},tel(G){G.lights(0);G.shade([5,2],{d:.5,r:3})}},
+ on:{courant(G){setTimeout(()=>{G.shade([8,7],{d:.7})},1500)},coffre(G){G.black(4);G.s('claque')},ecoute(G){G.ring('u')},tel(G){G.lights(0);G.shade([5,2],{d:.5,r:3});setTimeout(()=>{if(G.S.ch===1){G.s('coupe');G.lights(1)}},7000)}},
  zones:[[13,2,17,3,'z1',G=>{G.s('toc')}],[14,7,17,8,'z2',G=>{G.voice('ne nous cherchez pas');}]],
  out:['Le poste de garde est vide. La chaise tourne encore.','Sur l’écran de surveillance, le niveau −3. Et vous, de dos. L’image est en direct.']},
 /* ------------------------------------------------ 12 */
@@ -56,7 +56,7 @@ Lisez tout. Ne parlez à personne.`,'(signature illisible)'],
 #k...#......#..m.#
 ######.t..v.##e###
 #n..f#......#....#
-#....G......Hw...#
+#....G......H...w#
 #h..z#......#i..j#
 ######......######
      #......X     

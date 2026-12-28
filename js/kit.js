@@ -1,5 +1,5 @@
 // Matières, objets et construction des lieux : tout est fabriqué ici
-import {T,E,clamp,lerp,TAU,C,chr} from './engine.js';import {mergeGeometries} from '../lib/three.min.js';
+import {T,E,clamp,lerp,TAU,C,chr} from './engine.js?v=7';import {mergeGeometries} from '../lib/three.min.js';
 let sd=7;export const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647},seed=s=>{sd=s};
 export const can=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h||w;f&&f(c.getContext('2d'),w,h||w);return c};
 export const tex=(c,o={})=>{const t=new T.CanvasTexture(c);t.colorSpace=o.lin?T.NoColorSpace:T.SRGBColorSpace;t.anisotropy=4;if(o.rep){t.wrapS=t.wrapT=T.RepeatWrapping}return t};
@@ -50,7 +50,7 @@ export const PR={
   table(g){b(g,1.3,.05,.75,'bois',0,.74,Z+.6);for(const x of[-.55,.55])for(const z of[-.28,.28])b(g,.06,.72,.06,'bois',x,.36,Z+.6+z);return[1.3,.95]},
   chaise(g){b(g,.44,.04,.44,'bois',0,.46,0);for(const x of[-.19,.19])b(g,.04,.55,.04,'bois',x,.735,-.2);b(g,.4,.42,.03,'bois',0,.78,-.2);for(const x of[-.18,.18])for(const z of[-.18,.18])b(g,.04,.46,.04,'bois',x,.23,z);return[.5,.5,.75]},
   classeur(g){for(const x of[-.52,0,.52]){b(g,.5,1.42,.6,'vert',x,.71,Z+.32);for(let i=0;i<4;i++){b(g,.44,.3,.02,'vert',x,.2+i*.34,Z+.635);b(g,.12,.025,.03,'acier',x,.27+i*.34,Z+.655);b(g,.14,.06,.01,'beige',x,.17+i*.34,Z+.648)}}return[1.56,.65]},
-  etagere(g){for(const x of[-.85,.85])b(g,.05,2.1,.45,'metal',x,1.05,Z+.25);for(let i=0;i<5;i++){b(g,1.7,.03,.45,'metal',0,.1+i*.49,Z+.25);if(i<4)for(let k=0;k<4;k++)if(rnd()>.25)b(g,.32,.2+rnd()*.13,.34,'carton',-.62+k*.41+rnd()*.05,.25+i*.49,Z+.25,rnd()*.2-.1)}return[1.75,.5]},
+  etagere(g){for(const x of[-.85,.85])b(g,.05,2.1,.45,'metal',x,1.05,Z+.25);for(let i=0;i<5;i++){b(g,1.7,.03,.45,'metal',0,.1+i*.49,Z+.25);if(i<4)for(let k=0;k<4;k++)if(rnd()>.25){const h=.2+rnd()*.13;b(g,.32,h,.34,'carton',-.62+k*.41+rnd()*.05,.114+i*.49+h/2,Z+.25,rnd()*.2-.1)}}return[1.75,.5]},
   livres(g){b(g,1.7,2.1,.05,'bois',0,1.05,Z+.05);for(let i=0;i<5;i++){b(g,1.7,.04,.32,'bois',0,.08+i*.5,Z+.2);if(i<4){let x=-.78;while(x<.74){const w=.04+rnd()*.05,h=.26+rnd()*.14;b(g,w,h,.22,['rouge','vert','bleu','beige','cuir','noir'][rnd()*6|0],x,.1+i*.5+h/2,Z+.19);x+=w+.006+(rnd()<.08?.12:0)}}}return[1.75,.4]},
   lit(g){b(g,.95,.28,1.95,'metal',0,.3,0);b(g,.9,.18,1.9,'drap',0,.5,0);b(g,.6,.1,.35,'blanc',0,.63,-.72);b(g,.95,.7,.05,'metal',0,.6,-.96);return[1,1.96,0]},
   tele(g){b(g,.9,.5,.45,'bois',0,.25,Z+.3);b(g,.72,.58,.5,'noir',0,.8,Z+.32);const s=at(pln(.52,.42,new T.MeshBasicMaterial({color:0x0a0f10})),-.05,.82,Z+.575);g.add(s);g.userData.ecran=s;return[.9,.6]},
@@ -68,14 +68,14 @@ export const PR={
   voiture(g){b(g,1.8,.55,4.1,'bleu',0,.62,0);b(g,1.6,.55,2,'noir',0,1.15,.15);b(g,1.5,.06,1.8,'bleu',0,1.45,.15);for(const x of[-.8,.8])for(const z of[-1.3,1.3]){const w=at(cyl(.33,.33,.24,M.noir,16),x,.33,z,0,0,Math.PI/2);g.add(w)}for(const x of[-.6,.6])g.add(at(box(.3,.16,.04,lampM(0xffe9b0,1.2)),x,.68,-2.07));return[1.9,4.2,0]},
   piano(g){b(g,1.5,1.2,.55,'cuir',0,.6,Z+.3);b(g,1.5,.08,.35,'cuir',0,.72,Z+.7);b(g,1.36,.03,.16,'blanc',0,.775,Z+.76);for(let i=0;i<14;i++)if(i%7!==2&&i%7!==6)b(g,.05,.03,.09,'noir',-.61+i*.095,.8,Z+.73);return[1.5,.95]},
   pupitres(g){for(const x of[-.55,.55]){b(g,.65,.04,.45,'bois',x,.68,-.1);for(const q of[-.27,.27])b(g,.03,.68,.03,'acier',x+q,.34,-.1);b(g,.36,.03,.34,'bois',x,.42,.45);b(g,.36,.24,.03,'bois',x,.72,.62);for(const q of[-.16,.16]){b(g,.025,.84,.025,'acier',x+q,.42,.62);b(g,.025,.42,.025,'acier',x+q,.21,.3)}}return[1.75,1.1,.15]},
-  chaudiere(g){c_(g,.55,.55,1.8,'rouille',0,.95,-.35,20);c_(g,.12,.12,1.3,'rouille',.2,2.4,-.35);b(g,.42,.3,.1,'noir',0,.7,.2);return[1.15,1.15,-.35]},
+  chaudiere(g){c_(g,.55,.55,1.86,'rouille',0,.93,-.35,20);c_(g,.12,.12,1.3,'rouille',.2,2.4,-.35);b(g,.42,.3,.1,'noir',0,.7,.2);return[1.15,1.15,-.35]},
   silhouette(g){return PR.mannequin(g)},
   serveur(g){b(g,1.9,2.25,.9,'noir',0,1.12,-.4);for(let r=0;r<2;r++)for(let i=0;i<9;i++){b(g,.8,.19,.02,'gris',-.46+r*.92,.25+i*.22,.055);for(let k=0;k<5;k++)if(rnd()>.4)g.add(at(new T.Mesh(new T.PlaneGeometry(.022,.022),LED[rnd()*3|0]),-.76+r*.92+k*.05,.25+i*.22,.068))}return[1.92,.95,-.4]},
   antenne(g){c_(g,.12,.2,1.6,'acier',0,.8,0);b(g,.09,.09,.95,'acier',0,1.58,.42);for(const x of[-.3,.3])b(g,.04,.04,.9,'acier',x*.6,1.5,.42,x*.7);const s=ms(wUV(new T.SphereGeometry(1.2,24,10,0,TAU,0,.95)),M.blanc.clone());s.material.side=T.DoubleSide;s.material.keep=0;g.add(at(s,0,2.5,.5,2.4,0,0));return[.6,.6,0]},
   missile(g){c_(g,.8,.8,9,'blanc',0,4.5,0,24);c_(g,.02,.8,1.4,'noir',0,9.7,0,24);return[1.7,1.7,0]},
   puits(g){c_(g,.75,.8,.8,'roche',0,.4,0,18);g.add(at(new T.Mesh(new T.CircleGeometry(.62,20),new T.MeshBasicMaterial({color:0})),0,.81,0,-Math.PI/2));for(const x of[-.75,.75])b(g,.09,1.9,.09,'grange',x,.95,0);b(g,1.6,.08,.08,'grange',0,1.85,0);return[1.6,1.6,0]},
   tuyaux(g){for(let i=0;i<4;i++)c_(g,.06,.06,3,'rouille',-.5+i*.33,1.5,Z+.12,8);return[1.3,.2]},
-  fauteuil(g){b(g,.7,.4,.7,'cuir',0,.25,0);b(g,.7,.7,.16,'cuir',0,.7,-.3);for(const q of[-.37,.37])b(g,.12,.55,.7,'cuir',q,.32,0);return[.85,.8,0]},
+  fauteuil(g){b(g,.7,.4,.7,'cuir',0,.25,0);for(const x of[-.3,.3])for(const z of[-.28,.28])b(g,.06,.08,.06,'noir',x,.04,z);b(g,.7,.7,.16,'cuir',0,.7,-.3);for(const q of[-.37,.37])b(g,.12,.55,.7,'cuir',q,.32,0);return[.85,.8,0]},
   tombe(g){b(g,.8,1,.16,'roche',0,.5,-.4);return[.85,.25,-.4]},
   cercueil(g){b(g,.8,.55,2,'bois',0,.35,0);return[.85,2,0]},
   serre(g){b(g,1.6,.7,.7,'metal',0,.35,Z+.4);for(let i=0;i<9;i++)c_(g,.01,.03,.4+rnd()*.4,'mais',-.65+i*.16,.95,Z+.4,5);return[1.6,.8]}

@@ -1,6 +1,6 @@
 // Le fil de l'enquête : prologue, témoins à interroger, trajets entre les affaires, énigmes remplacées
 // voix : moi (pensée, à voix basse), A (l'agent qui parle), M, S, et un timbre par témoin
-import {thorax} from './c1.js?v=8';
+import {thorax} from './c1.js?v=9';
 export const NOMS2={plaque:'Plaque du FBI',arme:'Arme de service',badge14:'Badge de Paul'};
 const face={ouv:[['Montrer ma plaque',1,[['A','FBI. J’ai quelques questions.']]]]};
 /* témoins : pour chaque réponse, v = vrai, p = la pièce qui prouve le mensonge */

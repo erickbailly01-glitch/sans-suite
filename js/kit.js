@@ -1,5 +1,5 @@
 // Matières, objets et construction des lieux : tout est fabriqué ici
-import {T,E,clamp,lerp,TAU,C,chr} from './engine.js?v=8';import {mergeGeometries} from '../lib/three.min.js';
+import {T,E,clamp,lerp,TAU,C,chr} from './engine.js?v=9';import {mergeGeometries} from '../lib/three.min.js';
 let sd=7;export const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647},seed=s=>{sd=s};
 export const can=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h||w;f&&f(c.getContext('2d'),w,h||w);return c};
 export const tex=(c,o={})=>{const t=new T.CanvasTexture(c);t.colorSpace=o.lin?T.NoColorSpace:T.SRGBColorSpace;t.anisotropy=4;if(o.rep){t.wrapS=t.wrapT=T.RepeatWrapping}return t};
@@ -37,6 +37,7 @@ export function mats(){const N=256;
   mk('bardage',(u,v)=>{const o=v*8%1,k=(.72+.3*o)*(.85+.25*f(u,v))*stain(u,v,.6),j=o<.07?.45:1;return[148*k*j,150*k*j,142*k*j,o]},{},1.4);
   mk('clairM',(u,v)=>{const k=(.8+.25*f(u,v))*stain(u,v,.8),j=(u*2%1<.012||v*2%1<.012)?.5:1;return[134*k*j,142*k*j,138*k*j,j*.6]},{roughness:.5,metalness:.15},.5);
   mk('pont',(u,v)=>{const p=u*8%1,j=p<.07?.3:1,k=.55+.35*f(u*.7%1,v*.2)+.25*h((u*8|0)*5,v*6|0);return[108*k*j,92*k*j,72*k*j,k*j]},{roughness:.6},.8);
+  mk('bureauP',(u,v)=>{const k=(.9+.12*f(u,v))*(.8+.2*stain(u,v,.5));return[158*k,152*k,132*k,f(u,v)]},{},.25);
   mk('lambris',(u,v)=>{const p=u*8|0,w=f(u*.8%1,v*.3),j=(u*8%1<.05)?.35:1,k=.55+.5*w+.18*h(p*5,2);const c=mix([66,38,22],[128,82,48],clamp(k-.3,0,1));return[c[0]*j,c[1]*j,c[2]*j,k*j]},{roughness:.5},.8);
   mk('peintV',(u,v)=>{const k=(.85+.2*f(u,v))*stain(u,v);return[66*k,92*k,78*k,f(u,v)]},{roughness:.4},.35);
   mk('peintB',(u,v)=>{const k=(.85+.2*f(u,v))*stain(u,v);return[78*k,98*k,108*k,f(u,v)]},{roughness:.4},.35);

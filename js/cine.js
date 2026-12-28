@@ -1,5 +1,5 @@
 // Trajets et scènes filmées : un décor par déplacement, jamais deux fois le même
-import {T,E,TAU,newScene,clamp,lerp,ease} from './engine.js?v=11';import {M,at,box,cyl,ball,pln,can,tex,rnd,seed,calme,paper,PR,tiges} from './kit.js?v=11';import {humain} from './temoin.js?v=11';
+import {T,E,TAU,newScene,clamp,lerp,ease} from './engine.js?v=12';import {M,at,box,cyl,ball,pln,can,tex,rnd,seed,calme,paper,PR,tiges} from './kit.js?v=12';import {humain} from './temoin.js?v=12';
 const lum=(r,g,b,o={})=>new T.MeshBasicMaterial({color:new T.Color(r,g,b),...o}),std=(c,r=.8,o={})=>new T.MeshStandardMaterial({color:c,roughness:r,...o});
 const doux=(a,b,k)=>a+(b-a)*(1-Math.exp(-k));
 /* ciel en dégradé */

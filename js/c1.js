@@ -1,5 +1,5 @@
 // Dossiers 13 à 8
-import {txt,trait,INK} from './puz.js?v=7';import {TAU} from './engine.js?v=7';
+import {txt,trait,INK} from './puz.js?v=8';import {TAU} from './engine.js?v=8';
 const bandes=(P,c='#dfe8e4')=>(x,w,h)=>{x.fillStyle='#0c1418';x.fillRect(-w/2,-h/2,w,h);[...P].forEach((k,i)=>{if(+k){x.fillStyle=c;x.globalAlpha=.85;x.fillRect(-w*.3,-h/2+h*(i+.6)/(P.length+.4),w*.6,h*.055);x.globalAlpha=1}})};
 export const thorax=(cote,t)=>(x,w,h)=>{x.fillStyle='#05080b';x.fillRect(0,0,w,h);const g=x.createRadialGradient(w/2,h/2,30,w/2,h/2,w*.6);g.addColorStop(0,'#4d6070');g.addColorStop(1,'#04070a');x.fillStyle=g;x.fillRect(0,0,w,h);x.strokeStyle='#b9cbd6';x.lineCap='round';for(let i=0;i<9;i++)for(const s of[-1,1]){x.lineWidth=11-i*.5;x.globalAlpha=.75;x.beginPath();x.moveTo(w/2+s*14,h*(.16+i*.075));x.bezierCurveTo(w/2+s*w*.2,h*(.08+i*.075),w/2+s*w*.34,h*(.2+i*.08),w/2+s*w*(.2+.01*i),h*(.34+i*.066));x.stroke()}x.globalAlpha=.9;for(let i=0;i<15;i++){x.fillStyle='#a9bdc9';x.fillRect(w/2-13,h*(.08+i*.06),26,h*.045)}x.globalAlpha=.85;x.fillStyle='#e6eef2';x.save();x.translate(w/2+(cote==='D'?-1:1)*w*.085,h*.5);x.rotate((cote==='D'?1:-1)*.5);x.beginPath();x.ellipse(0,0,w*.075,h*.15,0,0,TAU);x.fill();x.restore();x.globalAlpha=1;txt(x,'G',w*.94,h*.09,38,'#dfe8ee');txt(x,'D',w*.06,h*.09,38,'#dfe8ee');txt(x,t,w/2,h*.95,30,'#dfe8ee',w*.9,'Mono')};
 const plan=(x,w,h)=>{x.fillStyle='#b7ab88';x.fillRect(0,0,w,h);x.strokeStyle='#5a4b34';x.lineWidth=5;x.beginPath();[[.06,.24],[.2,.14],[.5,.18],[.72,.1],[.93,.2],[.88,.46],[.94,.7],[.74,.86],[.5,.8],[.3,.9],[.12,.74],[.08,.5]].forEach((p,i)=>x[i?'lineTo':'moveTo'](p[0]*w,p[1]*h));x.closePath();x.stroke();x.lineWidth=1.5;for(let i=1;i<9;i++)trait(x,[[i*w/9,0],[i*w/9,h]],'#0002',1.5);const P=[[.2,.4,'I : 28'],[.76,.3,'II : 7'],[.5,.64,'III : 33']];trait(x,P.map(p=>[p[0]*w,p[1]*h]),'#8d1f16',4);for(const p of P){x.fillStyle='#8d1f16';x.beginPath();x.arc(p[0]*w,p[1]*h,13,0,7);x.fill();txt(x,p[2],p[0]*w,p[1]*h+42,42,'#5e120c')}txt(x,'13 lieux. Toujours dans cet ordre.',w/2,h*.95,28,'#3a2c1a')};
@@ -49,7 +49,7 @@ Lisez tout. Ne parlez à personne.`,'(signature illisible)'],
  out:['Le poste de garde est vide. La chaise tourne encore.','Sur l’écran de surveillance, le niveau −3. Et vous, de dos. L’image est en direct.']},
 /* ------------------------------------------------ 12 */
 {n:'Dossier 12',t:'Chambre 12',s:'Motel Vacancy, route 6, Nevada',son:{r:38.9,v:.5,e:.7},
- th:{deco:'maison',mur:'papier',sol:'moquette',pla:'platre',h:2.7,fog:0x060504,z:[[6,1,13,10,{mur:'platre',sol:'beton',pla:'beton'}],[1,5,4,7,{mur:'carrel',sol:'carrel'}]]},
+ th:{ext:'motel',vue:['auto','Ma voiture'],deco:'maison',lst:['cadres','radiateur','plante','cadres','poubelle','horlogeM'],mur:'lambris',sol:'moquette',pla:'platre',h:2.7,hf:3.1,fac:'stuc',hemi:.3,rc:0x8a4326,plein:[[6,0,11,0]],pm:'porteM',z:[[6,1,11,10,{air:1,sol:'asph',pla:0}],[12,9,12,9,{air:1,sol:'asph',pla:0}],[1,1,5,4,{fen:'motel',rid:'cote',tr:'cuir',fd:'en'}],[1,5,5,7,{mur:'carrel',sol:'carrel',fen:'motel',rid:'cote',fd:'e'}],[12,1,16,3,{mur:'papier',fen:'motel',rid:'clos',tr:'cuir',fd:'w'}],[12,5,16,7,{mur:'papier',fen:'motel',rid:'clos',lit:1,tr:'cuir',fd:'w'}]]},
  map:`##################
 #a..b#......#c..d#
 #....D......E....#
@@ -62,7 +62,7 @@ Lisez tout. Ne parlez à personne.`,'(signature illisible)'],
      #......X     
      #S.....#     
      ########     `,
- p:{z:'machine',t:'mannequin0',v:'baril'},
+ S:[8,10],p:{z:'machine',t:'mannequin0',v:'poubelleX'},
  l:[[3,2,0xffb060,6,8,1],[8,3,0xff5a40,5,9,1],[9,8,0xffb060,5,9],[3,6,0xbfe0d0,6,8,1,'jus'],[15,2,0x9a6cff,7,8,0,'uv'],[15,6,0xffb060,4,8,1,'lit']],
  e:{D:{t:'door'},G:{t:'door'},a:{t:'note',doc:'registre',on:'bureau'},
   b:{t:'pan',id:'tele',on:'table',pw:.8,l:'Téléviseur',pz:['radio',{min:1,max:60,pas:1,dep:12,u:'',t:'CANAL',st:[[9,'…la chambre neuf est vide depuis qu’il l’a quittée…'],[21,'…météo : ciel dégagé, ne regardez pas…'],[33,'La clé de la dix. Quatre. Zéro. Deux. Neuf. Ne le laissez pas s’asseoir près de vous.',1],[44,'…et maintenant votre visage…']]}]},
@@ -74,7 +74,7 @@ Lisez tout. Ne parlez à personne.`,'(signature illisible)'],
   d:{t:'pan',id:'lit',pz:['suite',{b:['▲','►','▼','◄'],s:[0,1,0,3,2,1],t:'LIT À PIÈCES'}],l:'Commande du lit'},e:{t:'door',lock:'lit',msg:'Une porte de communication. Elle n’a pas de poignée.'},
   w:{t:'mur',w:1.5,h:.5,txt:'ETSER',c:'#6d1512'},i:{t:'slot',id:'ecoute',need:'bande',on:'table',p:'lecteur',doc:'b12',l:'Magnétophone',msg:'Un magnétophone, chaud, comme si on venait de l’éteindre.'},
   j:{t:'pan',id:'valise',pz:['mot',{mot:'RESTE',abc:'AEILMNORST',s:'« Lis-moi dans la glace. »'}],on:'table',give:'bande',doc:'photos',l:'Valise'},
-  X:{t:'exit',if:'ecoute',msg:'La voiture est là. Le dossier n’est pas fini.'}},
+  X:{t:'exit',vue:'auto',l:'Ma voiture',if:'ecoute',msg:'La voiture est là. Le dossier n’est pas fini.'}},
  docs:{registre:['Registre du motel','Ce soir, occupées : la 4, la 7, la 10 et la 12.\nVides : la 9.\nLa 11 n’a jamais existé.\n\nLe client de la 12 est là depuis dix-neuf ans. Il n’a jamais demandé de serviettes.\n\nPour la clé, allumez la télé : le canal, c’est la somme des chambres occupées. Je ne laisse plus rien d’écrit.'],linge:['Buanderie','L’aile de droite n’a plus de lumière. J’ai retiré l’ampoule violette de la 10, elle montre des choses sur le mur.\n\nQuand je lave les draps de la 12, l’eau reste claire. Pas un cheveu. Pas une odeur. Un homme de dix-neuf ans, ça laisse quelque chose.\n\nPas lui.'],
   photos:['Dans la valise','Une cassette, et quarante photographies.\n\nVous, à l’arrêt de bus. Vous, à votre bureau. Vous, en train de dormir, prise d’en haut.\n\nLa plus ancienne a jauni. Au dos : « 1987 ». Vous y avez exactement le même âge qu’aujourd’hui.'],
   b12:['Bande n° 12, voix de Scully','« Il s’assied au bord du lit et il attend. Il ne mange pas. Il ne vieillit pas. Je l’appelle un Calme.\n\nIl n’est pas venu tuer le client de la 12. Il est venu prendre la suite. Même veste, même voix. L’épouse n’a rien vu.\n\nJ’ai demandé au Calme ce qu’il faisait là. Il m’a répondu : je complète. »']},
@@ -84,7 +84,7 @@ Lisez tout. Ne parlez à personne.`,'(signature illisible)'],
  out:['Sur le parking, une seule voiture. La vôtre. Le siège passager est reculé.','Le client de la 12 a rendu sa clé ce matin, après dix-neuf ans. Il souriait.']},
 /* ------------------------------------------------ 11 */
 {n:'Dossier 11',t:'Ce qui pousse',s:'Ferme Harlan, Nebraska. Pas de vent',son:{r:36.7,v:1},v:1.05,
- th:{deco:'ferme',lune:1,mur:'grange',mur2:'mais',sol:'terre',h:2.8,fog:0x0b1118,dens:.058,hemi:.24,z:[[1,1,6,6,{pla:'grange',sol:'bois'}],[24,1,29,5,{pla:'grange',h:5}]]},
+ th:{ext:'ferme',vue:['auto','Ma voiture'],air:1,deco:'ferme',mur:'grange',mur2:'mais',sol:'terre',h:2.8,hemi:.3,z:[[1,1,7,7,{air:0,mur:'fleurs',pla:'platre',sol:'parquet',fen:'maison',rid:'cote',tr:'cuir'}],[23,1,29,5,{air:0,pla:'grange',h:5}]]},
  map:`########%%%%%%%%%%%%%%%########
 #a..b..#%...%.......%.%#c...d.#
 #......D......%%%.%...%#......#
@@ -105,7 +105,7 @@ Lisez tout. Ne parlez à personne.`,'(signature illisible)'],
   e:{t:'pan',id:'pompe',if:'gene',msgif:'La pompe n’a pas de courant.',pz:['jauges',{m:[[2,1,0],[0,2,1],[1,0,3]],c:[8,7,12],v:[3,2,3],l:['PRESSION','NIVEAU','DÉBIT'],t:'POMPE DU PUITS'}],l:'Pompe du puits'},
   p:{t:'act',id:'puits',p:'puits',if:'pompe',give:'clecave',l:'Puits',msg:'De l’eau noire, jusqu’en haut. Quelque chose brille au fond.',say:'L’eau est descendue. Une clé, au bout d’une cordelette. Et des ongles.'},
   g:{t:'pan',id:'carte',l:'Carte d’état-major',pw:1.05,pz:['carte',{a:[50,305,165],st:[[158,486,'Harlan'],[626,472,'Église'],[320,78,'Château d’eau']]}],give:'bande'},h:{t:'slot',id:'ecoute',need:'bande',on:'table',p:'lecteur',doc:'b11',l:'Magnétophone',msg:'Un magnétophone. La cassette manque.'},
-  X:{t:'exit',if:'ecoute',msg:'La route est par là. Pas encore.'}},
+  X:{t:'exit',if:'ecoute',vue:'auto',l:'Ma voiture',msg:'La route est par là. Pas encore.'}},
  docs:{journal:['Journal de Harlan','Quatorze vaches. Ce matin, neuf étaient debout, toutes tournées vers le nord. Les autres étaient couchées, et légères. Vides, je dirais.\n\nC’est arrivé à trois heures, l’horloge s’est arrêtée.\n\nJ’ai changé le cadenas de la grange : celles qui étaient debout, celles qui étaient couchées, puis l’heure. Comme ça je n’oublierai pas.\n\nJe voudrais bien oublier.'],moteur:['Pancarte','Quatre litres, pas un de plus. Il n’y a que des bidons de 8, 5 et 3. Transvasez.\n\nQuand le moteur tourne, IL bouge. Ne lui tournez pas le dos.'],
   releves:['Trois appels au shérif','Harlan : « Je l’ai vue tomber. Azimut cinquante, depuis ma cour. »\n\nLe pasteur : « Depuis le clocher, au trois cent cinq. »\n\nLe gardien du château d’eau : « Ma boussole est montée à l’envers, elle montre le sud pour le nord. J’ai lu trois cent quarante-cinq. »'],graines:['Bocal étiqueté','« Ramassé au point d’impact. Ça ressemble à un noyau. Je l’ai mis en terre, pour voir.\n\nJour 4 : une racine.\nJour 9 : des doigts.\nJour 21 : il est sorti seul. Il m’a demandé une veste. »'],
   b11:['Bande n° 11, voix de Mulder','« Rien n’a atterri. On a semé.\n\nUn champ comme celui-ci donne deux cents Calmes par saison. Ils sortent la nuit, ils vont au bord de la route, et ils attendent qu’on leur dise qui ils sont.\n\nLe premier semis date de 1947. J’ai fait le calcul, {N}. Je l’ai refait. »\n\nVous rembobinez. Votre nom est bien sur la bande.']},
@@ -115,7 +115,7 @@ Lisez tout. Ne parlez à personne.`,'(signature illisible)'],
  out:['Dans le rétroviseur, au bord du champ, des hommes sont debout. Une centaine. Ils n’ont pas encore de visage.','Harlan a téléphoné au shérif : tout va bien. Tout va très bien.']},
 /* ------------------------------------------------ 10 */
 {n:'Dossier 10',t:'Tiroir 7',s:'Institut médico-légal, Baltimore',son:{r:43.6,e:1.2,m:.3},
- th:{deco:'soin',mur:'carrel',sol:'carrel',pla:'dalle',h:2.9,fog:0x050709},
+ th:{deco:'soin',mur:'carrel',sol:'carrel',pla:'dalle',h:2.9,fog:0x050709,fen:'haut',pas:2},
  map:`#########################
 #a....b#c.......d#e....f#
 #......D.........E......#
@@ -146,7 +146,7 @@ Lisez tout. Ne parlez à personne.`,'(signature illisible)'],
  out:['Dans l’ascenseur, vous posez deux doigts à gauche de votre poitrine.','Vous attendez longtemps. L’ascenseur est lent, dites-vous.','Le médecin de garde a cessé de répondre à son nom.']},
 /* ------------------------------------------------ 9 */
 {n:'Dossier 9',t:'La classe',s:'École élémentaire de Dunmore, fermée depuis 2012',son:{r:41.2,v:.4},
- th:{deco:'ecole',mur:'platre',sol:'lino',pla:'dalle',h:3,fog:0x060706,z:[[1,10,20,11,{mur:'carrel',sol:'carrel'}]]},
+ th:{ext:'ecole',deco:'ecole',lst:['dessins','radiateur','globe','cadres','carteM','patere','horlogeM','poubelle','dessins'],mur:'creme',bas:['peintV',1.15],tr:'cuir',sol:'lino',pla:'dalle',h:3,hemi:.2,fen:'ecole',z:[[1,1,20,4,{sol:'parquet'}],[1,10,20,11,{mur:'carrel',sol:'carrel',bas:0}]]},
  map:`######################
 #a..b..#c...nd#e...f.#
 #......#......#......#
@@ -178,7 +178,7 @@ Lisez tout. Ne parlez à personne.`,'(signature illisible)'],
  out:['En passant devant la classe, vous voyez neuf chaises tirées. Neuf petites mains ont laissé leur trace sur la vitre.','De l’intérieur.']},
 /* ------------------------------------------------ 8 */
 {n:'Dossier 8',t:'Station Borée',s:'Arctique, 81° nord. Moins quarante et un',son:{r:34.6,v:1.5},
- th:{deco:'polaire',lune:1,mur:'metal',mur2:'neige',sol:'metal',pla:'metal',h:2.7,fog:0x0a0f15,dens:.06,z:[[1,5,22,8,{sol:'neige',pla:0,mur:'metal'}]]},
+ th:{ext:'polaire',deco:'polaire',mur:'clairM',bas:['metal',1],tr:'gris',mur2:'neige',sol:'metal',pla:'metal',h:2.7,hf:3.1,fac:'tole',hemi:.34,fen:'polaire',pas:2,z:[[1,5,22,8,{air:1,sol:0,pla:0}]]},
  map:`########################
 #a...b#......#c...d#####
 #.....D......E.....#####

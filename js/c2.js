@@ -1,5 +1,5 @@
 // Dossiers 7 à 1, la fin, et l'épisode caché
-import {txt,trait} from './puz.js?v=7';import {TAU} from './engine.js?v=7';import {thorax} from './c1.js?v=7';
+import {txt,trait} from './puz.js?v=8';import {TAU} from './engine.js?v=8';import {thorax} from './c1.js?v=8';
 const bandes=P=>(x,w,h)=>{x.fillStyle='#0c1418';x.fillRect(-w/2,-h/2,w,h);[...P].forEach((k,i)=>{if(+k){x.fillStyle='#dfe8e4';x.globalAlpha=.85;x.fillRect(-w*.3,-h/2+h*(i+.6)/(P.length+.4),w*.6,h*.055);x.globalAlpha=1}})};
 const homme=(x,X,Y,s,o={})=>{x.save();x.translate(X,Y);x.scale(s,s);x.fillStyle=o.v||'#0c0b0a';x.beginPath();x.moveTo(-34,230);x.lineTo(-40,60);x.quadraticCurveTo(-46,22,-14,14);x.lineTo(14,14);x.quadraticCurveTo(46,22,40,60);x.lineTo(34,230);x.fill();x.fillStyle=o.p||'#a59b86';x.beginPath();x.ellipse(0,-16,20,27,0,0,TAU);x.fill();x.fillStyle='#0009';for(const q of[-1,1]){x.beginPath();x.ellipse(q*8,-19,4.6,5.5,0,0,TAU);x.fill()}x.restore()};
 const portrait=(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#7f7a68');g.addColorStop(1,'#3a372e');x.fillStyle=g;x.fillRect(0,0,w,h);homme(x,w/2,h*.42,2.1);x.fillStyle='#d9d0b4';x.fillRect(w*.3,h*.82,w*.4,h*.1);txt(x,'N° 5. SORTIE : JAMAIS',w/2,h*.872,30,'#1a1510',w*.36);txt(x,'PAVILLON 5',w/2,h*.06,28,'#1a1510')};
@@ -7,7 +7,7 @@ const famille=(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0
 export const C2=[
 /* ------------------------------------------------ 7 */
 {n:'Dossier 7',t:'L’Ombline',s:'Cargo à la dérive, mer de Barents',son:{r:32.7,m:1.4,v:.4},
- th:{deco:'navire',mur:'metal',sol:'metal',pla:'metal',h:2.6,fog:0x05080a,z:[[10,5,19,10,{h:4.4}]]},
+ th:{ext:'mer',hab:'cale',vue:['canot','Canot'],plein:[[7,4,7,4]],deco:'navire',mur:'coqueB',tr:'gris',sol:'metal',pla:'metal',h:2.6,hf:3.4,fac:'coqueB',hemi:.28,z:[[1,1,4,3,{mur:'lambris',sol:'parquet',fen:'passerelle'}],[6,1,13,4,{air:1,sol:'pont',pla:0}],[7,5,8,11,{air:1,sol:'pont',pla:0}],[15,1,19,3,{mur:'lambris',sol:'moquette',fen:'rond'}],[1,5,6,8,{mur:'metal'}],[9,5,19,10,{h:4.4,tr:0}]]},
  map:`#####################
 #a..b#c......d#e...f#
 #....D........E.....#
@@ -21,12 +21,12 @@ export const C2=[
       #S.#m........n#
       ##X############`,
  p:{q:'conteneur',b:'livres',l:'chaudiere',k:'tuyaux',d:'casiers',m:'baril'},
- l:[[3,2,0xffd090,5,9,1],[9,2,0xcfe0d8,5,10,1],[17,2,0xffd090,5,9,0,'pression'],[3,6,0xff6040,6,9,1],[14,7,0x9fc0d8,7,14,1],[7,8,0xcfe0d8,4,9]],
+ l:[[3,2,0xffd090,5,9,1],[9,2,0xcfe0d8,5,10,1],[17,2,0xffd090,5,9,0,'pression'],[3,6,0xff6040,6,9,1],[14,7,0xb8d0e0,15,16],[7,8,0xcfe0d8,4,9]],
  e:{c:{t:'act',id:'feu',p:'fanal',l:'Fanal',repeat:1,say:'Le fanal clignote. Toujours la même chose.'},D:{t:'door',st:'metal',lock:'passe',msg:'La passerelle. Un cadenas à quatre lettres.'},H:{t:'door',st:'metal',lock:'position',msg:'Salle des machines. Verrouillée depuis la passerelle.'},E:{t:'door',st:'metal',lock:'pression',msg:'Cabine du capitaine. Le joint est sous pression.'},K:{t:'door',st:'metal',id:'cale',key:'clecale',msg:'La cale. Fermée à clé. Quatre cents personnes ne font aucun bruit.'},F:{t:'door',st:'metal'},
   a:{t:'pan',id:'position',pw:1.05,pz:['carte',{co:'#7d929a',a:[75,320,200],st:[[79,327,'Phare A'],[504,467,'Phare B'],[398,72,'Phare C']]}],give:'clecale',l:'Table des cartes'},
   g:{t:'pan',id:'pression',pz:['jauges',{m:[[1,2,0],[2,0,1],[0,1,2]],c:[8,8,11],v:[2,3,4],l:['CHAUDIÈRE','COQUE','CALE'],t:'PRESSIONS'}],l:'Pupitre des pressions'},h:{t:'note',doc:'mecano',on:'table'},
   i:{t:'pan',id:'grue',pz:['hanoi',{n:4,t:'GRUE : TOUT SUR LE QUAI C',l:'1234'}],give:'bande',l:'Commande de la grue'},j:{t:'note',doc:'manifeste',on:'caisse'},n:{t:'mur',w:1.6,h:.9,txt:'ILS TIENNENT|DEBOUT DEDANS'},
-  e:{t:'slot',id:'ecoute',need:'bande',on:'bureau',p:'lecteur',doc:'b7',l:'Magnétophone',msg:'Le magnétophone du capitaine.'},f:{t:'note',doc:'capitaine',on:'table'},X:{t:'exit',if:'ecoute',msg:'Le canot est là. Il reste quelque chose à entendre.'}},
+  e:{t:'slot',id:'ecoute',need:'bande',on:'bureau',p:'lecteur',doc:'b7',l:'Magnétophone',msg:'Le magnétophone du capitaine.'},f:{t:'note',doc:'capitaine',on:'table'},X:{t:'exit',vue:'canot',l:'Canot',if:'ecoute',msg:'Le canot est là. Il reste quelque chose à entendre.'}},
  plus:{'6,1':{t:'note',doc:'code7',on:'table'},'6,3':{t:'pan',id:'passe',d:'w',pz:['mot',{mot:'ECHO',abc:'ACEHILNORS',t:'PASSERELLE'}],l:'Cadenas à lettres'},'2,1':{t:'note',doc:'bord',on:'table'}},
  docs:{code7:['Aide-mémoire du radio','A ·−      C −·−·    E ·\nH ····    I ··      L ·−··\nN −·      O −−−     R ·−·\nS ···\n\nSi le fanal parle encore, c’est que le mot de passe n’a pas changé. Regardez-le quatre lettres durant.'],bord:['Livre de bord','Le navire fait route au 40.\n\nRelèvements comptés depuis la proue, comme toujours :\nphare A au 35, phare B au 280, phare C au 160.\n\nAjoutez le cap pour reporter sur la carte. Le second refuse de le faire. Le second refuse aussi de cligner des yeux.'],
   mecano:['Consigne des machines','Trois vannes. Chacune agit sur deux cadrans, et jamais avec la même force.\n\nAmenez les trois aiguilles pile sur la marque. La cabine du capitaine se déverrouillera.\n\nLe bruit que vous entendez dans la cale n’est pas la mer.'],
@@ -38,7 +38,7 @@ export const C2=[
  out:['Le canot s’éloigne. Sur le pont, ils sont tous sortis. Quatre cents. Ils saluent de la main.','Le capitaine salue aussi. Il n’a plus le mal de mer.']},
 /* ------------------------------------------------ 6 */
 {n:'Dossier 6',t:'Pavillon 5',s:'Hôpital psychiatrique de Danvers',son:{r:46.2,e:.8,v:.3},
- th:{deco:'asile',mur:'platre',sol:'lino',pla:'platre',h:3,fog:0x060606,z:[[1,8,6,10,{mur:'carrel',sol:'carrel'}],[17,8,22,10,{mur:'bois',sol:'moquette'}]]},
+ th:{ext:'asile',deco:'asile',mur:'platre',bas:['peintB',1.3],tr:'gris',sol:'lino',pla:'platre',h:3.2,hemi:.17,fen:'barre',z:[[1,8,6,10,{mur:'carrel',sol:'carrel',bas:0}],[17,8,22,10,{mur:'lambris',sol:'moquette',bas:0,fen:'maison',rid:'cote'}],[1,1,22,2,{bas:0,mur:'carrel'}]]},
  map:`########################
 #a..#b..#c..#d..#e..#f.#
 #...#...#...#...#...#..#
@@ -69,7 +69,7 @@ export const C2=[
  out:['Derrière vous, la porte de la cellule 4 s’ouvre. Vous n’y avez pas touché.','« Il ne reste personne à soigner », annonce le haut-parleur, d’une voix heureuse.']},
 /* ------------------------------------------------ 5 */
 {n:'Dossier 5',t:'La grande oreille',s:'Radiotélescope de Green Hollow',son:{r:30.9,e:1.3,v:.6},
- th:{deco:'serveur',mur:'beton',sol:'lino',pla:'dalle',h:3,fog:0x05070a,z:[[7,1,13,8,{h:5.5,sol:'metal'}]]},
+ th:{ext:'radio',deco:'serveur',mur:'creme',bas:['peintB',1],tr:'gris',sol:'lino',pla:'dalle',h:3,hf:3.3,fac:'bardage',hemi:.28,fen:'labo',pas:2,plein:[[7,0,13,0],[7,4,7,4],[13,4,13,4]],z:[[7,1,13,8,{air:1,sol:'herbe',pla:0}],[10,9,10,9,{air:1,sol:'gravier',pla:0}]]},
  map:`#######################
 #a...b#z.....z#c....d.#
 #.....D.......E.......#
@@ -80,7 +80,7 @@ export const C2=[
 #.....H..S....#k......#
 #######.......#########
       ####X####        `,
- p:{q:'livres',z:'serveur',w:'machine',k:'classeur',T:'antenne'},
+ p:{q:'livres',z:'serveur',w:'machine',k:'classeur',T:'antenneR'},
  l:[[3,2,0xffd0a0,5,9,1],[10,3,0x7fa8d8,7,13],[18,2,0x9fe0c0,5,10,1,'coupole'],[18,6,0x9fe0c0,5,10,0,'signal'],[3,6,0xffd0a0,5,9,1,'message']],
  e:{D:{t:'door',st:'metal'},b:{t:'pan',id:'coupole',on:'bureau',pz:['anneaux',{N:10,cp:[[0,2],[0,1],[1,2]],p:[3,4,2],t:'COUPOLE'}],l:'Pointage de la coupole'},a:{t:'note',doc:'astro',on:'table'},E:{t:'door',st:'metal',lock:'coupole',msg:'Salle d’écoute. Elle s’ouvre quand la coupole est pointée.'},
   c:{t:'pan',id:'signal',on:'bureau',pz:['ondes',{v:[5,4,3],t:'ACCORDER LA COURBE FINE SUR LA LARGE'}],l:'Analyseur de signal'},d:{t:'note',doc:'inventaire',on:'table'},G:{t:'door',st:'metal',lock:'signal',msg:'Salle de décodage. En attente du signal.'},
@@ -96,7 +96,7 @@ export const C2=[
  out:['Dans le ciel, une étoile s’éteint. Puis celle d’à côté.','L’astronome de garde range son thermos. Il n’a plus envie d’écouter.']},
 /* ------------------------------------------------ 4 */
 {n:'Dossier 4',t:'Silo',s:'Base de lancement désaffectée, Dakota',son:{r:29.1,m:1,e:.6},
- th:{deco:'indus',mur:'beton',sol:'beton',pla:'beton',h:2.9,fog:0x060605,z:[[6,1,13,9,{h:9,sol:'metal'}]]},
+ th:{hab:'silo',deco:'indus',mur:'beton',bas:['peintV',1.1],sol:'beton',pla:'beton',h:2.9,fog:0x0b0b0a,dens:.04,hemi:.2,z:[[6,1,13,9,{h:18,sol:'metal',bas:0}]]},
  map:`#######################
 #a..b#c......d#e...f..#
 #....D........E.......#
@@ -124,7 +124,7 @@ export const C2=[
  out:['Le second officier vous attendait près de l’échelle, une arme à la main. Il vous a regardé longtemps.','« C’est donc vous », a-t-il dit. Il a posé l’arme, et il s’est assis dans le noir.']},
 /* ------------------------------------------------ 3 */
 {n:'Dossier 3',t:'La maison',s:'Votre adresse. Votre clé. Votre porte',son:{r:41.2,e:.5},
- th:{deco:'maison',mur:'papier',sol:'bois',pla:'platre',h:2.7,fog:0x070605,z:[[12,1,17,3,{mur:'carrel',sol:'lino'}],[1,5,4,7,{sol:'moquette'}],[11,5,17,7,{mur:'grange',pla:'grange'}]]},
+ th:{ext:'maison',deco:'maison',mur:'fleurs',sol:'parquet',pla:'platre',tr:'blanc',corn:1,h:2.7,hemi:.2,fen:'maison',pas:2,rid:'cote',rc:0x6d5a3c,z:[[12,1,17,3,{mur:'carrel',sol:'lino',corn:0}],[1,5,4,7,{sol:'moquette',mur:'papier'}],[11,5,17,7,{mur:'grange',pla:'grange',tr:0,rid:0}]]},
  map:`###################
 #a..b#c....d#e...f#
 #....D......E.....#
@@ -151,7 +151,7 @@ export const C2=[
  out:['Sur le perron, vos parents vous font signe. Ils ont mis leurs manteaux à l’envers.','Vous n’avez pas peur d’eux. C’est cela, qui vous fait peur.']},
 /* ------------------------------------------------ 2 */
 {n:'Dossier 2',t:'L’abri',s:'Coordonnées trouvées dans votre poche',son:{r:27.5,m:.8},
- th:{deco:'indus',mur:'beton',sol:'beton',pla:'beton',h:2.8,fog:0x040505,z:[[7,10,13,12,{mur:'bois',sol:'moquette'}]]},
+ th:{hab:'abri',deco:'indus',mur:'beton',bas:['peintV',1.1],sol:'beton',pla:'beton',h:2.8,fog:0x060707,dens:.06,hemi:.17,z:[[7,10,13,12,{mur:'bois',sol:'moquette'}]]},
  map:`#######################
 #a...b#c.....d#e.....f#
 #.....D.......E.......#
@@ -199,7 +199,7 @@ export const C2=[
  p:{},l:[],e:{x:{t:'act',id:'place',p:'place',l:'Votre place',far:4}},docs:{},steps:[['place','Tout le monde regarde le ciel. Il reste une place dans le premier rang.']],on:{},out:[]},
 /* ------------------------------------------------ épisode caché */
 {n:'Épisode sans numéro',t:'Salle blanche',s:'Centre de données. Vous êtes technicien de nuit',secret:1,son:{r:49,e:1.6,m:.9},
- th:{deco:'serveur',mur:'metal',sol:'dalle',pla:'dalle',h:3.1,fog:0x04070a,z:[[1,1,5,7,{mur:'platre',sol:'lino'}],[13,9,19,10,{mur:'beton',sol:'beton'}]]},
+ th:{hab:'blanche',deco:'serveur',mur:'clairM',sol:'dalle',pla:'dalle',h:3.1,fog:0x0a1016,dens:.045,hemi:.4,z:[[1,1,5,7,{mur:'platre',sol:'lino'}],[13,9,19,10,{mur:'beton',sol:'beton'}]]},
  map:`#######################
 #a...b#..............c#
 #.....D..s..s..s..s...#

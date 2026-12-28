@@ -17,6 +17,7 @@ Hommage non commercial d'un fan : les noms de Fox Mulder et Dana Scully appartie
 - `js/engine.js` : rendu, marche, regard, lampe, poursuivant
 - `js/audio.js` : bande sonore, entièrement générée
 - `js/kit.js`, `js/world.js` : matières, objets, construction des lieux
+- `js/lieux.js` : plein air, façades, fenêtres, ciel et paysages de chaque dossier
 - `js/decor.js` : objets détaillés, bâtiments, silhouettes
 - `js/enq.js` : indices, reconstitutions, rapports, pensées et dialogues
 - `js/recit.js` : prologue, témoins, trajets, énigmes remplacées

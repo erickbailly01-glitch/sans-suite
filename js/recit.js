@@ -1,6 +1,6 @@
 // Le fil de l'enquête : prologue, témoins à interroger, trajets entre les affaires, énigmes remplacées
 // voix : moi (pensée, à voix basse), A (l'agent qui parle), M, S, et un timbre par témoin
-import {thorax} from './c1.js?v=10';
+import {thorax} from './c1.js?v=11';
 export const NOMS2={plaque:'Plaque du FBI',arme:'Arme de service',badge14:'Badge de Paul'};
 const face={ouv:[['Montrer ma plaque',1,[['A','FBI. J’ai quelques questions.']]]]};
 /* témoins : pour chaque réponse, v = vrai, p = la pièce qui prouve le mensonge */
@@ -88,7 +88,7 @@ harlan:{t:'tem',id:'harlan',qui:'H',nom:'Monsieur Harlan',fig:{h:'salopette',ch:
 };
 /* prologue */
 export const PRO={n:'Prologue',t:'Un courrier pour vous',s:'FBI, Washington. Service des personnes disparues, 23 h 40',pro:1,son:{r:43.6,v:.5},
- th:{ext:'ville',hab:'disparus',lst:['avis','cadres','avis','plante','poubelle','extincteur'],mur:'bureauP',bas:['lambris',.62],tr:'cuir',fen:'bureau',lu:.9,sol:'moquette',pla:'dalle',h:2.8,deco:'bureau',hemi:.8},
+ th:{ext:'ville',hab:'disparus',mob:{bureau:'bureauF',table:'tableF'},lst:['avis','cadres','avis','plante','poubelle','extincteur'],mur:'bureauP',bas:['lambris',.62],tr:'cuir',fen:'bureau',lu:.9,sol:'moquette',pla:'dalle',h:2.8,deco:'bureau',hemi:.8},
  map:`################
 #a..b..#c...d.f#
 #......D.......#
@@ -98,7 +98,7 @@ export const PRO={n:'Prologue',t:'Un courrier pour vous',s:'FBI, Washington. Ser
 #............hi#
 #..S...........#
 #######X########`,
- p:{e:'classeur'},props:[[6,1,'liege',-1.57],[2,3,'posteF',0],[6,4,'portemanteau',3.14],[5,4,'avis',3.14],[14,3,'carteM',-1.57],[10,3,'posteF',3.14],[13,3,'posteF',3.14],[8,4,'classeur',3.14],[14,4,'plante',3.14],[1,6,'fontaine'],[5,6,'photocop'],[7,6,'horlogeM'],[8,6,'medaillon'],[9,6,'drapeau'],[5,7,'extincteur']],
+ p:{e:'classeur'},props:[[6,1,'liege',-1.57],[2,3,'posteF',0],[5,3,'posteF',0],[6,4,'portemanteau',3.14],[5,4,'medaillon',3.14],[4,4,'blouson',3.14],[14,3,'carteM',-1.57],[9,3,'posteF',3.14],[10,3,'posteF',3.14],[12,3,'posteF',3.14],[13,3,'posteF',3.14],[9,4,'banniere',3.14],[12,4,'medaillon',3.14],[13,4,'blouson',3.14],[8,4,'classeur',3.14],[14,4,'plante',3.14],[1,6,'fontaine'],[5,6,'photocop'],[7,6,'horlogeM'],[8,6,'medaillon'],[9,6,'drapeau'],[5,7,'extincteur']],
  l:[[2,2,0xffd09a,15,10],[5,3,0xffc887,7,8],[11,2,0xffc080,14,10],[4,7,0xb8d0e0,11,12,1],[12,7,0xcfe0e8,13,11]],
  e:{D:{t:'door'},G:{t:'door'},F:{t:'door'},a:{t:'note',doc:'lettre',on:'bureau'},b:{t:'item',it:'bande',on:'table'},c:{t:'slot',id:'ecoute',need:'bande',on:'bureau',p:'lecteur',doc:'b0',l:'Magnétophone',msg:'Un vieux magnétophone. Personne ne s’en sert plus.'},
   f:{t:'act',id:'telsup',p:'telephone',on:'bureau',if:'ecoute',l:'Téléphone',msg:'Pas d’appel.',doc:'telsup'},h:{t:'item',it:'plaque',on:'bureau'},i:{t:'item',it:'arme',on:'bureau'},X:{t:'exit',if:'telsup',msg:'Pas avant d’avoir écouté cette bande.'},d:{t:'mur',w:1.5,h:.9,txt:'41 DOSSIERS|41 RETROUVÉS',c:'#c9c4b0',l:'Tableau des affaires',say:'Quarante et une affaires. Quarante et une personnes retrouvées. Je n’ai jamais su dire comment je faisais.'}},

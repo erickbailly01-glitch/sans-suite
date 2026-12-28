@@ -1,5 +1,5 @@
 // Matières, objets et construction des lieux : tout est fabriqué ici
-import {T,E,clamp,lerp,TAU,C,chr} from './engine.js?v=10';import {mergeGeometries} from '../lib/three.min.js';
+import {T,E,clamp,lerp,TAU,C,chr} from './engine.js?v=11';import {mergeGeometries} from '../lib/three.min.js';
 let sd=7;export const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647},seed=s=>{sd=s};
 export const can=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h||w;f&&f(c.getContext('2d'),w,h||w);return c};
 export const tex=(c,o={})=>{const t=new T.CanvasTexture(c);t.colorSpace=o.lin?T.NoColorSpace:T.SRGBColorSpace;t.anisotropy=4;if(o.rep){t.wrapS=t.wrapT=T.RepeatWrapping}return t};
@@ -38,6 +38,10 @@ export function mats(){const N=256;
   mk('clairM',(u,v)=>{const k=(.8+.25*f(u,v))*stain(u,v,.8),j=(u*2%1<.012||v*2%1<.012)?.5:1;return[134*k*j,142*k*j,138*k*j,j*.6]},{roughness:.5,metalness:.15},.5);
   mk('pont',(u,v)=>{const p=u*8%1,j=p<.07?.3:1,k=.55+.35*f(u*.7%1,v*.2)+.25*h((u*8|0)*5,v*6|0);return[108*k*j,92*k*j,72*k*j,k*j]},{roughness:.6},.8);
   mk('bureauP',(u,v)=>{const k=(.9+.12*f(u,v))*(.8+.2*stain(u,v,.5));return[158*k,152*k,132*k,f(u,v)]},{},.25);
+  mk('blancP',(u,v)=>{const j=(u*2%1<.008||v<.006)?.62:1,k=.97+.05*f(u,v);return[186*k*j,192*k*j,196*k*j,j]},{roughness:.42},.25);
+  mk('dalleT',(u,v)=>{const a=u*4%1,c=v*4%1,j=a<.014||c<.014,p=((u*4|0)+(v*4|0))%2,d=p&&Math.hypot(a*10%1-.5,c*10%1-.5)<.2&&a>.08&&a<.92&&c>.08&&c<.92,k=.97+.05*f(u,v);return j?[78,84,88,.3]:d?[44,48,52,.2]:[162*k,168*k,172*k,.8]},{roughness:.3},.4);
+  mk('plafT',(u,v)=>{const j=(u*4%1<.02||v*4%1<.02)?.7:1,k=.95+.08*h(u*64,v*64);return[164*k*j,168*k*j,170*k*j,j]},{},.3);
+  mk('moqG',(u,v)=>{const p=((u*4|0)+(v*4|0))%2,k=(p?.9:1)*(.75+.4*h(u*64,v*64));return[58*k,68*k,82*k,h(u*64,v*64)]},{},.8);
   mk('lambris',(u,v)=>{const p=u*8|0,w=f(u*.8%1,v*.3),j=(u*8%1<.05)?.35:1,k=.55+.5*w+.18*h(p*5,2);const c=mix([66,38,22],[128,82,48],clamp(k-.3,0,1));return[c[0]*j,c[1]*j,c[2]*j,k*j]},{roughness:.5},.8);
   mk('peintV',(u,v)=>{const k=(.85+.2*f(u,v))*stain(u,v);return[66*k,92*k,78*k,f(u,v)]},{roughness:.4},.35);
   mk('peintB',(u,v)=>{const k=(.85+.2*f(u,v))*stain(u,v);return[78*k,98*k,108*k,f(u,v)]},{roughness:.4},.35);
@@ -45,7 +49,7 @@ export function mats(){const N=256;
   mk('parquet',(u,v)=>{const p=v*8|0,q=(u*2+(p%3)*.33)|0,j=(v*8%1<.05||(u*2+(p%3)*.33)%1<.012)?.4:1,k=.6+.35*f(u*.3,v)+.35*h(p*3+q*11,q*5);return[118*k*j,78*k*j,46*k*j,k*j]},{roughness:.42},.6);
   mk('fleurs',(u,v)=>{const k=(.8+.25*f(u,v))*stain(u,v,.9),a=u*9%1-.5,b=v*9%1-.5,l=Math.hypot(a,b),t=Math.atan2(b,a),p=l<.24+.07*Math.cos(t*5),e=Math.abs(u*3%1-.5)<.02;return p?[140*k,104*k,84*k,.6]:l<.3&&Math.cos(t*2+1)>.7?[112*k,116*k,82*k,.55]:e?[148*k,134*k,98*k,.5]:[164*k,152*k,122*k,.5]},{},.3);
   const S=(n,c,r=.7,o={})=>{M[n]=new T.MeshStandardMaterial({color:c,roughness:r,...o});M[n].keep=1};
-  S('noir',0x0c0c0d,.6);S('gris',0x4b4e50,.6);S('clair',0x9a998f,.6);S('blanc',0xb9b8b0,.6);S('beige',0x8f866f,.7);S('vert',0x38473d,.6);S('bleu',0x2c3a4a,.6);S('rouge',0x5e1a16,.5);S('acier',0x9a9ea3,.32,{metalness:.9});S('laiton',0xa5803f,.4,{metalness:.9});S('rouille',0x5b3a26,.85,{metalness:.3});S('drap',0x8e8c80,.95);S('cuir',0x35211a,.55);S('peau',0xa59c8d,.62);S('costume',0x101114,.85);S('chemise',0x8d8f8e,.8);S('cable',0x15161a,.5);S('carton',0x77603f,.9);S('porteM',0x8a3a24,.55);S('porteF',0x3c5a58,.55);
+  S('noir',0x0c0c0d,.6);S('gris',0x4b4e50,.6);S('clair',0x9a998f,.6);S('blanc',0xb9b8b0,.6);S('beige',0x8f866f,.7);S('vert',0x38473d,.6);S('bleu',0x2c3a4a,.6);S('rouge',0x5e1a16,.5);S('acier',0x9a9ea3,.32,{metalness:.9});S('laiton',0xa5803f,.4,{metalness:.9});S('rouille',0x5b3a26,.85,{metalness:.3});S('drap',0x8e8c80,.95);S('cuir',0x35211a,.55);S('peau',0xa59c8d,.62);S('costume',0x101114,.85);S('chemise',0x8d8f8e,.8);S('cable',0x15161a,.5);S('carton',0x77603f,.9);S('porteM',0x8a3a24,.55);S('porteB',0xb4bcc0,.4);S('blancM',0xc8ced1,.4);S('betonP',0x7d8386,.6);S('pcB',0xb9ae92,.6);S('pcC',0xa2977c,.6);S('stratif',0x8d7252,.4);S('jauneP',0xc9b04a,.7);S('marineT',0x1c2a4a,.9);S('porteF',0x3c5a58,.55);
   M.verre=new T.MeshStandardMaterial({color:0x9fb4b8,roughness:.08,transparent:true,opacity:.16,depthWrite:false});M.verre.keep=1;M.nuit=new T.MeshBasicMaterial({color:0x080c12});M.nuit.keep=1}
 /* formes */
 const wUV=(g,s=.5)=>{g=g.index?g.toNonIndexed():g;const p=g.attributes.position,n=g.attributes.normal,u=new Float32Array(p.count*2);for(let i=0;i<p.count;i++){const a=Math.abs(n.getX(i)),b=Math.abs(n.getY(i)),c=Math.abs(n.getZ(i));let x,y;if(b>=a&&b>=c){x=p.getX(i);y=p.getZ(i)}else if(a>=c){x=p.getZ(i);y=p.getY(i)}else{x=p.getX(i);y=p.getY(i)}u[i*2]=x*s;u[i*2+1]=y*s}g.setAttribute('uv',new T.BufferAttribute(u,2));return g};

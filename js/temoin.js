@@ -1,5 +1,5 @@
 // Les vivants : visages, vêtements, regard, bouche. Et l'arme de service, tenue à la main
-import {T,TAU,clamp} from './engine.js?v=10';import {M,at,can} from './kit.js?v=10';
+import {T,TAU,clamp} from './engine.js?v=11';import {M,at,can} from './kit.js?v=11';
 const L={},mat=(k,c,r=.7,o={})=>L[k]??=(()=>{const m=new T.MeshStandardMaterial({color:c,roughness:r,...o});m.keep=1;return m})();
 const ms=(g,m)=>{const x=new T.Mesh(g,m);x.castShadow=!m.transparent;x.receiveShadow=true;return x};
 const CH={gris:0x77756f,brun:0x2c1c12,blanc:0xa9a59a,roux:0x6b3418,noir:0x121110},HA={garde:[0x26323f,0x1b242e,0x8f9aa0],gilet:[0x5a2f22,0x3a342c,0xa39c86],chale:[0x4a3a4c,0x2c2a30,0x6a5a48],salopette:[0x2f435a,0x2f435a,0x7a3126],blouse:[0x4c5a5e,0x2a2c2e,0x8a8a80],pull:[0x3c4a38,0x2c2c30,0x6a6a5a],robe:[0x6a5560,0x3a3038,0x8c7a78],pilote:[0x4a3a26,0x25282c,0x9a8f78],soin:[0xb7bcb8,0x3a4a50,0xc8cbc6],fbi:[0x15171b,0x15171b,0xb5b7b4]};

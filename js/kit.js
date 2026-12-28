@@ -1,5 +1,5 @@
 // Matières, objets et construction des lieux : tout est fabriqué ici
-import {T,E,clamp,lerp,TAU,C,chr} from './engine.js?v=9';import {mergeGeometries} from '../lib/three.min.js';
+import {T,E,clamp,lerp,TAU,C,chr} from './engine.js?v=10';import {mergeGeometries} from '../lib/three.min.js';
 let sd=7;export const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647},seed=s=>{sd=s};
 export const can=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h||w;f&&f(c.getContext('2d'),w,h||w);return c};
 export const tex=(c,o={})=>{const t=new T.CanvasTexture(c);t.colorSpace=o.lin?T.NoColorSpace:T.SRGBColorSpace;t.anisotropy=4;if(o.rep){t.wrapS=t.wrapT=T.RepeatWrapping}return t};
@@ -66,7 +66,7 @@ const Z=-.98;// plan du mur
 export const PR={
   bureau(g){b(g,1.5,.05,.72,'bois',0,.75,Z+.4);for(const x of[-.6,.6])b(g,.36,.72,.62,'bois',x,.36,Z+.38);for(const y of[.2,.42,.62])b(g,.12,.02,.02,'laiton',.6,y,Z+.7);return[1.5,.75]},
   table(g){b(g,1.3,.05,.75,'bois',0,.74,Z+.6);for(const x of[-.55,.55])for(const z of[-.28,.28])b(g,.06,.72,.06,'bois',x,.36,Z+.6+z);return[1.3,.95]},
-  chaise(g){b(g,.44,.04,.44,'bois',0,.46,0);for(const x of[-.19,.19])b(g,.04,.55,.04,'bois',x,.735,-.2);b(g,.4,.42,.03,'bois',0,.78,-.2);for(const x of[-.18,.18])for(const z of[-.18,.18])b(g,.04,.46,.04,'bois',x,.23,z);return[.5,.5,.75]},
+  chaise(g){b(g,.44,.04,.44,'bois',0,.46,0);for(const x of[-.19,.19])b(g,.04,.55,.04,'bois',x,.735,-.2);b(g,.4,.42,.03,'bois',0,.78,-.2);for(const x of[-.18,.18])for(const z of[-.18,.18])b(g,.04,.46,.04,'bois',x,.23,z);return[.5,.5,0]},
   classeur(g){for(const x of[-.52,0,.52]){b(g,.5,1.42,.6,'vert',x,.71,Z+.32);for(let i=0;i<4;i++){b(g,.44,.3,.02,'vert',x,.2+i*.34,Z+.635);b(g,.12,.025,.03,'acier',x,.27+i*.34,Z+.655);b(g,.14,.06,.01,'beige',x,.17+i*.34,Z+.648)}}return[1.56,.65]},
   etagere(g){for(const x of[-.85,.85])b(g,.05,2.1,.45,'metal',x,1.05,Z+.25);for(let i=0;i<5;i++){b(g,1.7,.03,.45,'metal',0,.1+i*.49,Z+.25);if(i<4)for(let k=0;k<4;k++)if(rnd()>.25){const h=.2+rnd()*.13;b(g,.32,h,.34,'carton',-.62+k*.41+rnd()*.05,.114+i*.49+h/2,Z+.25,rnd()*.2-.1)}}return[1.75,.5]},
   livres(g){b(g,1.7,2.1,.05,'bois',0,1.05,Z+.05);for(let i=0;i<5;i++){b(g,1.7,.04,.32,'bois',0,.08+i*.5,Z+.2);if(i<4){let x=-.78;while(x<.74){const w=.04+rnd()*.05,h=.26+rnd()*.14;b(g,w,h,.22,['rouge','vert','bleu','beige','cuir','noir'][rnd()*6|0],x,.1+i*.5+h/2,Z+.19);x+=w+.006+(rnd()<.08?.12:0)}}}return[1.75,.4]},

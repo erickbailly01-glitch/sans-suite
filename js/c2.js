@@ -1,5 +1,5 @@
 // Dossiers 7 à 1, la fin, et l'épisode caché
-import {txt,trait} from './puz.js?v=19';import {TAU} from './engine.js?v=19';import {thorax} from './c1.js?v=19';
+import {txt,trait} from './puz.js?v=20';import {TAU} from './engine.js?v=20';import {thorax} from './c1.js?v=20';
 const bandes=P=>(x,w,h)=>{x.fillStyle='#0c1418';x.fillRect(-w/2,-h/2,w,h);[...P].forEach((k,i)=>{if(+k){x.fillStyle='#dfe8e4';x.globalAlpha=.85;x.fillRect(-w*.3,-h/2+h*(i+.6)/(P.length+.4),w*.6,h*.055);x.globalAlpha=1}})};
 const homme=(x,X,Y,s,o={})=>{x.save();x.translate(X,Y);x.scale(s,s);x.fillStyle=o.v||'#0c0b0a';x.beginPath();x.moveTo(-34,230);x.lineTo(-40,60);x.quadraticCurveTo(-46,22,-14,14);x.lineTo(14,14);x.quadraticCurveTo(46,22,40,60);x.lineTo(34,230);x.fill();x.fillStyle=o.p||'#a59b86';x.beginPath();x.ellipse(0,-16,20,27,0,0,TAU);x.fill();x.fillStyle='#0009';for(const q of[-1,1]){x.beginPath();x.ellipse(q*8,-19,4.6,5.5,0,0,TAU);x.fill()}x.restore()};
 const portrait=(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#7f7a68');g.addColorStop(1,'#3a372e');x.fillStyle=g;x.fillRect(0,0,w,h);homme(x,w/2,h*.42,2.1);x.fillStyle='#d9d0b4';x.fillRect(w*.3,h*.82,w*.4,h*.1);txt(x,'N° 5. SORTIE : JAMAIS',w/2,h*.872,30,'#1a1510',w*.36);txt(x,'PAVILLON 5',w/2,h*.06,28,'#1a1510')};
@@ -38,7 +38,7 @@ export const C2=[
  out:['Le canot s’éloigne. Sur le pont, ils sont tous sortis. Quatre cents. Ils saluent de la main.','Le capitaine salue aussi. Il n’a plus le mal de mer.']},
 /* ------------------------------------------------ 6 */
 {n:'Dossier 6',t:'Pavillon 5',s:'Hôpital psychiatrique de Danvers',son:{r:46.2,e:.8,v:.3},
- th:{ext:'asile',pt:{'*':'cellule',G:'secu',H:'battante',I:'secu',X:'grille'},pn:{A:'1',B:'2',C:'3',D:'4',E:'5',F:'6',G:'PHARMACIE',I:'OBSERVATION'},deco:'asile',mur:'platre',bas:['peintB',1.3],tr:'gris',sol:'lino',pla:'platre',h:3.2,hemi:.17,fen:'barre',z:[[1,8,6,10,{mur:'carrel',sol:'carrel',bas:0}],[17,8,22,10,{mur:'lambris',sol:'moquette',bas:0,fen:'maison',rid:'cote'}],[1,1,22,2,{bas:0,mur:'carrel'}]]},
+ th:{ext:'asile',ex:'briq',cm:'roche',pt:{'*':'cellule',G:'secu',H:'battante',I:'secu',X:'grille'},pn:{A:'1',B:'2',C:'3',D:'4',E:'5',F:'6',G:'PHARMACIE',I:'OBSERVATION'},deco:'asile',mur:'platre',bas:['peintB',1.3],tr:'gris',sol:'lino',pla:'platre',h:3.2,hemi:.17,fen:'barre',z:[[1,8,6,10,{mur:'carrel',sol:'carrel',bas:0}],[17,8,22,10,{mur:'lambris',sol:'moquette',bas:0,fen:'maison',rid:'cote'}],[1,1,22,2,{bas:0,mur:'carrel'}]]},
  map:`########################
 #a..#b..#c..#d..#e..#f.#
 #...#...#...#...#...#..#
@@ -124,7 +124,7 @@ export const C2=[
  out:['Le second officier vous attendait près de l’échelle, une arme à la main. Il vous a regardé longtemps.','« C’est donc vous », a-t-il dit. Il a posé l’arme, et il s’est assis dans le noir.']},
 /* ------------------------------------------------ 3 */
 {n:'Dossier 3',t:'La maison',s:'Votre adresse. Votre clé. Votre porte',son:{r:41.2,e:.5},
- th:{ext:'maison',pt:{'*':'panneau',G:'planches',X:'entree'},deco:'maison',mur:'fleurs',sol:'parquet',pla:'platre',tr:'blanc',corn:1,h:2.7,hemi:.2,fen:'maison',pas:2,rid:'cote',rc:0x6d5a3c,z:[[12,1,17,3,{mur:'carrel',sol:'lino',corn:0}],[1,5,4,7,{sol:'moquette',mur:'papier'}],[11,5,17,7,{mur:'grange',pla:'grange',tr:0,rid:0}]]},
+ th:{ext:'maison',ex:'bardage',cm:'blanc',pt:{'*':'panneau',G:'planches',X:'entree'},deco:'maison',mur:'fleurs',sol:'parquet',pla:'platre',tr:'blanc',corn:1,h:2.7,hemi:.2,fen:'maison',pas:2,rid:'cote',rc:0x6d5a3c,z:[[12,1,17,3,{mur:'carrel',sol:'lino',corn:0}],[1,5,4,7,{sol:'moquette',mur:'papier'}],[11,5,17,7,{mur:'grange',pla:'grange',tr:0,rid:0}]]},
  map:`###################
 #a..b#c....d#e...f#
 #....D......E.....#
@@ -199,7 +199,7 @@ export const C2=[
  p:{},l:[],e:{x:{t:'act',id:'place',p:'place',l:'Votre place',far:4}},docs:{},steps:[['place','Tout le monde regarde le ciel. Il reste une place dans le premier rang.']],on:{},out:[]},
 /* ------------------------------------------------ épisode caché */
 {n:'Épisode sans numéro',t:'Salle blanche',s:'Centre de données. Vous êtes technicien de nuit',secret:1,son:{r:49,m:.7,e:1},
- th:{ext:'campus',pt:{'*':'serv'},hab:'blanche',propre:1,dm:'porteB',mob:{bureau:'bureauM',table:'tableM',fauteuil:'chaiseM',casiers:'casiersM',serveur:'baieM'},lst:['climM','affichS','cameraS','extincteur','climM'],mur:'blancP',tr:'acier',sol:'dalleT',pla:'plafT',h:3.1,lu:.7,hemi:1.15,z:[[1,1,5,7,{sol:'moqG',fen:'bureau',fd:'ws'}],[13,9,20,10,{sol:'betonP',fen:'bureau',fd:'s'}]]},
+ th:{ext:'campus',ex:'blancP',pt:{'*':'serv'},hab:'blanche',propre:1,dm:'porteB',mob:{bureau:'bureauM',table:'tableM',fauteuil:'chaiseM',casiers:'casiersM',serveur:'baieM'},lst:['climM','affichS','cameraS','extincteur','climM'],mur:'blancP',tr:'acier',sol:'dalleT',pla:'plafT',h:3.1,lu:.7,hemi:1.15,z:[[1,1,5,7,{sol:'moqG',fen:'bureau',fd:'ws'}],[13,9,20,10,{sol:'betonP',fen:'bureau',fd:'s'}]]},
  map:`#######################
 #a...b#..............c#
 #.....D..s..s..s..s...#

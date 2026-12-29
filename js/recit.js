@@ -1,6 +1,6 @@
 // Le fil de l'enquête : prologue, témoins à interroger, trajets entre les affaires, énigmes remplacées
 // voix : moi (pensée, à voix basse), A (l'agent qui parle), M, S, et un timbre par témoin
-import {thorax} from './c1.js?v=19';
+import {thorax} from './c1.js?v=20';
 export const NOMS2={plaque:'Plaque du FBI',arme:'Arme de service',badge14:'Badge de Paul'};
 const face={ouv:[['Montrer ma plaque',1,[['A','FBI. J’ai quelques questions.']]]]};
 /* témoins : pour chaque réponse, v = vrai, p = la pièce qui prouve le mensonge */
@@ -88,7 +88,7 @@ harlan:{t:'tem',id:'harlan',qui:'H',nom:'Monsieur Harlan',fig:{h:'salopette',ch:
 };
 /* prologue */
 export const PRO={n:'Prologue',t:'Un courrier pour vous',s:'FBI, Washington. Lundi 12 octobre 2026, 23 h 40',pro:1,son:{r:43.6,v:.5},
- th:{ext:'ville',hab:'disparus',pt:{'*':'verre',X:'ascenseur'},pn:{X:'4'},mob:{bureau:'bureauF',table:'tableF'},lst:['avis','cadres','avis','plante','poubelle','extincteur'],mur:'bureauP',bas:['lambris',.62],tr:'cuir',fen:'bureau',lu:.9,sol:'moquette',pla:'dalle',h:2.8,deco:'bureau',hemi:.8},
+ th:{ext:'ville',ex:'beton',hab:'disparus',pt:{'*':'verre',X:'ascenseur'},pn:{X:'4'},mob:{bureau:'bureauF',table:'tableF'},lst:['avis','cadres','avis','plante','poubelle','extincteur'],mur:'bureauP',bas:['lambris',.62],tr:'cuir',fen:'bureau',lu:.9,sol:'moquette',pla:'dalle',h:2.8,deco:'bureau',hemi:.8},
  map:`################
 #a..b..#c...d.f#
 #......D.......#

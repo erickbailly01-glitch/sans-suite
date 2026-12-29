@@ -1,5 +1,5 @@
 // Matières, objets et construction des lieux : tout est fabriqué ici
-import {T,E,clamp,lerp,TAU,C,chr} from './engine.js?v=19';import {mergeGeometries} from '../lib/three.min.js';
+import {T,E,clamp,lerp,TAU,C,chr} from './engine.js?v=20';import {mergeGeometries} from '../lib/three.min.js';
 let sd=7;export const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647},seed=s=>{sd=s};
 export const can=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h||w;f&&f(c.getContext('2d'),w,h||w);return c};
 export const tex=(c,o={})=>{const t=new T.CanvasTexture(c);t.colorSpace=o.lin?T.NoColorSpace:T.SRGBColorSpace;t.anisotropy=4;if(o.rep){t.wrapS=t.wrapT=T.RepeatWrapping}return t};
@@ -105,7 +105,8 @@ export const PR={
 let LED=[];
 export function initLed(){LED=[[.2,2.4,1],[2.4,1.4,.1],[2.5,.2,.1]].map(c=>{const m=new T.MeshBasicMaterial({color:new T.Color(...c)});m.keep=1;return m})}
 /* murs, sols, plafonds fusionnés */
-export function murs(L,th){let dy=0;const G={},put=(m,P,n,U)=>{const g=G[m]??={p:[],n:[],u:[]};for(const i of[0,1,2,0,2,3]){g.p.push(P[i][0],P[i][1]+dy,P[i][2]);g.n.push(...n);g.u.push(...U[i])}},s=.42,zone=L.zone,w=c=>c==='#'||c==='%',air=L.air;
+export function murs(L,th){let dy=0,EN='';const G={},EF=th.fac||th.ex||(th.ext?'beton':0),put=(m,P,n,U,dos)=>{if(EF&&!dos&&!n[1]&&!EN)put(EF,[P[1],P[0],P[3],P[2]],[-n[0],0,-n[2]],[U[1],U[0],U[3],U[2]],1);const g=G[(dos?'<':EN)+m]??={p:[],n:[],u:[]};for(const i of[0,1,2,0,2,3]){g.p.push(P[i][0],P[i][1]+dy,P[i][2]);g.n.push(...n);g.u.push(...U[i])}},s=.42,zone=L.zone,w=c=>c==='#'||c==='%',air=L.air;
+  const ded=(i,j)=>L.libre(i,j)&&!air(i,j)&&!L.sous(i,j),cloi=(i,j)=>chr(i,j)==='#'&&(ded(i-1,j)&&ded(i+1,j)||ded(i,j-1)&&ded(i,j+1)),corn=(i,j,a,q,h,o)=>th.bord||(L.cor??=[]).push([i*C+a*(o?1.06:.94),j*C+q*(o?1.06:.94),a,h]);
   // pan de mur, percé s'il porte une fenêtre ; bas : soubassement peint
   const pan=(i,j,a,q,m,h,bas,tr)=>{const x=i*C,y=j*C,X0=x-1,X1=x+1,Z0=y-1,Z1=y+1,[A,B]=q<0?[[X0,Z0],[X1,Z0]]:q>0?[[X1,Z1],[X0,Z1]]:a<0?[[X0,Z1],[X0,Z0]]:[[X1,Z0],[X1,Z1]],n=[-a,0,-q],k=a?1:0,o=[n[0]*.014,n[2]*.014];
     const r=(t0,t1,y0,y1,mt,of)=>{if(t1-t0<.001||y1-y0<.001)return;const L_=(t)=>[A[0]+(B[0]-A[0])*t+(of?o[0]:0),A[1]+(B[1]-A[1])*t+(of?o[1]:0)],P=L_(t0),Q=L_(t1);put(mt,[[P[0],y0,P[1]],[Q[0],y0,Q[1]],[Q[0],y1,Q[1]],[P[0],y1,P[1]]],n,[[P[k]*s,y0*s],[Q[k]*s,y0*s],[Q[k]*s,y1*s],[P[k]*s,y1*s]])};
@@ -113,15 +114,16 @@ export function murs(L,th){let dy=0;const G={},put=(m,P,n,U)=>{const g=G[m]??={p
     for(const[y0,y1,mt]of bd){if(!f){r(0,1,y0,y1,mt);continue}const u=f.w/4,t0=.5-u,t1=.5+u,v0=f.y-f.h/2,v1=f.y+f.h/2;r(0,t0,y0,y1,mt);r(t1,1,y0,y1,mt);r(t0,t1,y0,Math.min(y1,Math.max(y0,v0)),mt);r(t0,t1,Math.max(y0,Math.min(y1,v1)),y1,mt)}
     if(tr){r(0,1,0,.11,tr,1);if(bas)r(0,1,bas[1]-.025,bas[1]+.025,tr,1);if(th.corn)r(0,1,h-.08,h,tr,1)}};
   for(let j=0;j<L.rows.length;j++)for(let i=0;i<L.rows[j].length;i++){const c=chr(i,j);dy=0;
-    if(L.bat?.has(i+','+j)){if(th.fac)for(const[a,q]of[[0,-1],[0,1],[-1,0],[1,0]]){const k=(i+a)+','+(j+q);if(L.libre(i+a,j+q)&&!L.sous(i+a,j+q)||L.bat.has(k))continue;pan(i+a,j+q,-a,-q,th.fac,th.hf,th.fbas)}continue}
+    if(L.bat?.has(i+','+j)){if(th.fac||th.bord){EN='>';for(const[a,q]of[[0,-1],[0,1],[-1,0],[1,0]]){const k=(i+a)+','+(j+q);if(L.libre(i+a,j+q)&&!L.sous(i+a,j+q)||L.bat.has(k)||!th.fac&&chr(i+a,j+q)!==' ')continue;pan(i+a,j+q,-a,-q,th.fac||th.bord,th.hf||th.h,th.fbas)}EN=''}continue}
+    if(c==='#'&&th.ex&&cloi(i,j)){const hh=Math.max(...[[0,-1],[0,1],[-1,0],[1,0]].map(([a,q])=>ded(i+a,j+q)?zone(i+a,j+q).h||th.h||3:0));EN='>';for(const[a,q]of[[0,-1],[0,1],[-1,0],[1,0]]){if(L.libre(i+a,j+q)||cloi(i+a,j+q))continue;pan(i+a,j+q,-a,-q,th.ex,hh);corn(i+a,j+q,-a,-q,hh)}EN='';continue}
     if(w(c)||c===' ')continue;const z=zone(i,j),h=z.h||th.h||3,x=i*C,y=j*C,X0=x-1,X1=x+1,Z0=y-1,Z1=y+1,ex=air(i,j);if(L.marche(i,j)){const b=th.esc.y;dy=b;for(const a of[-1,1])pan(i,j,a,0,z.mur,2.8-b,0,0);continue}if(L.sous(i,j))dy=th.esc.y;
     if(z.sol)put(z.sol,[[X0,0,Z1],[X1,0,Z1],[X1,0,Z0],[X0,0,Z0]],[0,1,0],[[X0*s,-Z1*s],[X1*s,-Z1*s],[X1*s,-Z0*s],[X0*s,-Z0*s]]);
     if(z.pla&&!ex)put(z.pla,[[X0,h,Z0],[X1,h,Z0],[X1,h,Z1],[X0,h,Z1]],[0,-1,0],[[X0*s,Z0*s],[X1*s,Z0*s],[X1*s,Z1*s],[X0*s,Z1*s]]);
     for(const[a,q]of[[0,-1],[0,1],[-1,0],[1,0]]){const k=chr(i+a,j+q);
       if(!w(k)){if(k===' '||ex)continue;const hz=zone(i+a,j+q),h2=hz.h||th.h||3;if(air(i+a,j+q)||h<=h2||!z.pla)continue;const[A,B]=q<0?[[X0,Z0],[X1,Z0]]:q>0?[[X1,Z1],[X0,Z1]]:a<0?[[X0,Z1],[X0,Z0]]:[[X1,Z0],[X1,Z1]];put(z.mur,[[A[0],h2,A[1]],[B[0],h2,B[1]],[B[0],h,B[1]],[A[0],h,A[1]]],[-a,0,-q],[[0,0],[.8,0],[.8,.4],[0,.4]]);continue}
-      if(ex){if(L.clo.has((i+a)+','+(j+q)))continue;if(k==='%'){if(th.mur2!=='neige')pan(i,j,a,q,th.mur2,h);continue}pan(i,j,a,q,z.fac||th.fac||z.mur,th.hf||h,th.fbas);continue}
-      pan(i,j,a,q,k==='%'?(z.mur2||th.mur2):z.mur,h,k==='%'?0:z.bas,k==='%'?0:z.tr)}}
-  for(const m in G){const g=new T.BufferGeometry(),q=G[m];g.setAttribute('position',new T.Float32BufferAttribute(q.p,3));g.setAttribute('normal',new T.Float32BufferAttribute(q.n,3));g.setAttribute('uv',new T.Float32BufferAttribute(q.u,2));const o=new T.Mesh(g,M[m]);o.receiveShadow=true;o.castShadow=m!=='neige'&&m!=='terre';E.scene.add(o)}}
+      if(ex){if(L.clo.has((i+a)+','+(j+q)))continue;if(k==='%'){if(th.mur2!=='neige')pan(i,j,a,q,th.mur2,h);continue}EN='>';pan(i,j,a,q,z.fac||th.fac||z.mur,th.hf||h,th.fbas);EN='';continue}
+      if(th.ex&&k==='#'&&!cloi(i+a,j+q)&&!L.sous(i,j))corn(i,j,a,q,h,1);pan(i,j,a,q,k==='%'?(z.mur2||th.mur2):z.mur,h,k==='%'?0:z.bas,k==='%'?0:z.tr)}}
+  for(const m in G){const dos=m[0]==='<',m_=m.replace(/^[<>]/,''),g=new T.BufferGeometry(),q=G[m];g.setAttribute('position',new T.Float32BufferAttribute(q.p,3));g.setAttribute('normal',new T.Float32BufferAttribute(q.n,3));g.setAttribute('uv',new T.Float32BufferAttribute(q.u,2));const o=new T.Mesh(g,M[m_]);o.userData.mur=m;o.receiveShadow=true;o.castShadow=!dos&&m_!=='neige'&&m_!=='terre';E.scene.add(o)}}
 // regroupe les objets fixes par matière
 export function fusion(list){const by=new Map();for(const g of list){g.updateWorldMatrix(true,true);g.traverse(o=>{if(!o.isMesh||!o.material.keep||o.material.transparent)return;let v=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone();for(const k in v.attributes)if(!['position','normal','uv'].includes(k))v.deleteAttribute(k);if(!v.attributes.uv)return;v.applyMatrix4(o.matrixWorld);(by.get(o.material)||by.set(o.material,[]).get(o.material)).push(v);o.userData.x=1})}
   for(const g of list){const r=[];g.traverse(o=>{if(o.userData.x)r.push(o)});r.forEach(o=>{o.parent.remove(o);o.geometry.dispose()})}for(const[m,v]of by){const o=new T.Mesh(mergeGeometries(v),m);o.castShadow=o.receiveShadow=true;E.scene.add(o);v.forEach(x=>x.dispose())}}

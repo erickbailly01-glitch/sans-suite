@@ -40,3 +40,7 @@ La partie est sauvegardée sur le téléphone. Aucune installation.
 ## Personnages
 
 Les corps, les peaux, les cheveux et les vêtements sont fabriqués à partir des éléments fournis avec [MakeHuman](http://www.makehumancommunity.org), placés par leurs auteurs dans le domaine public (CC0). Les visages, les couleurs, les attitudes et les animations sont propres à ce jeu et ne représentent aucune personne réelle.
+
+## Matières et objets
+
+Les surfaces (dossier `mat/`) et les objets sont calculés spécialement pour ce jeu : aucun modèle ni aucune photo extérieurs.

@@ -1,4 +1,4 @@
-import {V} from './voix.js?v=21';
+import {V} from './voix.js?v=22';
 // Bande sonore entièrement générée : nappes, tension, bruitages, voix soufflées
 let ac,mas,mus,mf,amb,sfx,rev,ten,muted=false,scn=null,am=[],tmr=0,nz,hb=0;export const A={q:false};
 const now=()=>ac.currentTime,mk=(t,o={})=>{const n=ac['create'+t]();for(const k in o)n[k]&&n[k].value!==undefined?n[k].value=o[k]:n[k]=o[k];return n};

@@ -5,7 +5,7 @@ export const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,k)=>a+(b-a)*k,TAU=Math.PI*2,
 export const wrap=a=>{a=(a+Math.PI)%TAU;return(a<0?a+TAU:a)-Math.PI};
 export const ease=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,lin=k=>k;
 export const E={t:0,q:1,busy:0,focus:null,P:{x:0,z:0,yaw:0,pitch:0,bob:0},mv:[0,0],lamp:false,hasLamp:false,panic:0,L:null,ents:[],solids:[],lights:[],stalk:null,shade:null,dirty:1,hooks:{}};
-let R,scene,cam,rt,q1,q2,qs,qc,fin,bri,blu,W=1,H=1,pr=1,cv,torch,halo,ray=new T.Raycaster();const FOV=68;
+let R,scene,cam,rt,q1,q2,qs,qc,fin,bri,blu,W=1,H=1,pr=1,cv,torch,halo,ray=new T.Raycaster(),aoM,flM,a1,a2;const FOV=68;
 
 /* animations */
 const tw=new Set();
@@ -19,29 +19,44 @@ export function init(canvas){
   cv=canvas;R=new T.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance',stencil:false});
   R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap;R.toneMapping=T.NoToneMapping;
   cam=new T.PerspectiveCamera(FOV,1,.05,90);cam.rotation.order='YXZ';qs=new T.Scene();qc=new T.OrthographicCamera(-1,1,1,-1,0,1);
+  // surfaces : la brillance est rangée avec le relief ; usure, crasse au pied des murs et poussière sur le dessus des objets
+  {const K=T.ShaderChunk,W='#ifdef MAT_RB\n{vec3 wp_=cameraPosition-(vViewPosition*mat3(viewMatrix));vec3 wn_=normalize(vNormal)*mat3(viewMatrix);float a_=sin(wp_.x*1.31+1.7*sin(wp_.z*.83+wp_.y*.61))*sin(wp_.z*1.13+1.3*sin(wp_.x*.71-wp_.y*.93));\n#ifdef MAT_SOL\ndiffuseColor.rgb*=1.+.085*a_;float mu_=1.-smoothstep(.25,.6,abs(wn_.y));diffuseColor.rgb*=1.-mu_*(.34*exp(-max(wp_.y,0.)*7.)+.10*exp(-max(wp_.y,0.)*1.6));\n#else\nfloat po_=smoothstep(.75,.98,wn_.y);diffuseColor.rgb=mix(diffuseColor.rgb*(1.+.05*a_),vec3(.17,.16,.14),po_*(.10+.07*a_));\n#endif\n}\n#endif';
+  K.map_fragment+='\n'+W;K.roughnessmap_fragment='float roughnessFactor=roughness;\n#ifdef USE_ROUGHNESSMAP\n#ifdef MAT_RB\nroughnessFactor*=texture2D(roughnessMap,vRoughnessMapUv).b;\n#else\nroughnessFactor*=texture2D(roughnessMap,vRoughnessMapUv).g;\n#endif\n#endif';
+  K.normal_fragment_maps=K.normal_fragment_maps.replace(/vec3 mapN\s*=\s*texture2D\(\s*normalMap,\s*vNormalMapUv\s*\)\.xyz\s*\*\s*2\.0\s*-\s*1\.0;/,'vec3 mapN=texture2D(normalMap,vNormalMapUv).xyz*2.0-1.0;\n#ifdef MAT_RB\nmapN.z=sqrt(max(0.,1.-dot(mapN.xy,mapN.xy)));\n#endif\n');E.nmOk=K.normal_fragment_maps.includes('MAT_RB');K.nm_=1}
   const mat=(fs,u)=>new T.ShaderMaterial({vertexShader:VS,fragmentShader:fs,uniforms:u,depthTest:false,depthWrite:false,toneMapped:false});
   bri=mat('uniform sampler2D t;varying vec2 u;void main(){vec3 c=texture2D(t,u).rgb;if(!(dot(c,c)<1e8))c=vec3(0.);c=min(c,vec3(5.));float l=max(c.r,max(c.g,c.b));gl_FragColor=vec4(c*smoothstep(.7,1.6,l),1.);}',{t:{value:null}});
   blu=mat('uniform sampler2D t;uniform vec2 d;varying vec2 u;void main(){vec3 c=texture2D(t,u).rgb*.227;c+=(texture2D(t,u+d*1.38).rgb+texture2D(t,u-d*1.38).rgb)*.316;c+=(texture2D(t,u+d*3.23).rgb+texture2D(t,u-d*3.23).rgb)*.0703;gl_FragColor=vec4(c,1.);}',{t:{value:null},d:{value:new T.Vector2()}});
-  fin=mat(`uniform sampler2D t,b;uniform float p,z,F,fl,rd;uniform vec2 r;varying vec2 u;
+  // ombre de contact : combien de matière bouche la vue autour de chaque point
+  aoM=mat(`uniform sampler2D d;uniform vec4 k;uniform vec2 r;varying vec2 u;
+  float Z(vec2 p){float q=texture2D(d,p).r*2.-1.;return 2.*k.x*k.y/(k.y+k.x-q*(k.y-k.x));}
+  vec3 P(vec2 p){float z=Z(p);return vec3((p*2.-1.)*k.zw*z,-z);}
+  void main(){vec3 p=P(u);float z=-p.z;if(z>22.){gl_FragColor=vec4(1.,z,0.,1.);return;}
+   vec2 e=1./r;vec3 a=P(u+vec2(e.x,0.))-p,b=p-P(u-vec2(e.x,0.)),c=P(u+vec2(0.,e.y))-p,f=p-P(u-vec2(0.,e.y));vec3 n=cross(abs(a.z)<abs(b.z)?a:b,abs(c.z)<abs(f.z)?c:f);float nl=length(n);if(!(nl>1e-12)){gl_FragColor=vec4(1.,z,0.,1.);return;}n/=nl;
+   float g=fract(52.9829189*fract(dot(floor(u*r),vec2(.06711056,.00583715))))*6.2832,R=min(.5/(z*k.w)*.5,.16),o=0.;
+   for(int i=0;i<10;i++){float s=(float(i)+.5)/10.,t=g+float(i)*2.4;vec2 q=u+vec2(cos(t)*r.y/r.x,sin(t))*R*s;vec3 v=P(q)-p;float l=dot(v,v);o+=max(0.,dot(v,n)-.012*z*.35-.004)/(l+.012)*step(l,.36);}
+   if(!(o<1e5))o=0.;gl_FragColor=vec4(clamp(1.-o*.052,0.,1.),z,0.,1.);}`,{d:{value:null},k:{value:new T.Vector4()},r:{value:new T.Vector2()}});
+  flM=mat('uniform sampler2D t;uniform vec2 d;varying vec2 u;void main(){vec2 c=texture2D(t,u).rg;float s=0.,w=0.;for(int i=-2;i<2;i++)for(int j=-2;j<2;j++){vec2 q=texture2D(t,u+(vec2(float(i),float(j))+.5)*d).rg;float k=exp(-abs(q.g-c.g)*9./(1.+c.g*.25));s+=q.r*k;w+=k;}float a=w>1e-6?s/w:1.;if(!(a>=0.&&a<=1.))a=1.;gl_FragColor=vec4(a,c.g,0.,1.);}',{t:{value:null},d:{value:new T.Vector2()}});
+  fin=mat(`uniform sampler2D t,b,o;uniform float oc;uniform float p,z,F,fl,rd;uniform vec2 r;varying vec2 u;
   float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
   vec3 ac(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
   void main(){vec2 c=u-.5;float q=dot(c,c);vec2 v=u+c*q*(-.06-.12*p*(.6+.4*sin(z*7.)));
    float ln=step(.985,h(vec2(floor(u.y*90.),floor(z*13.))))*p;v.x+=ln*.03*(h(vec2(z,u.y))-.5);
    float a=(.002+.012*p)*q*4.;vec3 s=vec3(texture2D(t,v+c*a).r,texture2D(t,v).g,texture2D(t,v-c*a).b);if(!(dot(s,s)<1e9))s=vec3(0.);
+   {float A_=texture2D(o,v).r;if(!(A_>=0.&&A_<=1.))A_=1.;float L=max(s.r,max(s.g,s.b)),q_=mix(1.,A_,oc*(1.-smoothstep(.55,1.6,L)));s*=q_;}
    s+=texture2D(b,v).rgb*.6;float l=dot(s,vec3(.3,.59,.11));s=mix(vec3(l),s,.86-.5*p)*vec3(.95,1.02,1.);
    s=mix(s,s*vec3(1.5,.45,.4),rd);
    s*=1.-smoothstep(.1,.62-.16*p,q)*.85;s=ac(s*1.25)+fl;s=pow(max(s,0.),vec3(1./2.2));
-   s+=(h(u*r+fract(z)*91.)-.5)*(.05+.1*p);gl_FragColor=vec4(s*F,1.);}`,{t:{value:null},b:{value:null},p:{value:0},z:{value:0},F:{value:0},fl:{value:0},rd:{value:0},r:{value:new T.Vector2()}});
+   s+=(h(u*r+fract(z)*91.)-.5)*(.05+.1*p);gl_FragColor=vec4(s*F,1.);}`,{t:{value:null},b:{value:null},o:{value:null},oc:{value:0},p:{value:0},z:{value:0},F:{value:0},fl:{value:0},rd:{value:0},r:{value:new T.Vector2()}});
   E.fin=fin.uniforms;qs.add(new T.Mesh(new T.PlaneGeometry(2,2),fin));qs.children[0].frustumCulled=false;
   const es=new T.Scene(),bx=(x,y,z,a,b,c,r,g,l)=>{const m=new T.Mesh(new T.BoxGeometry(a,b,c),new T.MeshBasicMaterial({color:new T.Color(r,g,l)}));m.position.set(x,y,z);es.add(m)};
   const rm=new T.Mesh(new T.BoxGeometry(20,12,20),new T.MeshBasicMaterial({color:new T.Color(.02,.022,.026),side:T.BackSide}));es.add(rm);bx(6,4,4,2,2,2,3,3,2.6);bx(-7,3,-6,.3,6,3,.7,1,1.3);bx(0,5.8,0,8,.2,2,.6,.6,.55);
   const pm=new T.PMREMGenerator(R);E.env=pm.fromScene(es,.03).texture;pm.dispose();E.R=R;E.cam=cam;resize();addEventListener('resize',resize);input();
 }
 export function resize(){W=innerWidth;H=innerHeight;pr=Math.max(.55,Math.min(devicePixelRatio||1,1.75)*E.q);R.setPixelRatio(pr);R.setSize(W,H,false);const w=Math.floor(W*pr),h=Math.floor(H*pr);rt?.dispose();q1?.dispose();q2?.dispose();
-  rt=new T.WebGLRenderTarget(w,h,{type:T.HalfFloatType,samples:E.q<.62?0:4});const o={type:T.HalfFloatType,depthBuffer:false};q1=new T.WebGLRenderTarget(w>>2,h>>2,o);q2=new T.WebGLRenderTarget(w>>2,h>>2,o);fin.uniforms.r.value.set(w,h);
+  rt=new T.WebGLRenderTarget(w,h,{type:T.HalfFloatType,samples:E.q<.62?0:4});E.ao=E.q>=.62||E.fixQ?1:0;if(E.ao){rt.depthTexture=new T.DepthTexture(w,h,T.UnsignedIntType);const oa={type:T.HalfFloatType,depthBuffer:false};a1?.dispose();a2?.dispose();a1=new T.WebGLRenderTarget(w>>1,h>>1,oa);a2=new T.WebGLRenderTarget(w>>1,h>>1,oa);aoM.uniforms.r.value.set(w>>1,h>>1);flM.uniforms.d.value.set(2/w,2/h)}const o={type:T.HalfFloatType,depthBuffer:false};q1=new T.WebGLRenderTarget(w>>2,h>>2,o);q2=new T.WebGLRenderTarget(w>>2,h>>2,o);fin.uniforms.r.value.set(w,h);
   cam.aspect=W/H;cam.fov=W>H?58:74;cam.updateProjectionMatrix();if(E.focus)E.focus.pose=pose(E.focus.o,E.focus.w,E.focus.h);E.hooks.size?.(W>H)}
 const pass=(m,t)=>{qs.children[0].material=m;R.setRenderTarget(t);R.render(qs,qc)};
-function draw(){R.setRenderTarget(rt);R.render(scene,cam);bri.uniforms.t.value=rt.texture;pass(bri,q1);for(const s of[1,2.3]){blu.uniforms.t.value=q1.texture;blu.uniforms.d.value.set(s/q1.width,0);pass(blu,q2);blu.uniforms.t.value=q2.texture;blu.uniforms.d.value.set(0,s/q1.height);pass(blu,q1)}fin.uniforms.t.value=rt.texture;fin.uniforms.b.value=q1.texture;pass(fin,null)}
+function draw(){R.setRenderTarget(rt);R.render(scene,cam);fin.uniforms.oc.value=E.ao&&!E.sansAo?1:0;if(E.ao&&!E.sansAo){const y=Math.tan(cam.fov*Math.PI/360);aoM.uniforms.d.value=rt.depthTexture;aoM.uniforms.k.value.set(cam.near,cam.far,y*cam.aspect,y);pass(aoM,a1);flM.uniforms.t.value=a1.texture;pass(flM,a2);fin.uniforms.o.value=a2.texture}bri.uniforms.t.value=rt.texture;pass(bri,q1);for(const s of[1,2.3]){blu.uniforms.t.value=q1.texture;blu.uniforms.d.value.set(s/q1.width,0);pass(blu,q2);blu.uniforms.t.value=q2.texture;blu.uniforms.d.value.set(0,s/q1.height);pass(blu,q1)}fin.uniforms.t.value=rt.texture;fin.uniforms.b.value=q1.texture;pass(fin,null)}
 export function newScene(fog,dens,cookie){
   if(scene)scene.traverse(o=>{o.geometry?.dispose();for(const m of[].concat(o.material||[]))if(!m.keep){if(m.map&&!m.map.keep)m.map.dispose();m.dispose()}});
   scene=new T.Scene();scene.background=new T.Color(fog);scene.fog=new T.FogExp2(fog,dens);scene.environment=E.env;scene.environmentIntensity=.22;E.scene=scene;E.ents=[];E.solids=[];E.lights=[];E.stalk=E.shade=E.focus=null;E.panic=0;E.busy=0;tw.clear();

@@ -1,6 +1,6 @@
 // L'enquête : indices à examiner, voix, reconstitutions et rapports, dossier par dossier
 // voix : moi, M (Mulder), S (Scully), et les témoins
-import {trait,txt} from './puz.js?v=21';import {TAU} from './engine.js?v=21';
+import {trait,txt} from './puz.js?v=22';import {TAU} from './engine.js?v=22';
 let sd=1;const R=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
 // empreinte digitale : t type (0 boucle gauche, 1 boucle droite, 2 tourbillon, 3 arche), n graine des accidents
 export const doigt=(t,n,lisse)=>(x,w,h)=>{x.fillStyle='#b9b29a';x.fillRect(-w/2,-h/2,w,h);const a=w*.33,b=h*.44;x.save();x.beginPath();x.ellipse(0,0,a,b,0,0,TAU);x.clip();x.fillStyle='#a49c82';x.fillRect(-w,-h,w*2,h*2);if(!lisse){x.strokeStyle='#241d16';x.lineWidth=w*.017;const st=w*.045,s=t===1?-1:1;for(let i=1;i<16;i++){const r=i*st;x.beginPath();if(t===2)x.ellipse(0,-b*.06,r*.8,r,.3,0,TAU);else if(t===3){x.moveTo(-a*1.2,b*.75-i*st*1.5);x.quadraticCurveTo(0,b*.75-i*st*1.5-b*.62,a*1.2,b*.75-i*st*1.5)}else{x.moveTo(s*(-r*.75)+s*a*.1,b*1.1);x.quadraticCurveTo(s*(-r*.95),-b*.1-r*1.05,s*r*.35,-b*.12-r*.72);x.quadraticCurveTo(s*(r*1.05),-r*.2,s*a*1.3,b*.3-r*.1)}x.stroke()}sd=n*977+3;for(let i=0;i<7;i++){const u=(R()-.5)*a*1.5,v=(R()-.5)*b*1.5;x.fillStyle='#a49c82';x.beginPath();x.arc(u,v,w*.026,0,7);x.fill()}if(n%2){trait(x,[[-a*.5,b*.42],[a*.32,b*.2]],'#a49c82',w*.03)}if(n%3===0){trait(x,[[a*.1,-b*.7],[a*.44,-b*.36]],'#a49c82',w*.03)}}x.restore()};

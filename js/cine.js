@@ -1,6 +1,6 @@
 // Trajets et scènes filmées : un décor par déplacement, jamais deux fois le même
-import {T,E,TAU,newScene,clamp,lerp,ease} from './engine.js?v=21';import {M,at,box,cyl,ball,pln,can,tex,rnd,seed,calme,paper,PR,tiges} from './kit.js?v=21';import {humain} from './temoin.js?v=21';
-const lum=(r,g,b,o={})=>new T.MeshBasicMaterial({color:new T.Color(r,g,b),...o}),std=(c,r=.8,o={})=>new T.MeshStandardMaterial({color:c,roughness:r,...o});
+import {T,E,TAU,newScene,clamp,lerp,ease} from './engine.js?v=22';import {grain,M,at,box,cyl,ball,pln,can,tex,rnd,seed,calme,paper,PR,tiges} from './kit.js?v=22';import {humain} from './temoin.js?v=22';
+const lum=(r,g,b,o={})=>new T.MeshBasicMaterial({color:new T.Color(r,g,b),...o}),std=(c,r=.8,o={})=>{const m=new T.MeshStandardMaterial({color:c,roughness:r,...o});return o.map||o.transparent||o.emissive?m:grain(m)};
 const doux=(a,b,k)=>a+(b-a)*(1-Math.exp(-k));
 /* ciel en dégradé */
 function dome(s,L,et,nu){const c=can(2048,1024,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);L.forEach(a=>g.addColorStop(...a));x.fillStyle=g;x.fillRect(0,0,w,h);for(let i=0;i<(et||0);i++){x.fillStyle=`rgba(210,220,255,${rnd()*.8})`;x.fillRect(rnd()*w,rnd()*h*.46,1.6,1.6)}for(let i=0;i<(nu||0);i++){x.globalAlpha=.1;x.fillStyle=i%2?'#ffe2c0':'#30343c';x.beginPath();x.ellipse(rnd()*w,h*(.3+rnd()*.17),120+rnd()*320,8+rnd()*20,0,0,7);x.fill();x.globalAlpha=1}});const d=new T.Mesh(new T.SphereGeometry(80,24,16),new T.MeshBasicMaterial({map:tex(c),side:T.BackSide,fog:false}));s.add(d);return d}

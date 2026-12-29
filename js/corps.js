@@ -1,5 +1,5 @@
 // Les corps : vraie anatomie, squelette, regard, paupières, bouche. Données fabriquées à l'avance dans gens/
-import {T,E,clamp} from './engine.js?v=21';
+import {T,E,clamp} from './engine.js?v=22';
 const V=(x,y,z)=>new T.Vector3(x,y,z),D={},PAR={hanche:0,ventre:'hanche',torse:'ventre',cou:'torse',tete:'cou'};
 for(const s of'GD')Object.assign(PAR,{['clav'+s]:'torse',['bras'+s]:'clav'+s,['avant'+s]:'bras'+s,['main'+s]:'avant'+s,['cuisse'+s]:'hanche',['jambe'+s]:'cuisse'+s,['pied'+s]:'jambe'+s});
 const NOM=Object.keys({hanche:1,ventre:1,torse:1,cou:1,tete:1}).concat(...['G','D'].map(s=>['clav','bras','avant','main','cuisse','jambe','pied'].map(n=>n+s)));

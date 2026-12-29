@@ -1,5 +1,5 @@
 // Reconstitutions : silhouettes anonymes posées au centimètre sur les vrais meubles et les vrais indices
-import {T,C} from './engine.js?v=18';import {at} from './kit.js?v=18';
+import {T,C} from './engine.js?v=19';import {at} from './kit.js?v=19';
 const V=(x,y,z)=>new T.Vector3(x,y,z),RD=Math.PI/180,DIR={s:0,e:90,n:180,w:270};
 // matière : un voile de lumière, sans les traits intérieurs (la première passe n'écrit que la profondeur)
 const PRE=new T.MeshBasicMaterial({colorWrite:false,transparent:true});PRE.keep=1;
@@ -65,7 +65,7 @@ export const SC={
 5:[{f:[['montre',3,1.12,'s'],['assis',2.725,3.23,'n',1],['assis',3.275,3.23,'n',1],['assis',5.275,3.23,'n',1]],o:[]},
  {f:[['ecrit',15,1.22,'n']],o:[['chaise',15,1.22,'n'],['feuille',15.06,.86,'n',.78]]},
  {f:[['debout',5,7.4,'e'],['debout',4.3,6.9,'c',1],['debout',5.6,6.75,'c',1],['debout',5.85,7.6,'c',1],['debout',4.35,7.9,'c',1]],o:[]},
- {f:[['plie',6,10.62,'s',1]],o:[['gilet',6,10.79,'s',1.05]]}],
+ {f:[['plie',8.45,10.1,'e',1]],o:[['gilet',8.62,10.1,'e',1.05]]}],
 6:[{f:[['tend',14,.98,'n']],o:[]},
  {f:[['marche',20.8,6.9,'s',1]],o:[]},
  {f:[['traine',3.5,6.5,'e',1],['couche',4.35,6.5,'e']],o:[]},

@@ -47,4 +47,4 @@ Les surfaces (dossier `mat/`) et la plupart des objets sont calculés spécialem
 
 Une vingtaine de meubles (fichiers `mob/mob.bin` et `mat/m_*.webp`) viennent de [Poly Haven](https://polyhaven.com/license), domaine public (CC0), repris du paquet `fitout-assets`, puis allégés, vieillis et parfois reteintés. Auteurs : Caspian Fortune, Ethan Place, Flo Tasser, James Ray Cock, John Malcolm, Kirill Sannikov, Kuutti Siitonen, Rico Cilliers, Serhii Khromov, Ulan Cabanilla, Vibrant Nordic.
 
-Les bras de l'agent (`gens/bras*`) viennent des données libres MakeHuman (CC0). Les voix sont des voix de synthèse.
+Les bras de l'agent (`gens/bras*`) viennent des données libres MakeHuman (CC0). Toutes les voix sont des voix de synthèse. Mulder et Scully : [Chatterbox](https://huggingface.co/ResembleAI/chatterbox) (licence MIT), à partir de timbres de lecteurs du corpus [CML-TTS](https://openslr.org/146/) (CC BY 4.0) ; ce ne sont pas les voix des acteurs de la série.

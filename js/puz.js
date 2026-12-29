@@ -1,5 +1,5 @@
 // Énigmes dessinées sur les appareils du décor. Chacune : w, h, draw, tap/down/move/up, sol (pour les essais)
-import {clamp,TAU,wrap} from './engine.js?v=25';
+import {clamp,TAU,wrap} from './engine.js?v=26';
 let sd=1;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
 const INK='#d8d3c2',OR='#e0a548',VT='#7fd6a0',RG='#d8503c';
 const fond=(x,w,h,t,c='#1b1e20')=>{x.fillStyle=c;x.fillRect(0,0,w,h);x.strokeStyle='#0008';x.lineWidth=10;x.strokeRect(5,5,w-10,h-10);x.strokeStyle='#ffffff14';x.lineWidth=2;x.strokeRect(14,14,w-28,h-28);for(const[a,b]of[[26,26],[w-26,26],[26,h-26],[w-26,h-26]]){x.fillStyle='#0009';x.beginPath();x.arc(a,b,7,0,7);x.fill();x.fillStyle='#fff2';x.fillRect(a-6,b-1,12,2)}if(t)txt(x,t,w/2,46,30,INK,w-90)};

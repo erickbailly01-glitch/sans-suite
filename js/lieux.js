@@ -1,6 +1,6 @@
 // Les lieux : plein air, façades, vraies fenêtres, ciel et paysages
-import {T,E,C,TAU,chr,light,clamp,lerp} from './engine.js?v=25';
-import {grain,M,PR,box,cyl,ball,pln,at,can,tex,rnd,seed,fusion} from './kit.js?v=25';import {lum,eolienne,NET} from './decor.js?v=25';import {navire,canot,dedans} from './navire.js?v=25';
+import {T,E,C,TAU,chr,light,clamp,lerp} from './engine.js?v=26';
+import {grain,M,PR,box,cyl,ball,pln,at,can,tex,rnd,seed,fusion} from './kit.js?v=26';import {lum,eolienne,NET} from './decor.js?v=26';import {navire,canot,dedans} from './navire.js?v=26';
 const b=(g,w,h,d,m,x=0,y=0,z=0,ry=0,rx=0,rz=0)=>{const o=at(box(w,h,d,M[m]||m),x,y,z,rx,ry,rz);g.add(o);return o},c_=(g,a,r,h,m,x,y,z,s=12)=>{const o=at(cyl(a,r,h,M[m]||m,s),x,y,z);g.add(o);return o};
 const L_={};const mat=(k,col,r=.7,o={})=>L_[k]??=(()=>{const m=new T.MeshStandardMaterial({color:col,roughness:r,...o});if(!o.map&&!o.emissive&&!o.emissiveMap&&!o.transparent)grain(m);m.keep=1;return m})();
 const W_=c=>c==='#'||c==='%',DR=[[0,-1,0],[1,0,-Math.PI/2],[0,1,Math.PI],[-1,0,Math.PI/2]];

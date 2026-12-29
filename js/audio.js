@@ -1,4 +1,4 @@
-import {V} from './voix.js?v=25';
+import {V} from './voix.js?v=26';
 // Bande sonore entièrement générée : nappes, tension, bruitages, voix soufflées
 let ac,mas,mus,mf,amb,sfx,rev,ten,muted=false,scn=null,am=[],tmr=0,nz,hb=0;export const A={q:false};
 const now=()=>ac.currentTime,mk=(t,o={})=>{const n=ac['create'+t]();for(const k in o)n[k]&&n[k].value!==undefined?n[k].value=o[k]:n[k]=o[k];return n};
@@ -68,7 +68,7 @@ A.voice=(txt,{v=.55,rv=false,slow=1,f=96}={})=>{if(!ac||A.q)return;let t=now()+.
 const BUF={};let voc=null,fnd=null;
 const DUO=[1,2,3,4,5,6,7,8,9,10,11,12,15];// voix de Mulder et Scully, à part et en meilleure qualité
 A.connait=t=>!!V[t];
-A.charge=async n=>{for(const k in BUF)if(+k&&+k!==n&&+k!==20+n)delete BUF[k];for(const k of[0,n,...(DUO.includes(n)?[20+n]:[])]){if(BUF[k])continue;try{const r=await fetch(`audio/v${k}.mp3?13`);if(!r.ok)continue;const b=await r.arrayBuffer();BUF[k]={b}}catch(e){}}};
+A.charge=async n=>{for(const k in BUF)if(+k&&+k!==n&&+k!==20+n)delete BUF[k];for(const k of[0,n,...(DUO.includes(n)?[20+n]:[])]){if(BUF[k])continue;try{const r=await fetch(`audio/v${k}.mp3?14`);if(!r.ok)continue;const b=await r.arrayBuffer();BUF[k]={b}}catch(e){}}};
 const buf=async n=>{const q=BUF[n];if(!q||!ac)return null;if(q.a)return q.a;if(!q.p)q.p=new Promise(r=>{ac.decodeAudioData(q.b.slice(0),a=>{q.a=a;q.b=null;r(a)},()=>r(null))});return q.p};
 A.pret=()=>{for(const k in BUF)buf(k)};
 A.tais=()=>{if(voc){try{voc.g.gain.setTargetAtTime(0,now(),.03);voc.s.stop(now()+.2)}catch(e){}voc=null}if(mus)mus.gain.setTargetAtTime(bo?.45:.8,now(),.6)};

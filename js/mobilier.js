@@ -1,5 +1,5 @@
 // Meubles photographiés : modèles libres de droits (CC0, Poly Haven), allégés d'avance dans mob/. S'ils manquent, les meubles du jeu restent.
-import {T,TAU} from './engine.js?v=25';import {PR,M,DECO,box,at,can,tex,rnd,photo,ball} from './kit.js?v=25';
+import {T,TAU} from './engine.js?v=26';import {PR,M,DECO,box,at,can,tex,rnd,photo,ball} from './kit.js?v=26';
 const Z=-.98,D={};export const TH={d:'',c:{}};
 let P_=null;export const chargeMob=()=>P_??=fetch('mob/mob.bin').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>{const n=new DataView(b).getUint32(0,true),H=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n))),o=4+n,A=(K,a,l)=>new K(b.slice(o+a,o+a+l*K.BYTES_PER_ELEMENT));
   for(const h of H)D[h.n]=h.p.map(p=>{const G=new T.BufferGeometry(),q=A(Int16Array,p.p,p.v*3),f=new Float32Array(p.v*3),k=A(Int8Array,p.no,p.v*4),w=new Float32Array(p.v*3),c=A(Uint16Array,p.uv,p.v*2),u=new Float32Array(p.v*2);for(let i=0;i<p.v;i++){for(let a=0;a<3;a++){f[i*3+a]=q[i*3+a]/32767*p.s;w[i*3+a]=k[i*4+a]/127}u[i*2]=c[i*2]/65535*p.us+p.ub;u[i*2+1]=1-(c[i*2+1]/65535*p.us+p.ub)}

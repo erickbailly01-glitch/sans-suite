@@ -1,5 +1,5 @@
 // Générique : plans d'archives inventés, dessinés à la volée et reliés par un fil rouge
-import {can} from './kit.js?v=25';
+import {can} from './kit.js?v=26';
 const cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,ss=(a,b,v)=>{v=cl((v-a)/(b-a));return v*v*(3-2*v)},lp=(a,b,k)=>a+(b-a)*k;
 let sd=1;const rs=n=>{sd=n},r=()=>(sd=(sd*16807)%2147483647)/2147483647;
 export function generique(cv,{nom,k=1,fin}){const x=cv.getContext('2d');let W,H,U,V,arr=0;const dim=()=>{const q=Math.min(devicePixelRatio||1,1.5);W=cv.width=Math.round(innerWidth*q);H=cv.height=Math.round(innerHeight*q);U=Math.min(W,H);V=W<H};dim();addEventListener('resize',dim);

@@ -1,5 +1,5 @@
 // Objets détaillés, meubles, bâtiments, indices et silhouettes de reconstitution
-import {T,E,C,TAU,chr} from './engine.js?v=25';import {grain,M,PR,DECO,box,cyl,ball,pln,at,paper,mural,can,tex,rnd,calmeV} from './kit.js?v=25';
+import {T,E,C,TAU,chr} from './engine.js?v=26';import {grain,M,PR,DECO,box,cyl,ball,pln,at,paper,mural,can,tex,rnd,calmeV} from './kit.js?v=26';
 const Z=-.98,b=(g,w,h,d,m,x=0,y=0,z=0,ry=0,rx=0,rz=0)=>{const o=at(box(w,h,d,M[m]||m),x,y,z,rx,ry,rz);g.add(o);return o},c=(g,a,r,h,m,x,y,z,s=14)=>{const o=at(cyl(a,r,h,M[m]||m,s),x,y,z);g.add(o);return o},s_=(g,r,m,x,y,z,k=14)=>{const o=at(ball(r,M[m]||m,k),x,y,z);g.add(o);return o};
 const L={};const mat=(k,col,r=.6,o={})=>L[k]??=(()=>{const m=new T.MeshStandardMaterial({color:col,roughness:r,...o});if(!o.map&&!o.emissive&&!o.emissiveMap&&!o.transparent)grain(m);m.keep=1;return m})(),lum=(k,r,g,b_)=>L[k]??=(()=>{const m=new T.MeshBasicMaterial({color:new T.Color(r,g,b_)});m.keep=1;return m})();
 const peint=(k,w,h,f,o={})=>L['p'+k]??=(()=>{const m=new T.MeshStandardMaterial({map:tex(can(w,h,f)),roughness:o.r??.8,...(o.m||{})});m.map.keep=1;m.keep=1;return m})();

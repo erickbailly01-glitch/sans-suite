@@ -1,6 +1,6 @@
 // Les lieux : plein air, façades, vraies fenêtres, ciel et paysages
-import {T,E,C,TAU,chr,light,clamp,lerp} from './engine.js?v=16';
-import {M,PR,box,cyl,ball,pln,at,can,tex,rnd,seed,fusion} from './kit.js?v=16';import {lum,eolienne,NET} from './decor.js?v=16';
+import {T,E,C,TAU,chr,light,clamp,lerp} from './engine.js?v=17';
+import {M,PR,box,cyl,ball,pln,at,can,tex,rnd,seed,fusion} from './kit.js?v=17';import {lum,eolienne,NET} from './decor.js?v=17';
 const b=(g,w,h,d,m,x=0,y=0,z=0,ry=0,rx=0,rz=0)=>{const o=at(box(w,h,d,M[m]||m),x,y,z,rx,ry,rz);g.add(o);return o},c_=(g,a,r,h,m,x,y,z,s=12)=>{const o=at(cyl(a,r,h,M[m]||m,s),x,y,z);g.add(o);return o};
 const L_={};const mat=(k,col,r=.7,o={})=>L_[k]??=(()=>{const m=new T.MeshStandardMaterial({color:col,roughness:r,...o});m.keep=1;return m})();
 const W_=c=>c==='#'||c==='%',DR=[[0,-1,0],[1,0,-Math.PI/2],[0,1,Math.PI],[-1,0,Math.PI/2]];
@@ -8,8 +8,8 @@ export const cle=(i,j,a,q)=>i+','+j+','+a+','+q;
 
 /* ---- plan : dehors, bâtiments, clôtures ---- */
 export function plan(L,th){const zone=(i,j)=>{let z=th;for(const r of th.z||[])if(i>=r[0]&&j>=r[1]&&i<=r[2]&&j<=r[3])z={...th,...r[4]};return z};L.zone=zone;
-  const free=(i,j)=>{const k=chr(i,j);return k!==' '&&!W_(k)};L.libre=free;L.air=(i,j)=>free(i,j)&&!!zone(i,j).air;L.clo=new Set();L.bat=new Set();L.baies=new Map();if(!(th.air||(th.z||[]).some(z=>z[4].air)))return;
-  L.rows.forEach((r,j)=>[...r].forEach((k,i)=>{if(k!=='#')return;let in_=0,out=0;for(let a=-1;a<2;a++)for(let q=-1;q<2;q++)if(free(i+a,j+q))L.air(i+a,j+q)?out=1:in_=1;if((th.plein||[]).some(p=>i>=p[0]&&j>=p[1]&&i<=p[2]&&j<=p[3]))in_=1;in_?L.bat.add(i+','+j):L.clo.add(i+','+j)}))}
+  const free=(i,j)=>{const k=chr(i,j);return k!==' '&&!W_(k)};L.libre=free;L.air=(i,j)=>free(i,j)&&!!zone(i,j).air;const ec=th.esc;L.sous=(i,j)=>!!ec&&i>=ec.r[0]&&j>=ec.r[1]&&i<=ec.r[2]&&j<=ec.r[3];L.marche=(i,j)=>!!ec&&i===ec.i&&j>=ec.j[0]&&j<=ec.j[1];L.sy=(x,z)=>{if(!ec)return 0;const i=Math.round(x/C),j=Math.round(z/C);if(L.sous(i,j))return ec.y;if(!L.marche(i,j))return 0;const a=ec.j[0]*C-1,b=ec.j[1]*C+1;return ec.y*Math.min(1,Math.max(0,(z-a)/(b-a)))};L.clo=new Set();L.bat=new Set();L.baies=new Map();if(!(th.air||(th.z||[]).some(z=>z[4].air)))return;
+  L.rows.forEach((r,j)=>[...r].forEach((k,i)=>{if(k!=='#')return;let in_=0,out=0;for(let a=-1;a<2;a++)for(let q=-1;q<2;q++)if(free(i+a,j+q)&&!L.sous(i+a,j+q))L.air(i+a,j+q)?out=1:in_=1;if((th.plein||[]).some(p=>i>=p[0]&&j>=p[1]&&i<=p[2]&&j<=p[3]))in_=1;in_?L.bat.add(i+','+j):out&&L.clo.add(i+','+j)}))}
 // un vrai mur, contre lequel on peut poser quelque chose
 export const mur=(i,j)=>W_(chr(i,j))&&!E.L.clo?.has(i+','+j);
 /* ---- vraies fenêtres : on voit dehors ---- */
@@ -152,7 +152,7 @@ motel(s,c,W,L,fx){const g=new T.Group();s.add(g);sol(g,'sable',-60,-60,95,95,-.0
   for(let i=0;i<60;i++){const a=rnd()*TAU,r=30+rnd()*34,x=17+Math.cos(a)*r,z=8+Math.sin(a)*r;if(z>24&&z<36||x>-4&&x<39&&z>-4&&z<24)continue;if(rnd()<.28){const h=1.4+rnd()*1.8,k=mat('cact',0x2c4030,.9);c_(g,.15,.17,h,k,x,h/2-.05,z,8);c_(g,.1,.1,.5,k,x+.32,h*.42+.21,z,7);c_(g,.08,.08,.36,k,x+.2,h*.42,z,7).rotation.z=1.57;c_(g,.1,.1,.6,k,x-.32,h*.5+.26,z,7);c_(g,.08,.08,.36,k,x-.2,h*.5,z,7).rotation.z=1.57}else{const o=at(new T.Mesh(new T.IcosahedronGeometry(.3+rnd()*.5,0),mat('sauge',0x39402f,1)),x,.1,z,rnd()*3,rnd()*3);o.scale.y=.6;g.add(o)}}
   garer(s,fx,mat('carB',0x5a1c18,.35,{metalness:.3}),17.3,5.75,Math.PI/2);garer(s,fx,mat('carC',0x6f6a58,.4,{metalness:.3}),15,14,0);
   poteau(g,19,21.6,{h:4.9,a:Math.PI/2,l:1.5});fx.push(g)},
-ferme(s,c,W,L,fx){const g=new T.Group();s.add(g);sol(g,'terre',-60,-60,120,90,-.03);for(let i=0;i<26;i++){const a=rnd()*TAU,r=42+rnd()*24;feuillu(g,30+Math.cos(a)*r,9+Math.sin(a)*r,5+rnd()*4)}
+ferme(s,c,W,L,fx){const g=new T.Group();s.add(g);for(const q of[[-60,-60,7,90],[9,-60,120,90],[7,-60,9,9],[7,13,9,90]])sol(g,'terre',...q,-.03);cave(s,L,c,fx);for(let i=0;i<26;i++){const a=rnd()*TAU,r=42+rnd()*24;feuillu(g,30+Math.cos(a)*r,9+Math.sin(a)*r,5+rnd()*4)}
   // silo à grain et château d'eau
   c_(g,2.4,2.4,10,'clair',66,5,-3,24);{const o=at(new T.Mesh(new T.SphereGeometry(2.45,20,10,0,TAU,0,1.57),M.acier),66,10,-3);g.add(o)}for(let i=0;i<6;i++)c_(g,2.44,2.44,.06,'gris',66,1+i*1.6,-3,24);
   const cx=24,cz=-30;for(let i=0;i<4;i++){const a=i*TAU/4+.78;b(g,.3,13,.3,'gris',cx+Math.cos(a)*2,6.5,cz+Math.sin(a)*2)}c_(g,3.4,3.4,4,'clair',cx,15,cz,22);g.add(at(new T.Mesh(new T.ConeGeometry(3.7,1.8,22),M.rouille),cx,17.9,cz));c_(g,3.45,2.2,1,'gris',cx,12.6,cz,22);const p=panneau('HARLAN',4.2,1.2,{c:'#5a2a20',g:'bold'});at(p,cx,15.2,cz+3.45);g.add(p);fx.push(g)},
@@ -277,3 +277,14 @@ const D1=mat;export function vantail(k,p,g,n){const h=2.15,X=.56,B=(w,t,d,m,x,y,
   B(1.12,h,.06,'bois',X,h/2,0);dx(q=>{B(.05,.09,.008,'noir',1,1.02,q*.032);B(.8,.02,.012,'cuir',X,.55,q*.032)})}
 // sorties qui ne sont pas des portes
 export function sortie(v,g,e){if(v==='auto'){const a=voiture('noir',{phares:1,feux:1});at(a,1.15,0,0,0,Math.PI);g.add(a)}else if(v==='canot'){const h=mat('canot',0xb06a1e,.6),S=new T.Group();at(S,0,.35,.5);g.add(S);const o=new T.Mesh(new T.SphereGeometry(1,22,12,0,TAU,Math.PI/2,Math.PI/2),h.clone());o.material.side=T.DoubleSide;o.scale.set(2.3,.8,.85);at(o,0,.85,0);S.add(o);const r=at(new T.Mesh(new T.TorusGeometry(1,.035,8,30),M.blanc),0,.86,0,1.57);r.scale.set(2.3,.86,1);S.add(r);for(const x of[-1.1,0,1.1])b(S,.26,.05,1.3,'bois',x,.72,0);for(const x of[-1.5,1.5]){b(g,.12,2.6,.12,'blanc',x*.62,1.3,-.86);b(g,.1,.1,1.5,'blanc',x*.62,2.6,-.2);c_(g,.012,.012,1.5,'carton',x*.62,1.85,.5,5)}}}
+
+/* la cave : un vrai escalier, un plafond qui descend avec lui, des poutres et des racines */
+function cave(s,L,c,fx){const e=c.th.esc,g=new T.Group();s.add(g);const X=e.i*C,z0=e.j[0]*C-1,z1=e.j[1]*C+1,n=14,dz=(z1-z0)/n,dy=-e.y/n,P=mat('marche',0x6b5238,.9),Q=mat('contrem',0x2c2118,1);
+ for(let k=0;k<n-1;k++){const y=-(k+1)*dy,z=z0+(k+.5)*dz;b(g,1.98,.045,dz+.035,P,X,y-.0225,z-.01);b(g,1.98,dy,.025,Q,X,y-dy/2,z+dz/2-.012)}b(g,1.98,dy,.025,Q,X,-dy/2,z0+.012);
+ const l=Math.hypot(z1-z0,e.y),a=Math.atan2(-e.y,z1-z0),pf=b(g,2.04,.08,l+.1,'grange',X,2.55+e.y/2,(z0+z1)/2);pf.rotation.x=a;b(g,2.04,.5,.08,'grange',X,2.72,z0+.02);
+ for(let k=0;k<4;k++){const u=(k+.5)/4;const p=b(g,2,.12,.12,'cuir',X,2.42+e.y*u,lerpz(z0,z1,u));p.rotation.x=a}
+ const m=c_(g,.026,.026,l*.94,'bois',X-.9,.95+e.y/2,(z0+z1)/2,8);m.rotation.x=Math.PI/2+a;for(const u of[.08,.36,.64,.92])b(g,.1,.03,.03,'gris',X-.95,.93+e.y*u,lerpz(z0,z1,u));
+ const[i0,j0,i1,j1]=e.r,hy=e.y+2.5;for(let i=i0;i<=i1;i++)b(g,.14,.16,(j1-j0+1)*C,'cuir',i*C+(i===e.i?.94:0),hy-.08,(j0+j1)/2*C);for(const[i,j]of[[i0,j1],[i1,j1]])b(g,.16,2.5,.16,'cuir',i*C+(i===i0?-.9:.9),e.y+1.25,j*C+.9);
+ const R_=mat('racine',0x33261b,1);for(let k=0;k<18;k++){let x=i0*C-.8+rnd()*((i1-i0)*C+1.6),z=j0*C-.5+rnd()*((j1-j0)*C+1.2);const h=.18+rnd()*.42,V=[];for(let t=0;t<5;t++){V.push(new T.Vector3(x,hy+.03-h*t/4,z));x+=(rnd()-.5)*.09;z+=(rnd()-.5)*.09}const o=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(V),10,.007+rnd()*.006,5),R_);g.add(o)}
+ fx.push(g)}
+const lerpz=(a,b_,u)=>a+(b_-a)*u;

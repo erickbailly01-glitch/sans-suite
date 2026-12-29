@@ -1,5 +1,5 @@
 // Dossiers 13 à 8
-import {txt,trait,INK} from './puz.js?v=16';import {TAU} from './engine.js?v=16';
+import {txt,trait,INK} from './puz.js?v=17';import {TAU} from './engine.js?v=17';
 const bandes=(P,c='#dfe8e4')=>(x,w,h)=>{x.fillStyle='#0c1418';x.fillRect(-w/2,-h/2,w,h);[...P].forEach((k,i)=>{if(+k){x.fillStyle=c;x.globalAlpha=.85;x.fillRect(-w*.3,-h/2+h*(i+.6)/(P.length+.4),w*.6,h*.055);x.globalAlpha=1}})};
 export const thorax=(cote,t)=>(x,w,h)=>{x.fillStyle='#05080b';x.fillRect(0,0,w,h);const g=x.createRadialGradient(w/2,h/2,30,w/2,h/2,w*.6);g.addColorStop(0,'#4d6070');g.addColorStop(1,'#04070a');x.fillStyle=g;x.fillRect(0,0,w,h);x.strokeStyle='#b9cbd6';x.lineCap='round';for(let i=0;i<9;i++)for(const s of[-1,1]){x.lineWidth=11-i*.5;x.globalAlpha=.75;x.beginPath();x.moveTo(w/2+s*14,h*(.16+i*.075));x.bezierCurveTo(w/2+s*w*.2,h*(.08+i*.075),w/2+s*w*.34,h*(.2+i*.08),w/2+s*w*(.2+.01*i),h*(.34+i*.066));x.stroke()}x.globalAlpha=.9;for(let i=0;i<15;i++){x.fillStyle='#a9bdc9';x.fillRect(w/2-13,h*(.08+i*.06),26,h*.045)}x.globalAlpha=.85;x.fillStyle='#e6eef2';x.save();x.translate(w/2+(cote==='D'?-1:1)*w*.085,h*.5);x.rotate((cote==='D'?1:-1)*.5);x.beginPath();x.ellipse(0,0,w*.075,h*.15,0,0,TAU);x.fill();x.restore();x.globalAlpha=1;txt(x,'G',w*.94,h*.09,38,'#dfe8ee');txt(x,'D',w*.06,h*.09,38,'#dfe8ee');txt(x,t,w/2,h*.95,30,'#dfe8ee',w*.9,'Mono')};
 const plan=(x,w,h)=>{x.fillStyle='#b7ab88';x.fillRect(0,0,w,h);x.strokeStyle='#5a4b34';x.lineWidth=5;x.beginPath();[[.06,.24],[.2,.14],[.5,.18],[.72,.1],[.93,.2],[.88,.46],[.94,.7],[.74,.86],[.5,.8],[.3,.9],[.12,.74],[.08,.5]].forEach((p,i)=>x[i?'lineTo':'moveTo'](p[0]*w,p[1]*h));x.closePath();x.stroke();x.lineWidth=1.5;for(let i=1;i<9;i++)trait(x,[[i*w/9,0],[i*w/9,h]],'#0002',1.5);const P=[[.2,.4,'I : 28'],[.76,.3,'II : 7'],[.5,.64,'III : 33']];trait(x,P.map(p=>[p[0]*w,p[1]*h]),'#8d1f16',4);for(const p of P){x.fillStyle='#8d1f16';x.beginPath();x.arc(p[0]*w,p[1]*h,13,0,7);x.fill();txt(x,p[2],p[0]*w,p[1]*h+42,42,'#5e120c')}txt(x,'13 lieux. Toujours dans cet ordre.',w/2,h*.95,28,'#3a2c1a')};
@@ -84,20 +84,20 @@ Lisez tout. Ne parlez à personne.`,'(signature illisible)'],
  out:['Sur le parking, une seule voiture. La vôtre. Le siège passager est reculé.','Le client de la 12 a rendu sa clé ce matin, après dix-neuf ans. Il souriait.']},
 /* ------------------------------------------------ 11 */
 {n:'Dossier 11',t:'Ce qui pousse',s:'Ferme Harlan, Nebraska. Pas de vent',son:{r:36.7,v:1},v:1.05,
- th:{ext:'ferme',pt:{D:'entree',E:'grange',F:'planches'},vue:['auto','Ma voiture'],air:1,deco:'ferme',mur:'grange',mur2:'mais',sol:'terre',h:2.8,hemi:.3,z:[[1,1,7,7,{air:0,mur:'fleurs',pla:'platre',sol:'parquet',fen:'maison',rid:'cote',tr:'cuir'}],[1,5,6,6,{mur:'roche',sol:'terre',pla:'grange',fen:0,tr:0,rid:0}],[23,1,29,5,{air:0,pla:'grange',h:5}]]},
+ th:{ext:'ferme',esc:{i:4,j:[5,6],y:-2.8,r:[1,7,6,8]},plein:[[0,4,7,6]],pt:{D:'entree',E:'grange',F:'planches'},vue:['auto','Ma voiture'],air:1,deco:'ferme',mur:'grange',mur2:'mais',sol:'terre',h:2.8,hemi:.3,z:[[1,1,7,7,{air:0,mur:'fleurs',pla:'platre',sol:'parquet',fen:'maison',rid:'cote',tr:'cuir'}],[4,5,4,6,{air:0,mur:'roche',fen:0,tr:0,rid:0}],[1,7,6,8,{air:0,mur:'roche',sol:'terre',pla:'grange',h:2.5,fen:0,tr:0,rid:0}],[23,1,29,5,{air:0,pla:'grange',h:5}]]},
  map:`########%%%%%%%%%%%%%%%########
 #a..b..#%...%.......%.%#c...d.#
 #......D......%%%.%...%#......#
 #k.....#%.%.%...%.%%%.qE......#
 ####F###%.%...%...%...%#e...f.#
-#g....h#%.%%%%%.%%%.%.%#..r...#
-#......#%.....%.....%.%########
-########%.%%%.%%%.%%%..%       
-        %...%.....%..p.%       
-        %S%...%w%...%%.X       
+####.###%.%%%%%.%%%.%.%#..r...#
+####.###%.....%.....%.%########
+#g....h#%.%%%.%%%.%%%..%       
+#......#%...%.....%..p.%       
+########%S%...%w%...%%.X       
         %%%%%%%%%%%%%%%%       `,
  p:{r:'foin',w:'epouvantail'},
- l:[[3,2,0xffb060,6,9,1],[26,3,0xffb060,7,10,0,'gene'],[3,5,0xff7040,4,8,1,'cave'],[22,8,0x9fc0ff,4,9],[22,3,0xffb060,6,10]],
+ l:[[3,2,0xffb060,6,9,1],[26,3,0xffb060,7,10,0,'gene'],[3,7,0xffa060,10,10,1,'cave'],[22,8,0x9fc0ff,4,9],[22,3,0xffb060,6,10]],
  e:{D:{t:'door'},a:{t:'note',doc:'journal',on:'table'},b:{t:'note',doc:'releves',on:'bureau'},k:{t:'note',doc:'graines',on:'etagere'},F:{t:'door',id:'cave',key:'clecave',msg:'La porte de la cave. Fermée à clé. De l’autre côté, ça gratte.'},
   q:{t:'pan',id:'grange',d:'n',pz:['clavier',{code:'953',t:'GRANGE'}],l:'Cadenas à code'},E:{t:'door',lock:'grange',msg:'La grange est cadenassée.'},
   c:{t:'pan',id:'dose',pz:['bidons',{c:[8,5,3],d:[8,0,0],but:[null,4,null],t:'JERRICANS',s:'4 litres dans le bidon de 5'}],give:'essence',l:'Jerricans'},d:{t:'note',doc:'moteur',on:'caisse'},
@@ -111,7 +111,7 @@ Lisez tout. Ne parlez à personne.`,'(signature illisible)'],
   b11:['Bande n° 11, voix de Mulder','« Rien n’a atterri. On a semé.\n\nUn champ comme celui-ci donne deux cents Calmes par saison. Ils sortent la nuit, ils vont au bord de la route, et ils attendent qu’on leur dise qui ils sont.\n\nLe premier semis date de 1947. J’ai fait le calcul, {N}. Je l’ai refait. »\n\nVous rembobinez. Votre nom est bien sur la bande.']},
  steps:[['grange','Le journal de la maison donne le code de la grange.','Quatorze vaches dont neuf debout. Combien couchées ? Et à quelle heure ?','9, 5, 3.'],['dose','Une pancarte de la grange dit quelle quantité il faut.','Remplissez le 5, versez dans le 3, videz le 3 dans le 8, versez le reste dans le 3, remplissez le 5, complétez le 3.'],['gene','Versez l’essence dans le groupe électrogène. Ensuite, gardez les yeux ouverts.'],['pompe','La pompe du puits est dans la grange.','Chaque manette agit sur deux cadrans. Le débit ne dépend que de la première et de la troisième.','3, 2, 3.'],['puits','Le puits est dans le maïs, près de la sortie, au sud-est.'],['cave','La clé du puits ouvre la cave de la maison.'],['carte','Les trois appels au shérif donnent trois azimuts.','La boussole du château d’eau est à l’envers : enlevez 180.','Harlan 50, église 305, château d’eau 165.'],['ecoute','La cassette s’écoute dans la cave.'],['fin','Votre voiture est au sud-est, après le puits.']],
  stalk:{from:'gene',until:'ecoute',at:[15,9],type:'regard',v:1.75,hide:'w'},
- on:{gene(G){G.say('Dehors, l’épouvantail n’est plus sur son piquet.',4);G.s('choc')},cave(G){G.s('souffle')},ecoute(G){G.black(3)}},zones:[[9,1,11,2,'z1',G=>G.voice('une veste',{f:80})]],
+ on:{gene(G){G.say('Dehors, l’épouvantail n’est plus sur son piquet.',4);G.s('choc')},cave(G){G.s('souffle');G.say('Un escalier. Ça descend loin, pour une cave de ferme.',4)},ecoute(G){G.black(3)}},zones:[[9,1,11,2,'z1',G=>G.voice('une veste',{f:80})]],
  out:['Dans le rétroviseur, au bord du champ, des hommes sont debout. Une centaine. Ils n’ont pas encore de visage.','Harlan a téléphoné au shérif : tout va bien. Tout va très bien.']},
 /* ------------------------------------------------ 10 */
 {n:'Dossier 10',t:'Tiroir 7',s:'Institut médico-légal, Baltimore',son:{r:43.6,e:1.2,m:.3},

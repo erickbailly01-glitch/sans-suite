@@ -1,5 +1,5 @@
 // Matières, objets et construction des lieux : tout est fabriqué ici
-import {T,E,clamp,lerp,TAU,C,chr} from './engine.js?v=16';import {mergeGeometries} from '../lib/three.min.js';
+import {T,E,clamp,lerp,TAU,C,chr} from './engine.js?v=17';import {mergeGeometries} from '../lib/three.min.js';
 let sd=7;export const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647},seed=s=>{sd=s};
 export const can=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h||w;f&&f(c.getContext('2d'),w,h||w);return c};
 export const tex=(c,o={})=>{const t=new T.CanvasTexture(c);t.colorSpace=o.lin?T.NoColorSpace:T.SRGBColorSpace;t.anisotropy=4;if(o.rep){t.wrapS=t.wrapT=T.RepeatWrapping}return t};
@@ -105,16 +105,16 @@ export const PR={
 let LED=[];
 export function initLed(){LED=[[.2,2.4,1],[2.4,1.4,.1],[2.5,.2,.1]].map(c=>{const m=new T.MeshBasicMaterial({color:new T.Color(...c)});m.keep=1;return m})}
 /* murs, sols, plafonds fusionnés */
-export function murs(L,th){const G={},put=(m,P,n,U)=>{const g=G[m]??={p:[],n:[],u:[]};for(const i of[0,1,2,0,2,3]){g.p.push(...P[i]);g.n.push(...n);g.u.push(...U[i])}},s=.42,zone=L.zone,w=c=>c==='#'||c==='%',air=L.air;
+export function murs(L,th){let dy=0;const G={},put=(m,P,n,U)=>{const g=G[m]??={p:[],n:[],u:[]};for(const i of[0,1,2,0,2,3]){g.p.push(P[i][0],P[i][1]+dy,P[i][2]);g.n.push(...n);g.u.push(...U[i])}},s=.42,zone=L.zone,w=c=>c==='#'||c==='%',air=L.air;
   // pan de mur, percé s'il porte une fenêtre ; bas : soubassement peint
   const pan=(i,j,a,q,m,h,bas,tr)=>{const x=i*C,y=j*C,X0=x-1,X1=x+1,Z0=y-1,Z1=y+1,[A,B]=q<0?[[X0,Z0],[X1,Z0]]:q>0?[[X1,Z1],[X0,Z1]]:a<0?[[X0,Z1],[X0,Z0]]:[[X1,Z0],[X1,Z1]],n=[-a,0,-q],k=a?1:0,o=[n[0]*.014,n[2]*.014];
     const r=(t0,t1,y0,y1,mt,of)=>{if(t1-t0<.001||y1-y0<.001)return;const L_=(t)=>[A[0]+(B[0]-A[0])*t+(of?o[0]:0),A[1]+(B[1]-A[1])*t+(of?o[1]:0)],P=L_(t0),Q=L_(t1);put(mt,[[P[0],y0,P[1]],[Q[0],y0,Q[1]],[Q[0],y1,Q[1]],[P[0],y1,P[1]]],n,[[P[k]*s,y0*s],[Q[k]*s,y0*s],[Q[k]*s,y1*s],[P[k]*s,y1*s]])};
     const f=L.baies?.get(i+','+j+','+a+','+q),bd=bas?[[0,bas[1],bas[0]],[bas[1],h,m]]:[[0,h,m]];
     for(const[y0,y1,mt]of bd){if(!f){r(0,1,y0,y1,mt);continue}const u=f.w/4,t0=.5-u,t1=.5+u,v0=f.y-f.h/2,v1=f.y+f.h/2;r(0,t0,y0,y1,mt);r(t1,1,y0,y1,mt);r(t0,t1,y0,Math.min(y1,Math.max(y0,v0)),mt);r(t0,t1,Math.max(y0,Math.min(y1,v1)),y1,mt)}
     if(tr){r(0,1,0,.11,tr,1);if(bas)r(0,1,bas[1]-.025,bas[1]+.025,tr,1);if(th.corn)r(0,1,h-.08,h,tr,1)}};
-  for(let j=0;j<L.rows.length;j++)for(let i=0;i<L.rows[j].length;i++){const c=chr(i,j);
-    if(L.bat?.has(i+','+j)){if(th.fac)for(const[a,q]of[[0,-1],[0,1],[-1,0],[1,0]]){const k=(i+a)+','+(j+q);if(L.libre(i+a,j+q)||L.bat.has(k))continue;pan(i+a,j+q,-a,-q,th.fac,th.hf,th.fbas)}continue}
-    if(w(c)||c===' ')continue;const z=zone(i,j),h=z.h||th.h||3,x=i*C,y=j*C,X0=x-1,X1=x+1,Z0=y-1,Z1=y+1,ex=air(i,j);
+  for(let j=0;j<L.rows.length;j++)for(let i=0;i<L.rows[j].length;i++){const c=chr(i,j);dy=0;
+    if(L.bat?.has(i+','+j)){if(th.fac)for(const[a,q]of[[0,-1],[0,1],[-1,0],[1,0]]){const k=(i+a)+','+(j+q);if(L.libre(i+a,j+q)&&!L.sous(i+a,j+q)||L.bat.has(k))continue;pan(i+a,j+q,-a,-q,th.fac,th.hf,th.fbas)}continue}
+    if(w(c)||c===' ')continue;const z=zone(i,j),h=z.h||th.h||3,x=i*C,y=j*C,X0=x-1,X1=x+1,Z0=y-1,Z1=y+1,ex=air(i,j);if(L.marche(i,j)){const b=th.esc.y;dy=b;for(const a of[-1,1])pan(i,j,a,0,z.mur,2.8-b,0,0);continue}if(L.sous(i,j))dy=th.esc.y;
     if(z.sol)put(z.sol,[[X0,0,Z1],[X1,0,Z1],[X1,0,Z0],[X0,0,Z0]],[0,1,0],[[X0*s,-Z1*s],[X1*s,-Z1*s],[X1*s,-Z0*s],[X0*s,-Z0*s]]);
     if(z.pla&&!ex)put(z.pla,[[X0,h,Z0],[X1,h,Z0],[X1,h,Z1],[X0,h,Z1]],[0,-1,0],[[X0*s,Z0*s],[X1*s,Z0*s],[X1*s,Z1*s],[X0*s,Z1*s]]);
     for(const[a,q]of[[0,-1],[0,1],[-1,0],[1,0]]){const k=chr(i+a,j+q);

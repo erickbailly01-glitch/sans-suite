@@ -65,8 +65,8 @@ function stalker(dt){const s=E.stalk;if(s?.ko>0){s.ko-=dt;const k=clamp(s.ko<1.2
   else{go=!vu;s.goal=cell(p.x,p.z)}
   if(E.focus){if(d<5)go=false;sp*=.5}if(E.busy)go=false;
   if(go&&s.goal){const c=cell(s.x,s.z),r=bfs(c,s.goal,(i,j)=>!doorShut(i,j)||false);let tx,tz;if(d<2.4&&los(s.x,s.z,p.x,p.z)&&(s.type!=='lampe'||s.mem>0)){tx=p.x;tz=p.z}else if(r&&r[0]>0){tx=r[1][0]*C;tz=r[1][1]*C}else{if(s.type==='lampe'&&(!r||!r[0])){const f=E.L.free;s.goal=f[Math.random()*f.length|0]}tx=s.x;tz=s.z}
-    const a=tx-s.x,b=tz-s.z,l=Math.hypot(a,b);if(l>.02){const m=Math.min(l,sp*dt);s.x+=a/l*m;s.z+=b/l*m;s.w=(s.w||0)+m;if(s.w>.85){s.w=0;E.hooks.pas?.(d)}if(s.type==='lampe')o.rotation.y=Math.atan2(a,b)}}
-  if(s.type!=='lampe'||s.mem>0)o.rotation.y=Math.atan2(dx,dz);o.position.set(s.x,E.L?.sy?.(s.x,s.z)||0,s.z);o.userData.head.rotation.z=.28*Math.sin(E.t*.6)+(vu?Math.sin(E.t*31)*.05:0);
+    const a=tx-s.x,b=tz-s.z,l=Math.hypot(a,b);if(l>.02){const m=Math.min(l,sp*dt);s.x+=a/l*m;s.z+=b/l*m;s.ph=(s.ph||0)+m*3.7;s.w=(s.w||0)+m;if(s.w>.85){s.w=0;E.hooks.pas?.(d)}if(s.type==='lampe')o.rotation.y=Math.atan2(a,b)}}
+  if(s.type!=='lampe'||s.mem>0)o.rotation.y=Math.atan2(dx,dz);o.position.set(s.x,E.L?.sy?.(s.x,s.z)||0,s.z);o.userData.head.rotation.z=.28*Math.sin(E.t*.6)+(vu?Math.sin(E.t*31)*.05:0);o.userData.vit?.(dt,E.t,0,0,s.ph||0);
   if(d<.95&&!E.busy&&!E.focus)E.hooks.pris?.();return clamp(1-(d-1.5)/9,0,1)*(los(p.x,p.z,s.x,s.z)?1:.55)}
 function shade(dt){const s=E.shade;if(!s)return;s.t+=dt;const d=Math.hypot(E.P.x-s.x,E.P.z-s.z);if(!s.vu&&seen(s.x,s.z)){s.vu=1;s.t=0;E.hooks.vu?.(s)}if((s.vu&&s.t>s.d)||d<s.r||s.t>90){scene.remove(s.o);E.shade=null;if(s.vu)E.hooks.parti?.(s)}}
 
@@ -103,8 +103,8 @@ let last=0,ac=0,an=0,st=0,nk=0;
 export function step(dt){const p=E.P;E.t+=dt;runTw(dt);
   if(!E.focus&&!E.busy&&!E.lock){let[a,b]=E.mv;const l=Math.hypot(a,b);if(l>.08){const v=(l>.86?3.7:2.3)*Math.min(1,l)*(E.L?.v||1),s=Math.sin(p.yaw),c=Math.cos(p.yaw),dx=(a*c+b*s)/l*v*dt,dz=(-a*s+b*c)/l*v*dt;if(!solid(p.x+dx,p.z))p.x+=dx;if(!solid(p.x,p.z+dz))p.z+=dz;p.bob+=v*dt*2.9;st+=v*dt;if(st>1.5){st=0;E.hooks.marche?.(l>.86)}}}
   placeCam(dt);const d=stalker(dt);shade(dt);E.panic+=clamp((E.force||d)-E.panic,-dt*.6,dt*1.4);E.hooks.peur?.(E.panic,dt);
-  const f=new T.Vector3(0,0,-1).applyQuaternion(cam.quaternion),r=new T.Vector3(1,0,0).applyQuaternion(cam.quaternion);torch.position.copy(cam.position).addScaledVector(r,.16);torch.position.y-=.14;torch.target.position.lerp(cam.position.clone().addScaledVector(f,6),1-Math.exp(-dt*13));
-  const bad=E.panic>.5?(Math.sin(E.t*37)*Math.sin(E.t*23)>.55?.25:1):1;torch.color.setHex(E.uv?0x7a3cff:0xfff0d8);torch.intensity=E.lamp&&E.hasLamp?(E.focus?(E.focus.libre?8:3.5):E.uv?46:E.stalk?.sc?1.1:58*(E.stalk?.on?clamp(Math.hypot(E.stalk.x-p.x,E.stalk.z-p.z)/5,.22,1):1))*bad:0;halo.position.copy(cam.position);
+  const f=new T.Vector3(0,0,-1).applyQuaternion(cam.quaternion),r=new T.Vector3(1,0,0).applyQuaternion(cam.quaternion);torch.position.copy(cam.position).addScaledVector(r,.16);const vl=E.vl?.();if(vl){torch.position.addScaledVector(r,.22);torch.position.y+=.30;vl.y-=.05;torch.target.position.lerp(vl,1-Math.exp(-dt*6))}else{torch.position.y-=.14;torch.target.position.lerp(cam.position.clone().addScaledVector(f,6),1-Math.exp(-dt*13))}
+  const bad=E.panic>.5?(Math.sin(E.t*37)*Math.sin(E.t*23)>.55?.25:1):1;torch.color.setHex(E.uv?0x7a3cff:0xfff0d8);torch.intensity=E.lamp&&E.hasLamp?(E.focus?(E.focus.libre?8:3.5):E.uv?46:E.stalk?.sc?1.1:58*(E.stalk?.on?clamp(Math.hypot(E.stalk.x-p.x,E.stalk.z-p.z)/5,.22,1):1))*bad:0;if(E.vl?.())torch.intensity*=.6;halo.position.copy(cam.position);
   {let d=.4;const fx=-Math.sin(p.yaw),fz=-Math.cos(p.yaw);while(d<5&&!wallC(chr(...cell(p.x+fx*d,p.z+fz*d))))d+=.4;E.pd=(E.pd??1)+(clamp(d/3.6,.3,1)-(E.pd??1))*Math.min(1,dt*6);if(!E.focus)torch.intensity*=E.pd}
   for(const L of E.lights){const n=L.fl?(Math.sin(E.t*23*L.fl+L.l.position.x)*Math.sin(E.t*7.7+L.l.position.z)>.35?.18:1):1;L.k+=((L.on?1:0)-L.k)*Math.min(1,dt*8);L.l.intensity=L.i*L.k*n}
   fin.uniforms.p.value=E.panic*.55+(E.glitch||0);fin.uniforms.z.value=E.t%100;fin.uniforms.fl.value=Math.max(0,fin.uniforms.fl.value-dt*1.4);

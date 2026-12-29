@@ -35,3 +35,8 @@ Hommage non commercial d'un fan : les noms de Fox Mulder et Dana Scully appartie
 Voix de synthèse, aucune voix d'acteur n'est imitée. Modèle Supertonic 3 (Supertone Inc., licence BigScience Open RAIL-M), dix timbres. Enregistrements modifiés (souffle, hauteur, effets de bande, de radio et de téléphone).
 
 La partie est sauvegardée sur le téléphone. Aucune installation.
+
+
+## Personnages
+
+Les corps, les peaux, les cheveux et les vêtements sont fabriqués à partir des éléments fournis avec [MakeHuman](http://www.makehumancommunity.org), placés par leurs auteurs dans le domaine public (CC0). Les visages, les couleurs, les attitudes et les animations sont propres à ce jeu et ne représentent aucune personne réelle.

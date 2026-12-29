@@ -1,5 +1,5 @@
 // Dossiers 7 à 1, la fin, et l'épisode caché
-import {txt,trait} from './puz.js?v=20';import {TAU} from './engine.js?v=20';import {thorax} from './c1.js?v=20';
+import {txt,trait} from './puz.js?v=21';import {TAU} from './engine.js?v=21';import {thorax} from './c1.js?v=21';
 const bandes=P=>(x,w,h)=>{x.fillStyle='#0c1418';x.fillRect(-w/2,-h/2,w,h);[...P].forEach((k,i)=>{if(+k){x.fillStyle='#dfe8e4';x.globalAlpha=.85;x.fillRect(-w*.3,-h/2+h*(i+.6)/(P.length+.4),w*.6,h*.055);x.globalAlpha=1}})};
 const homme=(x,X,Y,s,o={})=>{x.save();x.translate(X,Y);x.scale(s,s);x.fillStyle=o.v||'#0c0b0a';x.beginPath();x.moveTo(-34,230);x.lineTo(-40,60);x.quadraticCurveTo(-46,22,-14,14);x.lineTo(14,14);x.quadraticCurveTo(46,22,40,60);x.lineTo(34,230);x.fill();x.fillStyle=o.p||'#a59b86';x.beginPath();x.ellipse(0,-16,20,27,0,0,TAU);x.fill();x.fillStyle='#0009';for(const q of[-1,1]){x.beginPath();x.ellipse(q*8,-19,4.6,5.5,0,0,TAU);x.fill()}x.restore()};
 const portrait=(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#7f7a68');g.addColorStop(1,'#3a372e');x.fillStyle=g;x.fillRect(0,0,w,h);homme(x,w/2,h*.42,2.1);x.fillStyle='#d9d0b4';x.fillRect(w*.3,h*.82,w*.4,h*.1);txt(x,'N° 5. SORTIE : JAMAIS',w/2,h*.872,30,'#1a1510',w*.36);txt(x,'PAVILLON 5',w/2,h*.06,28,'#1a1510')};

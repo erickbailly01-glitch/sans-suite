@@ -1,5 +1,5 @@
 // Reconstitutions : silhouettes anonymes posées au centimètre sur les vrais meubles et les vrais indices
-import {T,C} from './engine.js?v=20';import {at} from './kit.js?v=20';
+import {attitude} from './corps.js?v=21';import {T,C} from './engine.js?v=21';import {at} from './kit.js?v=21';
 const V=(x,y,z)=>new T.Vector3(x,y,z),RD=Math.PI/180,DIR={s:0,e:90,n:180,w:270};
 // matière : un voile de lumière, sans les traits intérieurs (la première passe n'écrit que la profondeur)
 const PRE=new T.MeshBasicMaterial({colorWrite:false,transparent:true});PRE.keep=1;
@@ -24,13 +24,14 @@ const P={
  assis:AS,tasse:{...AS,m:[[-.13,.66,.36],[.09,.98,.28]]},ecrit:{...AS,l:.24,te:.35,m:[[-.18,.8,.42],[.14,.8,.44]]},mange:{...AS,l:.16,te:.2,m:[[-.18,.8,.4],[.07,1.02,.32]]},
  redresse:{p:[0,.12,-.1],l:.02,te:0,m:[[-.24,.08,-.12],[.24,.08,-.12]],f:[[-.1,.06,.74],[.1,.06,.74]],ge:[[0,1,0],[0,1,0]],plat:1},ligote:{p:[0,.13,-.1],l:.16,te:.5,m:[[-.07,.2,-.26],[.07,.2,-.26]],f:[[-.1,.07,.66],[.1,.07,.6]],ge:[[0,1,0],[0,1,0]],co:[[-1,0,-.6],[1,0,-.6]]}};
 P.couche={...B0,m:[[-.24,.78,.03],[.24,.78,.03]],f:[[-.09,.07,0],[.1,.07,.01]]};
-export function silhouette(nom,rouge){const o=P[nom]||P.debout,g=[],gr=new T.Group(),p=V(...o.p),R=new T.Matrix4().makeRotationX(o.l),W=(x,y,z)=>V(x,y,z).applyMatrix4(R).add(p);
+export function silhouette(nom,rouge){const o=P[nom]||P.debout,g=[],gr=new T.Group(),at_=attitude(nom==='ligote'?{...o,plat:1}:o),p=V(...o.p),R=new T.Matrix4().makeRotationX(o.l),W=(x,y,z)=>V(x,y,z).applyMatrix4(R).add(p);
+ if(at_)for(const q of at_)pose_(g,q);else{
  // buste, d'une seule pièce
  const pr=[[.02,-.1],[.13,-.085],[.158,-.01],[.142,.13],[.158,.28],[.186,.42],[.18,.49],[.118,.545],[.062,.585]],cu=new T.CatmullRomCurve3(pr.map(a=>V(a[0],a[1],0))),b=new T.LatheGeometry(cu.getPoints(26).map(q=>new T.Vector2(Math.max(0,q.x),q.y)),30);b.scale(1,1,.64);const bu=pose_(g,b,...o.p);bu.rotation.x=o.l;
  for(const q of[0,1]){const s=q?1:-1,ep=W(s*.178,.49,0),[c,m]=pli(ep,V(...o.m[q]),.285,.262,V(...(o.co?.[q]||[s*.55,-1,-.7])));tube(g,[[...W(s*.1,.505,0),.05],[...ep,.056],[...c,.041],[...m,.029]]);const d=m.clone().sub(c).normalize(),h=new T.SphereGeometry(1,12,10);h.scale(.026,.062,.038);const M=pose_(g,h,...m.clone().addScaledVector(d,.052));M.quaternion.setFromUnitVectors(V(0,1,0),d);
   const ha=p.clone().add(V(s*.088,-.03,0)),[k,f]=pli(ha,V(...o.f[q]),.43,.425,V(...(o.ge?.[q]||[s*.12,.05,1])));tube(g,[[ha.x,ha.y+.03,ha.z,.084],[...ha.clone().lerp(k,.4),.08],[...k,.056],[...k.clone().lerp(f,.35),.055],[...f,.036]]);const pi=new T.CapsuleGeometry(.04,.15,5,10);pi.rotateX(Math.PI/2);pi.scale(1,.85,1);if(o.plat||nom==='ligote')pose_(g,pi,f.x,f.y+.04,f.z+.03,-1.25);else pose_(g,pi,f.x,Math.max(.036,f.y-.03),f.z+.062)}
  const co=W(0,.56,0),R2=new T.Matrix4().makeRotationX(o.l*.55+o.te),tt=co.clone().add(V(0,.185,.012).applyMatrix4(R2));tube(g,[[...co,.056],[...co.clone().lerp(tt,.35),.05],[...co.clone().lerp(tt,.7),.05]]);const cr=new T.SphereGeometry(.1,22,18);cr.scale(.82,1.16,.96);const C1=pose_(g,cr,...tt);C1.rotation.x=o.l*.55+o.te;const ma=new T.SphereGeometry(.066,16,12);ma.scale(.92,.9,.95);const mm=pose_(g,ma,...tt.clone().add(V(0,-.062,.03).applyMatrix4(R2)));mm.rotation.x=o.l*.55+o.te;
- const mt=matF(rouge?0xff5a3c:0x86cfff);voile(gr,g,mt);if(nom==='couche'){const h=new T.Group();while(gr.children.length)h.add(gr.children[0]);h.rotation.x=-Math.PI/2;h.position.set(0,.12,.86);gr.add(h)}gr.userData.m=mt;return gr}
+ }const mt=matF(rouge?0xff5a3c:0x86cfff);voile(gr,g,mt);if(nom==='couche'){const h=new T.Group();while(gr.children.length)h.add(gr.children[0]);h.rotation.x=-Math.PI/2;h.position.set(0,.12,.86);gr.add(h)}gr.userData.m=mt;return gr}
 const voile=(gr,L,mt)=>{for(const o of L){const a=new T.Mesh(o.geometry,PRE);a.position.copy(o.position);a.quaternion.copy(o.quaternion);a.scale.copy(o.scale);a.renderOrder=5;a.userData.no=1;o.material=mt;o.renderOrder=6;gr.add(a,o)}};
 /* objets fantômes : seulement ce qui manque au décor */
 const bx=(g,w,h,d,x,y,z,rx,ry,rz)=>pose_(g,new T.BoxGeometry(w,h,d),x,y,z,rx,ry,rz),cy=(g,r,q,h,x,y,z,rx,ry,rz)=>pose_(g,new T.CylinderGeometry(r,q,h,16),x,y,z,rx,ry,rz);

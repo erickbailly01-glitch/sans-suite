@@ -1,5 +1,5 @@
 // Objets détaillés, meubles, bâtiments, indices et silhouettes de reconstitution
-import {T,E,C,TAU,chr} from './engine.js?v=17';import {M,PR,DECO,box,cyl,ball,pln,at,paper,mural,can,tex,rnd,calme} from './kit.js?v=17';
+import {T,E,C,TAU,chr} from './engine.js?v=18';import {M,PR,DECO,box,cyl,ball,pln,at,paper,mural,can,tex,rnd,calme} from './kit.js?v=18';
 const Z=-.98,b=(g,w,h,d,m,x=0,y=0,z=0,ry=0,rx=0,rz=0)=>{const o=at(box(w,h,d,M[m]||m),x,y,z,rx,ry,rz);g.add(o);return o},c=(g,a,r,h,m,x,y,z,s=14)=>{const o=at(cyl(a,r,h,M[m]||m,s),x,y,z);g.add(o);return o},s_=(g,r,m,x,y,z,k=14)=>{const o=at(ball(r,M[m]||m,k),x,y,z);g.add(o);return o};
 const L={};const mat=(k,col,r=.6,o={})=>L[k]??=(()=>{const m=new T.MeshStandardMaterial({color:col,roughness:r,...o});m.keep=1;return m})(),lum=(k,r,g,b_)=>L[k]??=(()=>{const m=new T.MeshBasicMaterial({color:new T.Color(r,g,b_)});m.keep=1;return m})();
 const peint=(k,w,h,f,o={})=>L['p'+k]??=(()=>{const m=new T.MeshStandardMaterial({map:tex(can(w,h,f)),roughness:o.r??.8,...(o.m||{})});m.map.keep=1;m.keep=1;return m})();
@@ -112,18 +112,4 @@ export const IND={
   carnet(g){b(g,.1,.016,.15,'cuir',0,.01,0,.3);b(g,.007,.007,.13,'laiton',.08,.008,.01,.6)},graffiti(g){},cadre(g){b(g,.3,.02,.38,'bois',0,.012,0,.25);b(g,.24,.005,.32,'verre',0,.024,0,.25);for(let i=0;i<6;i++)b(g,.05+rnd()*.05,.004,.03,mat('mir',0x8fa0a4,.05,{metalness:.9}),(rnd()-.5)*.5,.004,.2+rnd()*.14,rnd()*3)},
   cle(g){g.add(at(new T.Mesh(new T.TorusGeometry(.02,.005,8,18),M.laiton),0,.01,0,1.57));b(g,.06,.007,.009,'laiton',.05,.01,0);b(g,.009,.007,.022,'laiton',.073,.01,.012)},micro(g){c(g,.03,.02,.05,'acier',0,.15,0,14);c(g,.012,.012,.13,'noir',0,.07,0);c(g,.05,.055,.015,'noir',0,.008,0,18)},moule(g){b(g,.9,.16,1.95,mat('gl',0x7fa8c0,.08),0,.08,0);const q=new T.CapsuleGeometry(.17,1.1,4,12);q.rotateX(1.57);q.scale(1.1,.3,1);g.add(at(new T.Mesh(q,mat('glc',0x17303f,.2)),0,.165,.1));g.add(at(ball(.1,mat('glc',0x17303f,.2),12),0,.15,-.72))}
 };
-/* silhouettes figées pour reconstituer les événements */
-export function fantome(pose,rouge){const g=new T.Group(),m=new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.FrontSide,uniforms:{c:{value:new T.Color(rouge?0xff5a3c:0x8fd8ff)},a:{value:.0},t:{value:0}},vertexShader:'varying vec3 n,v;varying float y;void main(){vec4 p=modelViewMatrix*vec4(position,1.);n=normalMatrix*normal;v=-p.xyz;y=(modelMatrix*vec4(position,1.)).y;gl_Position=projectionMatrix*p;}',fragmentShader:'uniform vec3 c;uniform float a,t;varying vec3 n,v;varying float y;void main(){float d=abs(dot(normalize(n),normalize(v)));float k=.16+pow(1.-d,1.8)*1.15;k*=.82+.18*sin(y*70.-t*3.);gl_FragColor=vec4(c*k*1.25,a*clamp(k,0.,1.));}'});g.userData.m=m;
-  const S=(r,l,x,y,z,rx=0,rz=0)=>{const o=new T.Mesh(new T.CapsuleGeometry(r,l,5,12),m);at(o,x,y,z,rx,0,rz);o.userData.no=0;g.add(o);return o},J=(x,y,z,dx,dy,dz,r)=>{const a=new T.Vector3(x,y,z),q=new T.Vector3(dx,dy,dz),l=a.distanceTo(q),o=new T.Mesh(new T.CapsuleGeometry(r,l,5,10),m);o.position.copy(a).lerp(q,.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),q.sub(a).normalize());g.add(o)};
-  const F=(hy,hz,ty,lean,arms,legs)=>{const head=at(new T.Mesh(new T.SphereGeometry(.115,18,14),m),0,ty+.32+hy,hz+lean*.6);head.scale.y=1.18;g.add(head);J(0,hy+.02+ty*.0+(ty-.5),hz,0,ty+.05,hz+lean*.35,.155);for(const a of arms){J(...a[0],...a[1],.05);J(...a[1],...a[2],.042)}for(const l of legs){J(...l[0],...l[1],.075);J(...l[1],...l[2],.058)}};
-  const L2=(y=.88)=>[-1,1].map(q=>[[q*.1,y,0],[q*.11,y*.52,.02],[q*.12,.06,0]]),A2=(y=1.38)=>[-1,1].map(q=>[[q*.2,y,0],[q*.27,y-.3,.02],[q*.27,y-.58,.08]]);
-  if(pose==='debout')F(0,0,1.35,0,A2(),L2());
-  if(pose==='tend')F(0,0,1.35,.06,[A2()[0],[[.2,1.38,0],[.24,1.25,.28],[.18,1.3,.56]]],L2());
-  if(pose==='bras')F(0,0,1.35,0,[[[-.2,1.38,0],[-.32,1.6,.1],[-.24,1.86,.16]],[[.2,1.38,0],[.32,1.6,.1],[.24,1.86,.16]]],L2());
-  if(pose==='penche')F(-.1,.22,1.22,.5,[[[-.18,1.2,.3],[-.2,.95,.5],[-.12,.78,.62]],[[.18,1.2,.3],[.2,.95,.5],[.12,.78,.62]]],L2());
-  if(pose==='court')F(0,.05,1.33,.3,[[[-.2,1.36,.1],[-.3,1.1,.3],[-.2,1.3,.5]],[[.2,1.36,.1],[.3,1.1,-.15],[.25,1.2,-.42]]],[[[-.1,.88,0],[-.11,.6,.4],[-.11,.25,.15]],[[.1,.88,0],[.11,.5,-.15],[.11,.3,-.55]]]);
-  if(pose==='assis')F(0,0,.95,0,[-1,1].map(q=>[[q*.2,.98,0],[q*.26,.72,.12],[q*.16,.58,.38]]),[-1,1].map(q=>[[q*.1,.48,.02],[q*.12,.5,.45],[q*.12,.06,.45]]));
-  if(pose==='accroupi')F(0,0,.72,.25,[-1,1].map(q=>[[q*.2,.74,.05],[q*.27,.5,.3],[q*.1,.3,.45]]),[-1,1].map(q=>[[q*.12,.28,0],[q*.2,.45,.38],[q*.17,.06,.2]]));
-  if(pose==='couche'){F(0,0,1.35,0,A2(),L2());const h=new T.Group();while(g.children.length)h.add(g.children[0]);h.rotation.x=-Math.PI/2;h.position.set(0,.18,.85);g.add(h)}
-  return g}
 export {lum};

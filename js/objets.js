@@ -1,5 +1,5 @@
 // Objets remodelés : coussins, draps, tôles, bois tourné, tuyaux. Mêmes emprises que les anciens
-import {T,TAU} from './engine.js?v=23';import {PR,M,grain,box,boite,at,can,tex,rnd,pln} from './kit.js?v=23';import {lum} from './decor.js?v=23';
+import {T,TAU} from './engine.js?v=24';import {PR,M,grain,box,boite,at,can,tex,rnd,pln} from './kit.js?v=24';import {lum} from './decor.js?v=24';
 const Z=-.98,L={},V2=(x,y)=>new T.Vector2(x,y),V3=(x,y,z)=>new T.Vector3(x,y,z),sg=(x,e)=>Math.sign(x)*Math.abs(x)**e;
 const ma=(k,c,r=.6,g='g_lisse',o={},f=.6)=>L[k]??=(()=>{const m=grain(new T.MeshStandardMaterial({color:c,roughness:r,...o}),g,f);m.keep=1;return m})(),tissu=(k,c)=>ma('t_'+k,c,.95,'g_tissu',{},.9),cuir=(k,c)=>ma('c_'+k,c,.48,'g_cuir',{},.9);
 const mm=m=>typeof m==='string'?M[m]:m;

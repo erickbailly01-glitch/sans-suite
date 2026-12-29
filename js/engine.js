@@ -94,7 +94,7 @@ export function unfocus(){if(!E.focus)return;const f=E.focus;f.pz.up?.();E.focus
 export function vise(c,t,from,plat){const o=new T.Mesh(new T.PlaneGeometry(t,t*.8));o.position.copy(c);const d=new T.Vector3(...from).sub(c);if(!plat&&d.y<.25*Math.hypot(d.x,d.z))d.y=.25*Math.hypot(d.x,d.z);o.lookAt(c.clone().add(d));o.updateMatrixWorld(true);const f={o,w:t,h:t*.8,pz:{w:1,h:1},paint(){},libre:1};focus(f);return f}
 export const eye=()=>{const p=E.P;return[p.x,1.62+(E.L?.sy?.(p.x,p.z)||0)+Math.sin(p.bob)*.035,p.z]};
 const placeCam=dt=>{const p=E.P;if(E.cine){E.cine(cam,dt);cam.updateMatrixWorld();return}if(E.focus){const f=E.focus;f.k=Math.min(1,f.k+dt/.55);const k=ease(f.k);cam.position.lerpVectors(f.a.pos,f.pose.pos,k);cam.quaternion.slerpQuaternions(f.a.q,f.pose.q,k)}
-  else{const e=eye();cam.position.set(...e);cam.rotation.set(p.pitch+(E.shake||0)*(Math.random()-.5)*.05,p.yaw+(E.shake||0)*(Math.random()-.5)*.05,Math.cos(p.bob*.5)*.004);if(E.back){const b=E.back;b.k=Math.min(1,b.k+dt/.4);const q=cam.quaternion.clone(),o=cam.position.clone();cam.position.lerpVectors(b.pos,o,ease(b.k));cam.quaternion.slerpQuaternions(b.q,q,ease(b.k));if(b.k>=1)E.back=null}}
+  else{const e=eye();cam.position.set(...e);cam.rotation.set(p.pitch+(E.shake||0)*(Math.random()-.5)*.05,p.yaw+(E.shake||0)*(Math.random()-.5)*.05,Math.cos(p.bob*.5)*.004+(E.houle||0));if(E.back){const b=E.back;b.k=Math.min(1,b.k+dt/.4);const q=cam.quaternion.clone(),o=cam.position.clone();cam.position.lerpVectors(b.pos,o,ease(b.k));cam.quaternion.slerpQuaternions(b.q,q,ease(b.k));if(b.k>=1)E.back=null}}
   cam.updateMatrixWorld()};
 
 /* doigts */

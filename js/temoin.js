@@ -1,5 +1,5 @@
 // Les vivants : visages, vêtements, regard, bouche. Et l'arme de service, tenue à la main
-import {T,TAU,clamp} from './engine.js?v=23';import {M,at,can} from './kit.js?v=23';import {personne} from './corps.js?v=23';
+import {T,TAU,clamp} from './engine.js?v=24';import {M,at,can} from './kit.js?v=24';import {personne} from './corps.js?v=24';
 const L={},mat=(k,c,r=.7,o={})=>L[k]??=(()=>{const m=new T.MeshStandardMaterial({color:c,roughness:r,...o});m.keep=1;return m})();
 const ms=(g,m)=>{const x=new T.Mesh(g,m);x.castShadow=!m.transparent;x.receiveShadow=true;return x};
 /* chacun son corps, son poids, sa façon de se tenir */

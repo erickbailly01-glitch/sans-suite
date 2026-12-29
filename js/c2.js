@@ -1,5 +1,5 @@
 // Dossiers 7 à 1, la fin, et l'épisode caché
-import {txt,trait} from './puz.js?v=23';import {TAU} from './engine.js?v=23';import {thorax} from './c1.js?v=23';
+import {txt,trait} from './puz.js?v=24';import {TAU} from './engine.js?v=24';import {thorax} from './c1.js?v=24';
 const bandes=P=>(x,w,h)=>{x.fillStyle='#0c1418';x.fillRect(-w/2,-h/2,w,h);[...P].forEach((k,i)=>{if(+k){x.fillStyle='#dfe8e4';x.globalAlpha=.85;x.fillRect(-w*.3,-h/2+h*(i+.6)/(P.length+.4),w*.6,h*.055);x.globalAlpha=1}})};
 const homme=(x,X,Y,s,o={})=>{x.save();x.translate(X,Y);x.scale(s,s);x.fillStyle=o.v||'#0c0b0a';x.beginPath();x.moveTo(-34,230);x.lineTo(-40,60);x.quadraticCurveTo(-46,22,-14,14);x.lineTo(14,14);x.quadraticCurveTo(46,22,40,60);x.lineTo(34,230);x.fill();x.fillStyle=o.p||'#a59b86';x.beginPath();x.ellipse(0,-16,20,27,0,0,TAU);x.fill();x.fillStyle='#0009';for(const q of[-1,1]){x.beginPath();x.ellipse(q*8,-19,4.6,5.5,0,0,TAU);x.fill()}x.restore()};
 const portrait=(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#7f7a68');g.addColorStop(1,'#3a372e');x.fillStyle=g;x.fillRect(0,0,w,h);homme(x,w/2,h*.42,2.1);x.fillStyle='#d9d0b4';x.fillRect(w*.3,h*.82,w*.4,h*.1);txt(x,'N° 5. SORTIE : JAMAIS',w/2,h*.872,30,'#1a1510',w*.36);txt(x,'PAVILLON 5',w/2,h*.06,28,'#1a1510')};
@@ -7,7 +7,7 @@ const famille=(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0
 export const C2=[
 /* ------------------------------------------------ 7 */
 {n:'Dossier 7',t:'L’Ombline',s:'Cargo sans équipage, mer de Barents',son:{r:32.7,m:1.4,v:.4},
- th:{ext:'mer',pt:{'*':'etanche'},hab:'cale',vue:['canot','Canot'],plein:[[7,4,7,4]],deco:'navire',mur:'coqueB',tr:'gris',sol:'metal',pla:'metal',h:2.6,hf:3.4,fac:'coqueB',hemi:.28,z:[[1,1,4,3,{mur:'lambris',sol:'parquet',fen:'passerelle'}],[6,1,13,4,{air:1,sol:'pont',pla:0}],[7,5,8,11,{air:1,sol:'pont',pla:0}],[15,1,19,3,{mur:'lambris',sol:'moquette',fen:'rond'}],[1,5,6,8,{mur:'metal'}],[9,5,19,10,{h:4.4,tr:0}]]},
+ th:{ext:'mer',pt:{'*':'etanche'},hab:'cale',vue:['canot','Canot'],plein:[[7,4,7,4]],deco:'navire',mur:'navI',tr:'gris',sol:'metal',pla:'metal',h:2.6,hf:3.4,fac:'navB',hemi:.28,z:[[1,1,4,3,{mur:'lambris',sol:'parquet',fen:'passerelle'}],[6,1,13,4,{air:1,sol:'pontM',pla:0}],[7,5,8,11,{air:1,sol:'pontM',pla:0}],[1,10,6,11,{air:1,sol:'pontM',pla:0}],[1,12,19,14,{air:1,sol:'pontM',pla:0}],[15,1,19,3,{mur:'lambris',sol:'moquette',fen:'rond'}],[1,5,6,8,{mur:'navI'}],[9,5,19,10,{h:4.4,tr:0}]]},
  map:`#####################
 #a..b#c......d#e...f#
 #....D........E.....#
@@ -18,10 +18,13 @@ export const C2=[
 #.....H..#..........#
 #k...l#..K...q...q..#
 #######..#..........#
-      #S.#m........n#
-      ##X############`,
+#......S.#m........n#
+#........############
+#...................#
+#...................#
+###########X#########`,
  p:{q:'conteneur',b:'livres',l:'chaudiere',k:'tuyaux',d:'casiers',m:'baril'},
- l:[[3,2,0xffd090,5,9,1],[9,2,0xcfe0d8,5,10,1],[17,2,0xffd090,5,9,0,'pression'],[3,6,0xff6040,6,9,1],[14,7,0xb8d0e0,15,16],[7,8,0xcfe0d8,4,9]],
+ l:[[3,2,0xffd090,5,9,1],[9,2,0xcfe0d8,5,10,1],[17,2,0xffd090,5,9,0,'pression'],[3,6,0xff6040,6,9,1],[14,7,0xb8d0e0,15,16],[7,8,0xcfe0d8,4,9],[5,12,0xffdca0,5,10],[15,12,0xffdca0,5,10,1]],
  e:{c:{t:'act',id:'feu',p:'fanal',l:'Fanal',repeat:1,say:'Le fanal clignote. Toujours la même chose.'},D:{t:'door',st:'metal',lock:'passe',msg:'La passerelle. Un cadenas à quatre lettres.'},H:{t:'door',st:'metal',lock:'position',msg:'Salle des machines. Verrouillée depuis la passerelle.'},E:{t:'door',st:'metal',lock:'pression',msg:'Cabine du capitaine. Le joint est sous pression.'},K:{t:'door',st:'metal',id:'cale',key:'clecale',msg:'La cale. Fermée à clé. Quatre cents personnes ne font aucun bruit.'},F:{t:'door',st:'metal'},
   a:{t:'pan',id:'position',pw:1.05,pz:['carte',{co:'#7d929a',a:[75,320,200],st:[[79,327,'Phare A'],[504,467,'Phare B'],[398,72,'Phare C']]}],give:'clecale',l:'Table des cartes'},
   g:{t:'pan',id:'pression',pz:['jauges',{m:[[1,2,0],[2,0,1],[0,1,2]],c:[8,8,11],v:[2,3,4],l:['CHAUDIÈRE','COQUE','CALE'],t:'PRESSIONS'}],l:'Pupitre des pressions'},h:{t:'note',doc:'mecano',on:'table'},
@@ -32,7 +35,7 @@ export const C2=[
   mecano:['Consigne des machines','Trois vannes. Chacune agit sur deux cadrans, et jamais avec la même force.\n\nAmenez les trois aiguilles pile sur la marque. La cabine du capitaine se déverrouillera.\n\nLe bruit que vous entendez dans la cale n’est pas la mer.'],
   manifeste:['Manifeste de cargaison','Quatre conteneurs. Cent unités chacun. Position : verticale.\n\nDestination : tous les ports.\n\nNavires identiques en route cette nuit : deux cent dix.'],capitaine:['Dernière page du capitaine','Je suis le seul à avoir le mal de mer.\n\nJe suis le seul à avoir le mal de mer depuis onze jours.'],
   b7:['Bande n° 7, voix de Mulder','« Deux cent dix navires. Quatre cents par navire. Chaque semaine, depuis plus longtemps que je ne vis.\n\nScully dit que j’ai mal posé la question. Je demandais : combien sont arrivés ?\n\nElle demande : combien sont encore nous ?\n\nElle a un nombre. Elle ne veut pas me le dire. Il est très petit. »']},
- steps:[['passe','Un fanal clignote dans la coursive, et l’aide-mémoire du radio est juste à côté.','Quatre lettres : un point ; trait point trait point ; quatre points ; trois traits.','ECHO.'],['position','Le livre de bord donne des angles comptés depuis la proue.','Ajoutez le cap, 40, à chacun.','75, 320, 200.'],['pression','Les pressions se règlent dans la salle des machines.','Essayez 2 sur la première vanne.','2, 3, 4.'],['cale','La clé trouvée sur la passerelle ouvre la cale, en bas.'],['grue','Déplacez les quatre charges sur C. Jamais une grande sur une petite.','Quinze mouvements suffisent. Commencez par poser la plus petite sur B.'],['ecoute','Le magnétophone est dans la cabine du capitaine, en haut à droite.'],['fin','Le canot est au bout du pont, contre le bastingage.']],
+ steps:[['passe','Un fanal clignote dans la coursive, et l’aide-mémoire du radio est juste à côté.','Quatre lettres : un point ; trait point trait point ; quatre points ; trois traits.','ECHO.'],['position','Le livre de bord donne des angles comptés depuis la proue.','Ajoutez le cap, 40, à chacun.','75, 320, 200.'],['pression','Les pressions se règlent dans la salle des machines.','Essayez 2 sur la première vanne.','2, 3, 4.'],['cale','La clé trouvée sur la passerelle ouvre la cale, en bas.'],['grue','Déplacez les quatre charges sur C. Jamais une grande sur une petite.','Quinze mouvements suffisent. Commencez par poser la plus petite sur B.'],['ecoute','Le magnétophone est dans la cabine du capitaine, en haut à droite.'],['fin','Le canot pend sous ses bossoirs, au milieu du grand pont, côté mer.']],
  stalk:{from:'grue',until:'ecoute',at:[18,9],type:'regard',v:2.05},
  on:{position(G){G.s('toc')},grue(G){G.s('claque');G.black(3);G.say('Un conteneur s’est ouvert.',3)},pression(G){G.shade([8,7],{d:.7})}},zones:[[11,6,18,9,'z1',G=>G.voice('cent. cent. cent. cent.',{f:66})]],
  out:['Le canot s’éloigne. Sur le pont, ils sont tous sortis. Quatre cents. Ils saluent de la main.','Le capitaine salue aussi. Il n’a plus le mal de mer.']},

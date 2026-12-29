@@ -1,5 +1,5 @@
 // Matières, objets et construction des lieux : tout est fabriqué ici
-import {T,E,clamp,lerp,TAU,C,chr} from './engine.js?v=22';import {calme} from './corps.js?v=22';export {calme,calmeV};import {mergeGeometries} from '../lib/three.min.js';
+import {T,E,clamp,lerp,TAU,C,chr} from './engine.js?v=23';import {calme} from './corps.js?v=23';export {calme,calmeV};import {mergeGeometries} from '../lib/three.min.js';
 let sd=7;export const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647},seed=s=>{sd=s};
 export const can=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h||w;f&&f(c.getContext('2d'),w,h||w);return c};
 export const tex=(c,o={})=>{const t=new T.CanvasTexture(c);t.colorSpace=o.lin?T.NoColorSpace:T.SRGBColorSpace;t.anisotropy=4;if(o.rep){t.wrapS=t.wrapT=T.RepeatWrapping}return t};
@@ -10,7 +10,7 @@ const mix=(a,b,k)=>[lerp(a[0],b[0],k),lerp(a[1],b[1],k),lerp(a[2],b[2],k)];
 export const M={};
 /* matières calculées d'avance (dossier mat/) : couleur, puis relief en RV et brillance en B */
 const TX=new Map(),attente=new Set();
-const photo=(n,c)=>{const f='mat/'+n+(c?'':'_n')+'.webp';let t=TX.get(f);if(t)return t;t=new T.Texture();t.wrapS=t.wrapT=T.RepeatWrapping;t.colorSpace=c?T.SRGBColorSpace:T.NoColorSpace;t.anisotropy=c?8:4;t.keep=1;const K=[t],cl=t.clone.bind(t);t.clone=()=>{const q=cl();q.keep=1;K.push(q);if(t.image)q.needsUpdate=true;return q};TX.set(f,t);
+export const photo=(n,c)=>{const f='mat/'+n+(c?'':'_n')+'.webp';let t=TX.get(f);if(t)return t;t=new T.Texture();t.wrapS=t.wrapT=T.RepeatWrapping;t.colorSpace=c?T.SRGBColorSpace:T.NoColorSpace;t.anisotropy=c?8:4;t.keep=1;const K=[t],cl=t.clone.bind(t);t.clone=()=>{const q=cl();q.keep=1;K.push(q);if(t.image)q.needsUpdate=true;return q};TX.set(f,t);
   const p=new Promise(r=>{const i=new Image();i.onload=()=>{for(const q of K){q.image=i;q.needsUpdate=true}attente.delete(p);r()};i.onerror=()=>{attente.delete(p);r()};i.src=f});attente.add(p);return t};
 export const pretes=(s=8)=>Promise.race([Promise.all([...attente]),new Promise(r=>setTimeout(r,s*1000))]);
 const RG={g_lisse:.56,g_brosse:.55,g_tissu:.96,g_cuir:.52,g_rouille:.9,g_carton:.92},RE={g_tissu:4,g_cuir:3,g_carton:2,g_rouille:2};

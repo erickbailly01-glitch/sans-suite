@@ -87,7 +87,7 @@ export function bati(c,G){const th=c.th,rows=c.map.split('\n');E.L={rows,free:[]
   exterieur(s,c,W,fixes);if(th.ciel)ciel(s,W);fusion(fixes);
   const du=new T.Points(new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(Array.from({length:420},(_,i)=>i%3===1?rnd()*3:(rnd()-.5)*12),3)),new T.PointsMaterial({map:tex(can(32,32,x=>{const q=x.createRadialGradient(16,16,0,16,16,15);q.addColorStop(0,'#fff');q.addColorStop(1,'#fff0');x.fillStyle=q;x.fillRect(0,0,32,32)})),size:c.th.mur2==='neige'?.05:.022,color:c.th.mur2==='neige'?0xdfe8f4:0x9a958a,transparent:true,opacity:.55,depthWrite:false}));du.userData.no=1;du.frustumCulled=false;s.add(du);
   const inC=(x,z)=>cell(x,z);W.zones=(c.zones||[]).map(z=>({z,f:0}));let bl=0;
-  W.tick=dt=>{vivre(W,dt,done);const p=E.P,[i,j]=inC(p.x,p.z);{const b=E.L.sy(p.x,p.z);du.userData.y=((du.userData.y||0)-dt*(c.th.mur2==='neige'?.7:.015))%1.2;du.position.set(p.x,du.userData.y+b,p.z)};
+  W.tick=dt=>{vivre(W,dt,done);const p=E.P,[i,j]=inC(p.x,p.z);{const b=E.L?.sy?.(p.x,p.z)||0;du.userData.y=((du.userData.y||0)-dt*(c.th.mur2==='neige'?.7:.015))%1.2;du.position.set(p.x,du.userData.y+b,p.z)};
     for(const L of W.lights)L.am.color.copy(L.col).multiplyScalar(L.l.intensity/L.i*1.7+.02);
     for(const q of W.zones)if(!q.f&&!E.busy&&!E.focus&&i>=q.z[0]&&j>=q.z[1]&&i<=q.z[2]&&j<=q.z[3]&&!G.S.zo.includes(q.z[4])){q.f=1;G.S.zo.push(q.z[4]);q.z[5](G)}
     const uv=E.uv&&E.lamp;for(const u of W.uvs)u.visible=uv;if(W.roue)W.roue.rotation.z+=dt*.5;for(const f of W.tabs){const m=f.f;m.forEach(x=>{const u=x.userData.m.uniforms;u.t.value=E.t;u.a.value+=((f.eteint?.12:f.vif?1.35:.8)-u.a.value)*Math.min(1,dt*3)})}

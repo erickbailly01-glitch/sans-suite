@@ -46,3 +46,5 @@ Les corps, les peaux, les cheveux et les vêtements sont fabriqués à partir de
 Les surfaces (dossier `mat/`) et la plupart des objets sont calculés spécialement pour ce jeu.
 
 Une vingtaine de meubles (fichiers `mob/mob.bin` et `mat/m_*.webp`) viennent de [Poly Haven](https://polyhaven.com/license), domaine public (CC0), repris du paquet `fitout-assets`, puis allégés, vieillis et parfois reteintés. Auteurs : Caspian Fortune, Ethan Place, Flo Tasser, James Ray Cock, John Malcolm, Kirill Sannikov, Kuutti Siitonen, Rico Cilliers, Serhii Khromov, Ulan Cabanilla, Vibrant Nordic.
+
+Les bras de l'agent (`gens/bras*`) viennent des données libres MakeHuman (CC0). Les voix sont des voix de synthèse.

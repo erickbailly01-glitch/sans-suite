@@ -1,7 +1,7 @@
 // Construit un dossier à partir de sa carte et fait vivre ses objets
-import {T,E,C,TAU,chr,light,newScene,tween,wait,focus,unfocus,cell,clamp,lerp} from './engine.js?v=24';
-import {DECO,tiges,M,PR,box,cyl,ball,pln,at,paper,mural,calme,murs,fusion,can,tex,seed,rnd,cookie} from './kit.js?v=24';
-import {Z,txt} from './puz.js?v=24';import {NET,magneto,coque,IND,batiment,eolienne} from './decor.js?v=24';import {A} from './audio.js?v=24';import {humain} from './temoin.js?v=24';import {objetPiece} from './aff.js?v=24';import {monte} from './scenes.js?v=24';import {MURAL} from './indices.js?v=24';import {plan,mur,baies,cle,exterieur,vivre,sortie,brume,vantail,CADRE} from './lieux.js?v=24';import './objets.js';import {TH,BASM,suspension} from './mobilier.js?v=24';
+import {T,E,C,TAU,chr,light,newScene,tween,wait,focus,unfocus,cell,clamp,lerp} from './engine.js?v=25';
+import {DECO,tiges,M,PR,box,cyl,ball,pln,at,paper,mural,calme,murs,fusion,can,tex,seed,rnd,cookie} from './kit.js?v=25';
+import {Z,txt} from './puz.js?v=25';import {NET,magneto,coque,IND,batiment,eolienne} from './decor.js?v=25';import {A} from './audio.js?v=25';import {humain} from './temoin.js?v=25';import {objetPiece} from './aff.js?v=25';import {monte} from './scenes.js?v=25';import {MURAL} from './indices.js?v=25';import {plan,mur,baies,cle,exterieur,vivre,sortie,brume,vantail,CADRE} from './lieux.js?v=25';import './objets.js';import {TH,BASM,suspension} from './mobilier.js?v=25';
 const DEC={'Gilet de laine':[9.02,.645,10.36,0]};
 const TOP={bureau:.78,table:.77,etagere:1.1,caisse:.92,chariot:.9,piano:1.22,carton:.6},DIR={n:0,e:-Math.PI/2,s:Math.PI,w:Math.PI/2};let ck=null;
 const BAS=new Set(['bureau','table','lit','litM','canape','baril','caisse','chaise','fauteuil','fauteuilR','evier','plante','tableb','poubelle','cuisine','pupE','pupitres','chariot','corps','tracteur','motoneige','globe','cartons','radiateur','foin','foinP','bidonsP','antenne','conteneur','poubelleX','epouvantail','mannequin']);const wl=c=>c==='#'||c==='%';

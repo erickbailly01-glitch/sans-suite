@@ -1,7 +1,7 @@
 // Construit un dossier à partir de sa carte et fait vivre ses objets
-import {T,E,C,TAU,chr,light,newScene,tween,wait,focus,unfocus,cell,clamp,lerp} from './engine.js?v=28';
-import {DECO,tiges,M,PR,box,cyl,ball,pln,at,paper,mural,calme,murs,fusion,can,tex,seed,rnd,cookie} from './kit.js?v=28';
-import {Z,txt} from './puz.js?v=28';import {NET,magneto,coque,IND,batiment,eolienne} from './decor.js?v=28';import {A} from './audio.js?v=28';import {humain} from './temoin.js?v=28';import {objetPiece} from './aff.js?v=28';import {monte} from './scenes.js?v=28';import {MURAL} from './indices.js?v=28';import {plan,mur,baies,cle,exterieur,vivre,sortie,brume,vantail,CADRE} from './lieux.js?v=28';import './objets.js';import {naitre} from './presences.js?v=28';import {TH,BASM,suspension} from './mobilier.js?v=28';
+import {T,E,C,TAU,chr,light,newScene,tween,wait,focus,unfocus,cell,clamp,lerp} from './engine.js?v=29';
+import {DECO,tiges,M,PR,box,cyl,ball,pln,at,paper,mural,calme,murs,fusion,can,tex,seed,rnd,cookie} from './kit.js?v=29';
+import {Z,txt} from './puz.js?v=29';import {NET,magneto,coque,IND,batiment,eolienne} from './decor.js?v=29';import {A} from './audio.js?v=29';import {humain} from './temoin.js?v=29';import {objetPiece} from './aff.js?v=29';import {monte} from './scenes.js?v=29';import {MURAL} from './indices.js?v=29';import {plan,mur,baies,cle,exterieur,vivre,sortie,brume,vantail,CADRE} from './lieux.js?v=29';import './objets.js';import {naitre} from './presences.js?v=29';import {TH,BASM,suspension} from './mobilier.js?v=29';
 const DEC={'Gilet de laine':[9.02,.645,10.36,0]};
 const TOP={bureau:.78,table:.77,etagere:1.1,caisse:.92,chariot:.9,piano:1.22,carton:.6},DIR={n:0,e:-Math.PI/2,s:Math.PI,w:Math.PI/2};let ck=null;
 const BAS=new Set(['bureau','table','lit','litM','canape','baril','caisse','chaise','fauteuil','fauteuilR','evier','plante','tableb','poubelle','cuisine','pupE','pupitres','chariot','corps','tracteur','motoneige','globe','cartons','radiateur','foin','foinP','bidonsP','antenne','conteneur','poubelleX','epouvantail','mannequin']);const wl=c=>c==='#'||c==='%';

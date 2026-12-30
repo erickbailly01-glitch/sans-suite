@@ -1,5 +1,5 @@
 // Affaires secondaires : pièces cachées dans chaque dossier, déductions, et un choix à la fin
-import {T} from './engine.js?v=26';import {M,box,cyl,pln,at,can,tex} from './kit.js?v=26';
+import {T} from './engine.js?v=27';import {M,box,cyl,pln,at,can,tex} from './kit.js?v=27';
 const MA='Mach',MN='Mono',ML='Main';
 const fond=(x,w,h,c)=>{x.fillStyle=c;x.fillRect(0,0,w,h);let s=w*7+h;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<26;i++){x.fillStyle=`rgba(70,45,15,${r()*.07})`;x.beginPath();x.arc(r()*w,r()*h,20+r()*w*.2,0,7);x.fill()}x.strokeStyle='#0003';x.lineWidth=3;x.strokeRect(2,2,w-4,h-4);return r};
 const t=(x,s,X,Y,z,f=MA,c='#1c1712',a='left')=>{x.font=z+'px '+f;x.fillStyle=c;x.textAlign=a;x.textBaseline='middle';x.fillText(s,X,Y)};
@@ -44,7 +44,7 @@ export const AFF=[
  b:'Je brûle le dossier. La place sept restera vide, sur toutes les listes.',x:'Dossier transmis. Trois jours plus tard, on a retrouvé la place sept. Souriante.'},
 {id:'cap',t:'La voix du cap Sorrel',r:'Tom Brandt tenait seul une station météo. On le dit mort dans l’incendie du 17 janvier. La veille encore, il parlait à la radio.',
  p:[{ch:6,at:[4,1],n:'Deux colonnes de bulletins',d:D.bulletins,t:'Quelqu’un, au relais voisin, a recopié les bulletins du cap Sorrel. À côté, la température chez lui, à vingt kilomètres de là.',v:'Moins douze. Tous les jours. Il ne regardait plus le thermomètre.'},
-  {ch:7,at:[16,1],n:'Une page de veille radio',d:D.bord,t:'Le radio d’un cargo a noté chaque émission captée au large.',v:'La même toux, à la même seconde. Trois fois par jour.'},
+  {ch:7,at:[2,3],n:'Une page de veille radio',d:D.bord,t:'Le radio d’un cargo a noté chaque émission captée au large.',v:'La même toux, à la même seconde. Trois fois par jour.'},
   {ch:9,at:[17,1],n:'Une courbe d’écoute',d:D.courbe,t:'La voix du cap Sorrel, mesurée chaque jour. Elle descend, un peu plus vite à la fin.',v:'Un homme ne devient pas plus grave chaque matin. Un moteur qui fatigue, si.'},
   {ch:10,at:[19,3],n:'Un bon de livraison',d:D.bon,t:'L’avion qui a livré le matériel est reparti le 1er janvier. Il était venu à vide.',v:'Un passager au retour. Il n’y avait qu’un seul homme, là-haut.'}],
  q:'Depuis {0}, la voix du cap Sorrel était {1}. Tom Brandt {2}. Il voulait {3}.',

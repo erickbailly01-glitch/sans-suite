@@ -21,6 +21,9 @@ Hommage non commercial d'un fan : les noms de Fox Mulder et Dana Scully appartie
 - `js/decor.js` : objets détaillés, bâtiments, silhouettes
 - `js/enq.js` : indices, reconstitutions, rapports, pensées et dialogues
 - `js/recit.js` : prologue, témoins, trajets, énigmes remplacées
+- `js/refonte.js` : version 27, le déroulement propre à chaque dossier et tous les dialogues
+- `js/presences.js` : ceux qui marchent (poursuivant, silhouettes, les neuf, les parents)
+- `js/epreuves.js` : viseur, parabole, froid, naufrage, un-deux-trois, voix qui guide
 - `js/temoin.js` : visages, vêtements, arme de service
 - `js/cine.js` : décors des trajets
 - `js/voix.js`, `audio/` : voix enregistrées et leur index
@@ -32,7 +35,7 @@ Hommage non commercial d'un fan : les noms de Fox Mulder et Dana Scully appartie
 
 ## Voix
 
-Voix de synthèse, aucune voix d'acteur n'est imitée. Modèle Supertonic 3 (Supertone Inc., licence BigScience Open RAIL-M), dix timbres. Enregistrements modifiés (souffle, hauteur, effets de bande, de radio et de téléphone).
+Voix de synthèse, aucune voix d'acteur n'est imitée. Modèle [Chatterbox](https://huggingface.co/ResembleAI/chatterbox) (Resemble AI, licence MIT), à partir de timbres de lecteurs du corpus [CML-TTS](https://openslr.org/146/) (CC BY 4.0) et d'une voix CC0. Seule la machine de l'épisode caché garde une voix Supertonic 3 (licence BigScience Open RAIL-M). Enregistrements modifiés (souffle, effets de bande, de radio et de téléphone).
 
 La partie est sauvegardée sur le téléphone. Aucune installation.
 
@@ -47,4 +50,4 @@ Les surfaces (dossier `mat/`) et la plupart des objets sont calculés spécialem
 
 Une vingtaine de meubles (fichiers `mob/mob.bin` et `mat/m_*.webp`) viennent de [Poly Haven](https://polyhaven.com/license), domaine public (CC0), repris du paquet `fitout-assets`, puis allégés, vieillis et parfois reteintés. Auteurs : Caspian Fortune, Ethan Place, Flo Tasser, James Ray Cock, John Malcolm, Kirill Sannikov, Kuutti Siitonen, Rico Cilliers, Serhii Khromov, Ulan Cabanilla, Vibrant Nordic.
 
-Les bras de l'agent (`gens/bras*`) viennent des données libres MakeHuman (CC0). Toutes les voix sont des voix de synthèse. Mulder et Scully : [Chatterbox](https://huggingface.co/ResembleAI/chatterbox) (licence MIT), à partir de timbres de lecteurs du corpus [CML-TTS](https://openslr.org/146/) (CC BY 4.0) ; ce ne sont pas les voix des acteurs de la série.
+Les bras de l'agent (`gens/bras*`) viennent des données libres MakeHuman (CC0).

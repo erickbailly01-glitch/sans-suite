@@ -1,10 +1,10 @@
 // Les vivants : visages, vêtements, regard, bouche. Et l'arme de service, tenue à la main
-import {T,TAU,clamp} from './engine.js?v=26';import {M,at,can} from './kit.js?v=26';import {personne} from './corps.js?v=26';
+import {T,TAU,clamp} from './engine.js?v=27';import {M,at,can} from './kit.js?v=27';import {personne} from './corps.js?v=27';
 const L={},mat=(k,c,r=.7,o={})=>L[k]??=(()=>{const m=new T.MeshStandardMaterial({color:c,roughness:r,...o});m.keep=1;return m})();
 const ms=(g,m)=>{const x=new T.Mesh(g,m);x.castShadow=!m.transparent;x.receiveShadow=true;return x};
 /* chacun son corps, son poids, sa façon de se tenir */
-const QUI={garde:{att:'ceinture',voute:.06},gilet:{att:'jointes',voute:.12,inquiet:.25},chale:{att:'jointes',mh:1.13,voute:.30,inquiet:.45},salopette:{att:'genoux',voute:.05},blouse:{att:'bras',voute:.26,inquiet:.45},pull:{att:'croises',voute:.10,inquiet:.15},robe:{att:'debout'},pilote:{att:'manche',fixe:1},soin:{att:'debout'}};
-export function humain(o={}){const h=o.h||'garde',g=personne(h,{...(QUI[h]||{}),vide:o.vide,assis:o.assis,buste:o.buste});g.userData.accessoires=c=>habille(c,o);if(g.userData.corps)habille(g.userData.corps,o);return g}
+const QUI={garde:{att:'ceinture',voute:.06},gilet:{att:'jointes',voute:.12,inquiet:.25},chale:{att:'jointes',mh:1.13,voute:.30,inquiet:.45},salopette:{att:'genoux',voute:.05},blouse:{att:'bras',voute:.26,inquiet:.45},pull:{att:'croises',voute:.10,inquiet:.15},robe:{att:'debout'},pilote:{att:'manche',fixe:1},soin:{att:'debout'},calme:{att:'raide'}};
+export function humain(o={}){const h=o.h||'garde',g=personne(h,{...(QUI[h]||{}),...(o.assis&&h!=='salopette'?{att:'genoux'}:{}),...(o.att?{att:o.att}:{}),suit:o.suit,vide:o.vide,assis:o.assis,buste:o.buste});g.userData.accessoires=c=>habille(c,o);if(g.userData.corps)habille(g.userData.corps,o);if(h==='calme')g.scale.setScalar(.98);if(o.enf){g.scale.setScalar(.71);const f=()=>{const t=g.userData.corps?.b?.tete;t?t.scale.setScalar(1.17):setTimeout(f,300)};f()}return g}
 function habille(c,o){const h=c.h,te=c.p.tete,ey=h.yeux[0];if(!ey||c.fait)return;c.fait=1;
   if(o.ca){const k=new T.Group(),n=mat('kepi',0x18212a,.6);k.position.set(0,h.haut-te.y-.108,ey[2]-te.z-.088);k.scale.set(1.0,1,1.08);const a=ms(new T.CylinderGeometry(.106,.096,.05,30),n);at(a,0,.082,-.012,-.06);const t=ms(new T.CylinderGeometry(.1,.118,.03,30),n);at(t,0,.119,-.014,-.06);const v=ms(new T.CylinderGeometry(.092,.1,.007,28,1,false,-1.05,2.1),mat('vis',0x08090a,.2));at(v,0,.062,.028,.3);const i=ms(new T.CircleGeometry(.014,12),M.laiton);at(i,0,.092,.0915,-.06);k.add(a,t,v,i);c.b.tete.add(k);
     // étoile de service, posée sur l'étoffe

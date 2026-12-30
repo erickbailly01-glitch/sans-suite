@@ -1,5 +1,5 @@
 // Les corps : vraie anatomie, squelette, regard, paupières, bouche. Données fabriquées à l'avance dans gens/
-import {T,E,clamp} from './engine.js?v=26';
+import {T,E,clamp} from './engine.js?v=27';
 const V=(x,y,z)=>new T.Vector3(x,y,z),D={},PAR={hanche:0,ventre:'hanche',torse:'ventre',cou:'torse',tete:'cou'};
 for(const s of'GD')Object.assign(PAR,{['clav'+s]:'torse',['bras'+s]:'clav'+s,['avant'+s]:'bras'+s,['main'+s]:'avant'+s,['cuisse'+s]:'hanche',['jambe'+s]:'cuisse'+s,['pied'+s]:'jambe'+s});
 const NOM=Object.keys({hanche:1,ventre:1,torse:1,cou:1,tete:1}).concat(...['G','D'].map(s=>['clav','bras','avant','main','cuisse','jambe','pied'].map(n=>n+s)));
@@ -95,6 +95,6 @@ export function attitude(o){const c=corpsNu();if(!c)return null;const B=c.b,s=1.
     const P=c.p,h=c.loc('cuisse'+S),f=dv(o.f[q]);f.y+=P['pied'+S].y-.07/s;const l1=P['cuisse'+S].distanceTo(P['jambe'+S]),l2=P['jambe'+S].distanceTo(P['pied'+S]),t=f.sub(h),L=Math.min(t.length(),(l1+l2)*.9995);t.normalize();const X=(l1*l1-l2*l2+L*L)/(2*L),y=Math.sqrt(Math.max(0,l1*l1-X*X)),k=V(...(o.ge?.[q]||[x*.12,.05,1])),u=k.addScaledVector(t,-k.dot(t)).normalize().multiplyScalar(y).addScaledVector(t,X);c.vise('cuisse'+S,'jambe'+S,u);c.vise('jambe'+S,'pied'+S,t.multiplyScalar(L).sub(u));B['pied'+S].quaternion.copy(c.monde('jambe'+S).invert());if(o.plat)B['pied'+S].quaternion.multiply(q0.setFromAxisAngle(V(1,0,0),-1.2));else if(o.f[q][1]>.15)B['pied'+S].quaternion.multiply(q0.setFromAxisAngle(V(1,0,0),.6))}
   const n=c.h.m,R=cuit(c,m=>m.material!==n.meches);return R.map(([g])=>{g.scale(s,s,s);return g})}
 /* les hommes calmes */
-export function calme(o={}){if(o.loin&&FO)return foule();const g=personne('calme',{att:'raide',vide:1,droit:1,bouche:o.b?1:0,sans:o.nu?['cheveux']:null});g.userData.no=1;g.scale.setScalar(.89*(o.s||1.1));return g}
+export function calme(o={}){if(o.loin&&FO)return foule();const g=personne('calme',{att:'raide',vide:1,droit:1,suit:o.suit,bouche:o.b?1:0,sans:o.nu?['cheveux']:null});g.userData.no=1;g.scale.setScalar(.89*(o.s||1.1));return g}
 let FO=null;export const chargeFoule=()=>fetch('gens/foule.json').then(r=>r.json()).then(j=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(j.p,3));g.setAttribute('normal',new T.Float32BufferAttribute(j.n,3));g.setAttribute('color',new T.Float32BufferAttribute(j.c,3));g.setIndex(j.i);g.keep=1;const m=new T.MeshStandardMaterial({vertexColors:true,roughness:.8,side:T.DoubleSide});m.keep=1;FO=[g,m]}).catch(()=>{});
 function foule(){const g=new T.Group(),m=new T.Mesh(FO[0],FO[1]);m.castShadow=m.receiveShadow=true;g.add(m);g.userData.head=new T.Object3D();g.userData.no=1;g.scale.setScalar(.98);return g}

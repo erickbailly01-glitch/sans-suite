@@ -59,7 +59,7 @@ const pass=(m,t)=>{qs.children[0].material=m;R.setRenderTarget(t);R.render(qs,qc
 function draw(){R.setRenderTarget(rt);R.render(scene,cam);fin.uniforms.oc.value=E.ao&&!E.sansAo?1:0;if(E.ao&&!E.sansAo){const y=Math.tan(cam.fov*Math.PI/360);aoM.uniforms.d.value=rt.depthTexture;aoM.uniforms.k.value.set(cam.near,cam.far,y*cam.aspect,y);pass(aoM,a1);flM.uniforms.t.value=a1.texture;pass(flM,a2);fin.uniforms.o.value=a2.texture}bri.uniforms.t.value=rt.texture;pass(bri,q1);for(const s of[1,2.3]){blu.uniforms.t.value=q1.texture;blu.uniforms.d.value.set(s/q1.width,0);pass(blu,q2);blu.uniforms.t.value=q2.texture;blu.uniforms.d.value.set(0,s/q1.height);pass(blu,q1)}fin.uniforms.t.value=rt.texture;fin.uniforms.b.value=q1.texture;pass(fin,null)}
 export function newScene(fog,dens,cookie){
   if(scene)scene.traverse(o=>{o.geometry?.dispose();for(const m of[].concat(o.material||[]))if(!m.keep){if(m.map&&!m.map.keep)m.map.dispose();m.dispose()}});
-  scene=new T.Scene();scene.background=new T.Color(fog);scene.fog=new T.FogExp2(fog,dens);scene.environment=E.env;scene.environmentIntensity=.22;E.scene=scene;E.ents=[];E.solids=[];E.lights=[];E.stalk=E.shade=E.focus=null;E.panic=0;E.busy=0;tw.clear();
+  scene=new T.Scene();scene.background=new T.Color(fog);scene.fog=new T.FogExp2(fog,dens);scene.environment=E.env;scene.environmentIntensity=.22;E.scene=scene;E.ents=[];E.solids=[];E.lights=[];E.stalk=E.shade=E.focus=null;E.vues=[];E.enf=E.par=null;E.gite=0;E.panic=0;E.busy=0;tw.clear();
   torch?.shadow?.map?.dispose();torch=new T.SpotLight(0xfff0d8,0,26,.56,.5,1.35);torch.castShadow=true;torch.shadow.mapSize.set(1024,1024);torch.shadow.camera.near=.15;torch.shadow.camera.far=24;torch.shadow.bias=-.0012;torch.shadow.normalBias=.02;torch.map=cookie;scene.add(torch,torch.target);
   halo=new T.PointLight(0xcfd8e6,.32,4.5,1.6);scene.add(halo);E.uv=false;E.torch=torch;E.halo=halo;return scene}
 export const light=(x,y,z,c,i,d=9,fl=0)=>{const l=new T.PointLight(c,i,d,1.6);l.position.set(x,y,z);scene.add(l);const o={l,i,fl,on:1,k:1};E.lights.push(o);return o};
@@ -72,19 +72,7 @@ export function solid(x,z,r=.3,who){for(const[a,b]of[[-r,-r],[r,-r],[-r,r],[r,r]
   for(const s of E.solids)if(s.on()&&s.e!==who&&x+r>s.x0&&x-r<s.x1&&z+r>s.z0&&z-r<s.z1)return true;return false}
 export function los(x0,z0,x1,z1){const d=Math.hypot(x1-x0,z1-z0),n=Math.ceil(d/.35);for(let k=1;k<n;k++){const x=lerp(x0,x1,k/n),z=lerp(z0,z1,k/n),[i,j]=cell(x,z);if(wallC(chr(i,j)))return false;for(const s of E.solids)if(s.door&&s.on()&&x>s.x0&&x<s.x1&&z>s.z0&&z<s.z1)return false}return true}
 export function bfs(from,to,open){const k=(a,b)=>a+b*99,q=[to],D=new Map([[k(...to),0]]);while(q.length){const[a,b]=q.shift();if(a===from[0]&&b===from[1])break;for(const[u,v]of[[1,0],[-1,0],[0,1],[0,-1]]){const i=a+u,j=b+v;if(D.has(k(i,j))||wallC(chr(i,j))||(open&&!open(i,j)))continue;D.set(k(i,j),D.get(k(a,b))+1);q.push([i,j])}}const d=D.get(k(...from));if(d===undefined)return null;if(!d)return[d,from];let best=from;for(const[u,v]of[[1,0],[-1,0],[0,1],[0,-1]]){const e=D.get(k(from[0]+u,from[1]+v));if(e===d-1){best=[from[0]+u,from[1]+v];break}}return[d,best]}
-const doorShut=(i,j)=>{for(const s of E.solids)if(s.door&&s.on()&&s.e.i===i&&s.e.j===j)return true;for(const e of E.ents)if(e.i===i&&e.j===j&&e.block)return true;return false};
-const seen=(x,z)=>{const p=E.P,dx=x-p.x,dz=z-p.z,d=Math.hypot(dx,dz);const a=Math.abs(wrap(Math.atan2(-dx,-dz)-p.yaw));return d<17&&a<(W>H?.72:.46)&&los(p.x,p.z,x,z)};
-// poursuivant : « regard » avance quand on ne le voit pas, « lampe » vient vers la lumière
-function stalker(dt){const s=E.stalk;if(s?.ko>0){s.ko-=dt;const k=clamp(s.ko<1.2?s.ko/1.2:(s.k0-s.ko)/.35,0,1);s.o.rotation.order='YXZ';s.o.rotation.x=-1.5*k;s.o.position.y=.12*k+(E.L?.sy?.(s.x,s.z)||0);if(s.ko<=0){s.o.rotation.x=0;s.o.position.y=0;s.on=1;E.hooks.releve?.()}return .12}if(!s||!s.on){if(s&&!s.sc)s.o.visible=false;return 0}const p=E.P,o=s.o,dx=p.x-s.x,dz=p.z-s.z,d=Math.hypot(dx,dz);o.visible=true;
-  const vu=seen(s.x,s.z);let go=false,sp=s.v;if(s.type==='lampe'){const at=E.lamp&&(d<13);if(at){s.goal=cell(p.x,p.z);s.mem=2.5}else s.mem-=dt;if(!s.goal){const f=E.L.free;s.goal=f[Math.random()*f.length|0]}go=true;sp=E.lamp?s.v:s.v*.55;if(!at&&d<1.6&&!E.lamp&&E.mv[0]===0&&E.mv[1]===0)go=false}
-  else{go=!vu;s.goal=cell(p.x,p.z)}
-  if(E.focus){if(d<5)go=false;sp*=.5}if(E.busy)go=false;
-  if(go&&s.goal){const c=cell(s.x,s.z),r=bfs(c,s.goal,(i,j)=>!doorShut(i,j)||false);let tx,tz;if(d<2.4&&los(s.x,s.z,p.x,p.z)&&(s.type!=='lampe'||s.mem>0)){tx=p.x;tz=p.z}else if(r&&r[0]>0){tx=r[1][0]*C;tz=r[1][1]*C}else{if(s.type==='lampe'&&(!r||!r[0])){const f=E.L.free;s.goal=f[Math.random()*f.length|0]}tx=s.x;tz=s.z}
-    const a=tx-s.x,b=tz-s.z,l=Math.hypot(a,b);if(l>.02){const m=Math.min(l,sp*dt);s.x+=a/l*m;s.z+=b/l*m;s.ph=(s.ph||0)+m*3.7;s.w=(s.w||0)+m;if(s.w>.85){s.w=0;E.hooks.pas?.(d)}if(s.type==='lampe')o.rotation.y=Math.atan2(a,b)}}
-  if(s.type!=='lampe'||s.mem>0)o.rotation.y=Math.atan2(dx,dz);o.position.set(s.x,E.L?.sy?.(s.x,s.z)||0,s.z);o.userData.head.rotation.z=.28*Math.sin(E.t*.6)+(vu?Math.sin(E.t*31)*.05:0);o.userData.vit?.(dt,E.t,0,0,s.ph||0);
-  if(d<.95&&!E.busy&&!E.focus)E.hooks.pris?.();return clamp(1-(d-1.5)/9,0,1)*(los(p.x,p.z,s.x,s.z)?1:.55)}
-function shade(dt){const s=E.shade;if(!s)return;s.t+=dt;const d=Math.hypot(E.P.x-s.x,E.P.z-s.z);if(!s.vu&&seen(s.x,s.z)){s.vu=1;s.t=0;E.hooks.vu?.(s)}if((s.vu&&s.t>s.d)||d<s.r||s.t>90){scene.remove(s.o);E.shade=null;if(s.vu)E.hooks.parti?.(s)}}
-
+export const W2=()=>W>H;
 /* plans rapprochés */
 const v3=new T.Vector3();
 export function pose(o,w,h){o.updateWorldMatrix(true,false);const n=new T.Vector3(0,0,1).transformDirection(o.matrixWorld),c=o.getWorldPosition(new T.Vector3()),k=Math.tan(cam.fov*Math.PI/360),ew=W>H?W-176:W-14,eh=W>H?H-20:H-190,d=Math.max(h/2/(k*eh/H),w/2/(k*ew/H));
@@ -94,7 +82,7 @@ export function unfocus(){if(!E.focus)return;const f=E.focus;f.pz.up?.();E.focus
 export function vise(c,t,from,plat){const o=new T.Mesh(new T.PlaneGeometry(t,t*.8));o.position.copy(c);const d=new T.Vector3(...from).sub(c);if(!plat&&d.y<.25*Math.hypot(d.x,d.z))d.y=.25*Math.hypot(d.x,d.z);o.lookAt(c.clone().add(d));o.updateMatrixWorld(true);const f={o,w:t,h:t*.8,pz:{w:1,h:1},paint(){},libre:1};focus(f);return f}
 export const eye=()=>{const p=E.P;return[p.x,1.62+(E.L?.sy?.(p.x,p.z)||0)+Math.sin(p.bob)*.035,p.z]};
 const placeCam=dt=>{const p=E.P;if(E.cine){E.cine(cam,dt);cam.updateMatrixWorld();return}if(E.focus){const f=E.focus;f.k=Math.min(1,f.k+dt/.55);const k=ease(f.k);cam.position.lerpVectors(f.a.pos,f.pose.pos,k);cam.quaternion.slerpQuaternions(f.a.q,f.pose.q,k)}
-  else{const e=eye();cam.position.set(...e);cam.rotation.set(p.pitch+(E.shake||0)*(Math.random()-.5)*.05,p.yaw+(E.shake||0)*(Math.random()-.5)*.05,Math.cos(p.bob*.5)*.004+(E.houle||0));if(E.back){const b=E.back;b.k=Math.min(1,b.k+dt/.4);const q=cam.quaternion.clone(),o=cam.position.clone();cam.position.lerpVectors(b.pos,o,ease(b.k));cam.quaternion.slerpQuaternions(b.q,q,ease(b.k));if(b.k>=1)E.back=null}}
+  else{const e=eye();cam.position.set(...e);cam.rotation.set(p.pitch+(E.shake||0)*(Math.random()-.5)*.05,p.yaw+(E.shake||0)*(Math.random()-.5)*.05,Math.cos(p.bob*.5)*.004+(E.houle||0)+(E.gite||0));if(E.back){const b=E.back;b.k=Math.min(1,b.k+dt/.4);const q=cam.quaternion.clone(),o=cam.position.clone();cam.position.lerpVectors(b.pos,o,ease(b.k));cam.quaternion.slerpQuaternions(b.q,q,ease(b.k));if(b.k>=1)E.back=null}}
   cam.updateMatrixWorld()};
 
 /* doigts */
@@ -117,7 +105,7 @@ function input(){const Q=new Map();
 let last=0,ac=0,an=0,st=0,nk=0;
 export function step(dt){const p=E.P;E.t+=dt;runTw(dt);
   if(!E.focus&&!E.busy&&!E.lock){let[a,b]=E.mv;const l=Math.hypot(a,b);if(l>.08){const v=(l>.86?3.7:2.3)*Math.min(1,l)*(E.L?.v||1),s=Math.sin(p.yaw),c=Math.cos(p.yaw),dx=(a*c+b*s)/l*v*dt,dz=(-a*s+b*c)/l*v*dt;if(!solid(p.x+dx,p.z))p.x+=dx;if(!solid(p.x,p.z+dz))p.z+=dz;p.bob+=v*dt*2.9;st+=v*dt;if(st>1.5){st=0;E.hooks.marche?.(l>.86)}}}
-  placeCam(dt);const d=stalker(dt);shade(dt);E.panic+=clamp((E.force||d)-E.panic,-dt*.6,dt*1.4);E.hooks.peur?.(E.panic,dt);
+  placeCam(dt);const d=E.hooks.presences?.(dt)||0;E.panic+=clamp((E.force||d)-E.panic,-dt*.6,dt*1.4);E.hooks.peur?.(E.panic,dt);
   const f=new T.Vector3(0,0,-1).applyQuaternion(cam.quaternion),r=new T.Vector3(1,0,0).applyQuaternion(cam.quaternion);torch.position.copy(cam.position).addScaledVector(r,.16);const vl=E.vl?.();if(vl){torch.position.addScaledVector(r,.22);torch.position.y+=.30;vl.y-=.05;torch.target.position.lerp(vl,1-Math.exp(-dt*6))}else{torch.position.y-=.14;torch.target.position.lerp(cam.position.clone().addScaledVector(f,6),1-Math.exp(-dt*13))}
   const bad=E.panic>.5?(Math.sin(E.t*37)*Math.sin(E.t*23)>.55?.25:1):1;torch.color.setHex(E.uv?0x7a3cff:0xfff0d8);torch.intensity=E.lamp&&E.hasLamp?(E.focus?(E.focus.libre?8:3.5):E.uv?46:E.stalk?.sc?1.1:58*(E.stalk?.on?clamp(Math.hypot(E.stalk.x-p.x,E.stalk.z-p.z)/5,.22,1):1))*bad:0;if(E.vl?.())torch.intensity*=.6;halo.position.copy(cam.position);
   {let d=.4;const fx=-Math.sin(p.yaw),fz=-Math.cos(p.yaw);while(d<5&&!wallC(chr(...cell(p.x+fx*d,p.z+fz*d))))d+=.4;E.pd=(E.pd??1)+(clamp(d/3.6,.3,1)-(E.pd??1))*Math.min(1,dt*6);if(!E.focus)torch.intensity*=E.pd}

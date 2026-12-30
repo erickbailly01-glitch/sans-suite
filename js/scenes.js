@@ -1,5 +1,5 @@
 // Reconstitutions : silhouettes anonymes posées au centimètre sur les vrais meubles et les vrais indices
-import {attitude} from './corps.js?v=26';import {T,C} from './engine.js?v=26';import {at} from './kit.js?v=26';
+import {attitude} from './corps.js?v=27';import {T,C} from './engine.js?v=27';import {at} from './kit.js?v=27';
 const V=(x,y,z)=>new T.Vector3(x,y,z),RD=Math.PI/180,DIR={s:0,e:90,n:180,w:270};
 // matière : un voile de lumière, sans les traits intérieurs (la première passe n'écrit que la profondeur)
 const PRE=new T.MeshBasicMaterial({colorWrite:false,transparent:true});PRE.keep=1;

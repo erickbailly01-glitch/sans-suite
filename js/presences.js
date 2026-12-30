@@ -1,5 +1,5 @@
 // Ceux qui marchent : le poursuivant, les silhouettes aperçues, les neuf enfants, les parents. Personne ne reste figé.
-import {T,E,C,W2,los,bfs,cell,chr,solid,clamp,wrap} from './engine.js?v=27';import {calme} from './kit.js?v=27';import {humain} from './temoin.js?v=27';import {A} from './audio.js?v=27';
+import {T,E,C,W2,los,bfs,cell,chr,solid,clamp,wrap} from './engine.js?v=28';import {calme} from './kit.js?v=28';import {humain} from './temoin.js?v=28';import {A} from './audio.js?v=28';
 const k2=(i,j)=>i+j*99,sol=(x,z)=>E.L?.sy?.(x,z)||0;
 export const vu=(x,z,m=17)=>{const p=E.P,dx=x-p.x,dz=z-p.z,d=Math.hypot(dx,dz),a=Math.abs(wrap(Math.atan2(-dx,-dz)-p.yaw));return d<m&&a<(W2()?.74:.48)&&los(p.x,p.z,x,z)};
 // une case est praticable si son centre n'est pas pris par un meuble

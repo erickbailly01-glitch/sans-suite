@@ -1,5 +1,5 @@
 // L'Ombline : coque, ponts, château, conteneurs, cale, machines et canot de sauvetage
-import {T,E,TAU} from './engine.js?v=27';import {M,PR,box,cyl,ball,at,grain,rnd} from './kit.js?v=27';import {lum} from './decor.js?v=27';import {panneau} from './lieux.js?v=27';
+import {T,E,TAU} from './engine.js?v=28';import {M,PR,box,cyl,ball,at,grain,rnd} from './kit.js?v=28';import {lum} from './decor.js?v=28';import {panneau} from './lieux.js?v=28';
 const P2=Math.PI/2,b=(g,w,h,d,m,x=0,y=0,z=0,ry=0,rx=0,rz=0)=>{const o=at(box(w,h,d,M[m]||m),x,y,z,rx,ry,rz);g.add(o);return o},c_=(g,a,r,h,m,x,y,z,s=12,rx=0,ry=0,rz=0)=>{const o=at(cyl(a,r,h,M[m]||m,s),x,y,z,rx,ry,rz);g.add(o);return o},bl=(g,x0,z0,x1,z1,y0,y1,m)=>b(g,x1-x0,y1-y0,z1-z0,m,(x0+x1)/2,(y0+y1)/2,(z0+z1)/2);
 const L_={},mat=(k,c,r=.6,o={},g='g_lisse')=>L_[k]??=(()=>{const m=grain(new T.MeshStandardMaterial({color:c,roughness:r,...o}),g);m.keep=1;return m})(),teinte=(n,c)=>L_[n+c]??=(()=>{const m=M[n].clone();m.defines={...M[n].defines};m.color.set(c);m.keep=1;return m})();
 const solide=(x0,z0,x1,z1)=>E.solids.push({x0,x1,z0,z1,on:()=>true,e:{}});

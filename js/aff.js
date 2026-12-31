@@ -1,5 +1,5 @@
 // Affaires secondaires : pièces cachées dans chaque dossier, déductions, et un choix à la fin
-import {T} from './engine.js?v=29';import {M,box,cyl,pln,at,can,tex} from './kit.js?v=29';
+import {T} from './engine.js?v=30';import {M,box,cyl,pln,at,can,tex} from './kit.js?v=30';
 const MA='Mach',MN='Mono',ML='Main';
 const fond=(x,w,h,c)=>{x.fillStyle=c;x.fillRect(0,0,w,h);let s=w*7+h;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<26;i++){x.fillStyle=`rgba(70,45,15,${r()*.07})`;x.beginPath();x.arc(r()*w,r()*h,20+r()*w*.2,0,7);x.fill()}x.strokeStyle='#0003';x.lineWidth=3;x.strokeRect(2,2,w-4,h-4);return r};
 const t=(x,s,X,Y,z,f=MA,c='#1c1712',a='left')=>{x.font=z+'px '+f;x.fillStyle=c;x.textAlign=a;x.textBaseline='middle';x.fillText(s,X,Y)};

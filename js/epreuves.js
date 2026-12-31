@@ -1,5 +1,5 @@
 // Épreuves propres à un seul dossier : viseur, parabole, froid, naufrage, un-deux-trois, voix qui guide
-import {T,E,C,cell,proj,dim,los,wrap,clamp,lerp,tween,wait} from './engine.js?v=29';import {calme} from './kit.js?v=29';import {A} from './audio.js?v=29';import {classe,foyer,aperçu,naitre} from './presences.js?v=29';import {VOIX} from './enq.js?v=29';
+import {T,E,C,cell,proj,dim,los,wrap,clamp,lerp,tween,wait} from './engine.js?v=30';import {calme} from './kit.js?v=30';import {A} from './audio.js?v=30';import {classe,foyer,aperçu,naitre} from './presences.js?v=30';import {VOIX} from './enq.js?v=30';
 Object.assign(VOIX,{gel:['Je me suis évanoui dehors, dans le froid. Quelqu’un m’a ramené à l’intérieur et m’a couvert.','J’ai failli mourir de froid. Je ne dois pas rester dehors si longtemps.'],touche:['Ils m’ont attrapé, et ils m’ont ramené au milieu du couloir. Leurs mains sont glacées.'],rate2:['Rien. Une pièce vide.']});
 export const COMPTE='Un, deux, trois, soleil.';
 export const LAB={cliche:['Tenir la photo','Ranger la photo'],appareil:['Regarder dans le viseur','Baisser l’appareil'],parabole:['Tenir la parabole','Poser la parabole']};

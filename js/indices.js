@@ -1,5 +1,5 @@
 // Indices : chaque objet ressemble à ce que son nom annonce
-import {T,TAU} from './engine.js?v=29';import {grain,M,box,cyl,ball,pln,at,can,tex,rnd} from './kit.js?v=29';import {IND} from './decor.js?v=29';
+import {T,TAU} from './engine.js?v=30';import {grain,M,box,cyl,ball,pln,at,can,tex,rnd} from './kit.js?v=30';import {IND} from './decor.js?v=30';
 const K={},mt=(k,c,r=.6,o={})=>K[k]??=(()=>{const m=new T.MeshStandardMaterial({color:c,roughness:r,...o});if(!o.transparent&&!o.emissive&&!o.map)grain(m);m.keep=1;return m})(),mm=m=>typeof m==='string'?M[m]:m;
 const b=(g,w,h,d,m,x=0,y=0,z=0,ry=0,rx=0,rz=0)=>{const o=at(box(w,h,d,mm(m)),x,y,z,rx,ry,rz);g.add(o);return o},c=(g,r,q,h,m,x=0,y=0,z=0,n=16,rx=0,rz=0)=>{const o=at(cyl(r,q,h,mm(m),n),x,y,z,rx,0,rz);g.add(o);return o},to=(g,R,r,m,x,y,z,rx=0,ry=0,arc=TAU)=>{const o=at(new T.Mesh(new T.TorusGeometry(R,r,8,26,arc),mm(m)),x,y,z,rx,ry);g.add(o);return o};
 const tb=(g,P,r,m)=>{const o=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(P.map(p=>new T.Vector3(...p))),40,r,7),mm(m));g.add(o);return o};
